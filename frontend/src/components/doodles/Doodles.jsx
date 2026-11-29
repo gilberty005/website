@@ -86,6 +86,37 @@ export const SunIcon = () => (
   </svg>
 );
 
+export const BrowserDoodle = () => (
+  <svg width="116" height="88" viewBox="0 0 116 88" aria-hidden="true">
+    <rect x="6" y="8" width="96" height="68" rx="6" style={{ stroke: INK }} strokeWidth="2" fill="none" />
+    <path d="M6 24 H102" style={{ stroke: INK }} strokeWidth="2" />
+    <circle cx="16" cy="16" r="2.4" style={{ fill: RED }} />
+    <circle cx="25" cy="16" r="2.4" style={{ stroke: INK, fill: 'none' }} strokeWidth="1.6" />
+    <circle cx="34" cy="16" r="2.4" style={{ stroke: INK, fill: 'none' }} strokeWidth="1.6" />
+    <rect x="16" y="34" width="34" height="22" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" rx="3" />
+    <path d="M58 38 H92 M58 46 H88 M58 54 H84" style={{ stroke: MUTED }} strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M70 60 L78 76 L81 68 L89 71 Z" style={{ stroke: INK }} strokeWidth="1.8" fill="none" strokeLinejoin="round" />
+    <text x="12" y="70" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>click!</text>
+  </svg>
+);
+
+export const PlaneDoodle = () => (
+  <svg width="120" height="70" viewBox="0 0 120 70" aria-hidden="true">
+    <path d="M12 58 C 34 50, 58 40, 74 30" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeDasharray="4 5" strokeLinecap="round" />
+    <path d="M78 28 L110 12 L92 36 L86 32 Z" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinejoin="round" />
+    <path d="M110 12 L88 26 L86 32" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinejoin="round" />
+  </svg>
+);
+
+export const StampDoodle = () => (
+  <svg width="56" height="66" viewBox="0 0 56 66" aria-hidden="true">
+    <rect x="4" y="4" width="48" height="58" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeDasharray="5 4" />
+    <path d="M14 46 C 18 30, 26 20, 42 16" style={{ stroke: RED }} strokeWidth="2" fill="none" strokeLinecap="round" />
+    <circle cx="20" cy="26" r="4" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" />
+    <text x="28" y="56" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: MUTED }}>2 cents</text>
+  </svg>
+);
+
 export const ArrowDoodle = () => (
   <svg width="120" height="46" viewBox="0 0 120 46" aria-hidden="true">
     <path d="M110 6 C 70 2, 30 10, 12 34" style={{ stroke: BLUE }} strokeWidth="2" fill="none" strokeLinecap="round" />

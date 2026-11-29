@@ -1,42 +1,175 @@
-.notfound__main {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 70vh;
-  flex-direction: column;
-  margin-top: 30px;
+.nf {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 16px 60px;
+    min-height: 70vh;
 }
 
-  @media (max-width: 768px) {
-    .notfound__main {
-        height: auto; /* Change the height to 'auto' to allow content to push it down */
-        margin-top: 70px; /* Add margin-top to avoid overlapping with the header */
-    }
+.nf-scene {
+    position: relative;
+    width: min(720px, 94vw);
+    padding-top: 34px;
 }
 
-  .gradient__text {
-    text-align: center;
+/* the notepad's glue strip — it stays behind when the page goes */
+.nf-binding {
+    position: absolute;
+    top: 0;
+    left: 4%;
+    right: 4%;
+    height: 34px;
+    background: var(--nb-ink);
+    opacity: 0.85;
+    border-radius: 8px 10px 4px 6px;
+    background-image: radial-gradient(circle at 50% 55%, var(--nb-paper) 0 5px, transparent 6px);
+    background-size: 44px 34px;
+    background-position: 14px 0;
+    background-repeat: repeat-x;
+}
+
+.nf-page {
+    position: relative;
+    z-index: 1;
+    background-color: var(--nb-card);
+    background-image:
+        linear-gradient(90deg, transparent 0 54px, var(--nb-red) 54px 56px, transparent 56px),
+        repeating-linear-gradient(0deg, transparent 0 31px, var(--nb-grid) 31px 33px);
+    border: 2px solid var(--nb-ink);
+    border-top: none;
+    padding: 64px 48px 150px 84px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    box-shadow: 5px 7px 0 var(--nb-shadow);
+    transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+    /* torn bottom edge */
+    clip-path: polygon(
+        0 0, 100% 0,
+        100% 91%, 96% 95%, 91% 90%, 86% 96%, 80% 91%, 74% 97%,
+        68% 92%, 61% 96%, 55% 90%, 48% 97%, 42% 92%, 36% 95%,
+        29% 90%, 23% 96%, 17% 91%, 11% 97%, 5% 92%, 0 95%
+    );
+}
+
+.nf-page--held {
+    cursor: grabbing;
+    transition: none;
+}
+
+.nf-page--torn {
+    transform: translateY(125vh) rotate(18deg) !important;
+    opacity: 0.85;
+    transition: transform 0.95s cubic-bezier(0.5, 0, 0.9, 0.4), opacity 0.95s ease;
+}
+
+.nf-404 {
+    font-size: 110px;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--nb-red);
+    transform: rotate(-2deg);
+}
+
+.nf-line {
+    margin: 0;
+    font-size: 18px;
+    color: var(--nb-ink);
+    max-width: 440px;
+}
+
+.nf-line--muted {
+    color: var(--nb-muted);
+    font-size: 15px;
+}
+
+.nf-hint {
+    font-size: 22px;
+    color: var(--nb-blue);
+    margin-top: 6px;
+}
+
+.nf-home {
+    margin-top: 14px;
+    text-decoration: none;
+}
+
+/* the exasperated sticky notes */
+.nf-note {
+    position: absolute;
+    z-index: 2;
+    top: 50px;
+    right: -14px;
+    max-width: 240px;
+    background: var(--nb-hl);
+    color: #22201C;
+    border-color: #22201C;
+    padding: 14px 20px;
     font-size: 24px;
-    font-family: var(--font-family);
-  }
-
-  .notfound__main button {
-    flex: 0.6;
-    width: 100%;
-    min-height: 50px;
-    font-family: var(--font-family);
-    font-weight: 400;
-    font-size: 20px;
-    line-height: 28px;
-    background: #800080;
-    border: 2px solid #800080;
-    padding: 0 1rem;
-    color: #fff;
-    cursor: pointer;
-    outline: none;
-    border-radius: 5px; /* Curved edges */
-    margin-top: 20px; 
-    margin-bottom: 20px;
-   
+    line-height: 1.25;
+    transform: rotate(4deg);
+    box-shadow: 4px 6px 0 var(--nb-shadow);
+    animation: nf-note-in 0.25s ease;
+    pointer-events: none;
 }
 
+:root[data-theme='night'] .nf-note {
+    background: #3a3421;
+    color: var(--nb-ink);
+    border-color: var(--nb-ink);
+}
+
+@keyframes nf-note-in {
+    from { transform: rotate(4deg) scale(0.7); opacity: 0; }
+    to { transform: rotate(4deg) scale(1); opacity: 1; }
+}
+
+/* the confession */
+.nf--game h1 {
+    font-size: 36px;
+    color: var(--nb-ink);
+    text-align: center;
+    margin: 10px 0 0;
+}
+
+.nf-controls {
+    margin: 6px 0 18px;
+    font-size: 21px;
+    color: var(--nb-red);
+}
+
+.nf-canvas {
+    background: var(--nb-card);
+    padding: 10px;
+    box-shadow: 5px 7px 0 var(--nb-shadow);
+    max-width: 96vw;
+}
+
+.nf-canvas canvas {
+    display: block;
+    width: min(1024px, 92vw);
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.nf--game .nf-home {
+    margin-top: 22px;
+}
+
+@media (max-width: 760px) {
+    .nf-note {
+        right: 2px;
+        top: 24px;
+        font-size: 20px;
+        max-width: 190px;
+    }
+
+    .nf-404 { font-size: 80px; }
+
+    .nf-page { padding: 48px 28px 120px 64px; }
+}

@@ -5,6 +5,7 @@ import { Contact } from './pages/contact/contact.jsx';
 import { Portfolio } from './pages/portfolio/portfolio.jsx';
 import { Projects } from './pages/projects/projects.jsx';
 import { Home } from './pages/home/home.jsx';
+import { Research } from './pages/research/research.jsx';
 import { Lithum } from './pages/lithum/lithum.jsx';
 import { Frosci } from './pages/frosci/frosci.jsx';
 import { Notfound } from './pages/notfound/notfound.jsx';
@@ -24,6 +25,7 @@ const RouteWrapper = () => {
       {showHeaderFooter && <Navbar />}
       <Routes>
         <Route path={routes.home} element={<Home />} />
+        <Route path={routes.research} element={<Research />} />
         <Route path={routes.portfolio} element={<Portfolio />} />
         <Route path={routes.projects} element={<Projects />} />
         <Route path={routes.blog} element={<Blog />} />

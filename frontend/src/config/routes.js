@@ -1,6 +1,7 @@
 // Route path constants
 export const routes = {
   home: '/',
+  research: '/research',
   portfolio: '/portfolio',
   projects: '/projects',
   blog: '/blog',

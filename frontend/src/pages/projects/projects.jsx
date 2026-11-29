@@ -1,99 +1,112 @@
-import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import React, { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import "./projects.css";
 import { projects } from "../../config/constants";
-import { fadeIn, textVariant } from "../../utils/motion";
-import { FaLink } from "react-icons/fa";
 
-const ProjectCard = ({ index, name, description, tags, image, source_code_link, onTagClick }) => {
+// Old data stores absolute production URLs; route the internal ones through
+// the router so they work locally and don't full-reload the app.
+const internalPath = (url) => {
+  const marker = "gilbertworld.com/#";
+  const i = url.indexOf(marker);
+  return i === -1 ? null : url.slice(i + marker.length);
+};
+
+const ProjectCard = ({ project, index, onTagClick }) => {
+  const path = internalPath(project.source_code_link);
+  const look = index % 2 === 0 ? "hand tilt1" : "hand2 tilt2";
+
   return (
-    <motion.div variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
-      <div className='bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full ml-12'> 
-        <div className='relative w-full h-[230px]'>
-          <img src={image} alt='project_image' className='w-full h-full object-cover rounded-2xl' />
-
-          <div className='absolute inset-0 flex justify-end m-3 card-img_hover'>
-            <div
-              onClick={() => window.open(source_code_link, "_blank")}
-              className='black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer'
+    <article className={`nb-project ${look}`}>
+      <div className="nb-project__photo">
+        <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
+        <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
+        <img src={project.image} alt={project.name} />
+      </div>
+      <div className="nb-project__body">
+        <h3>{project.name}</h3>
+        <p>{project.description}</p>
+        <div className="nb-project__foot script">
+          <span className="nb-project__tags">
+            {project.tags.map((tag) => (
+              <button
+                key={`${project.name}-${tag.name}`}
+                type="button"
+                className="nb-project__tag"
+                onClick={() => onTagClick(tag.name)}
+              >
+                #{tag.name}
+              </button>
+            ))}
+          </span>
+          {path ? (
+            <Link to={path} className="nb-project__link">→ have a look</Link>
+          ) : (
+            <a
+              href={project.source_code_link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nb-project__link"
             >
-              <FaLink alt='source code'/>
-            </div>
-          </div>
-        </div>
-
-        <div className='mt-5'>
-          <h3 className='text-white font-bold text-[24px]'>{name}</h3>
-          <p className='mt-2 text-secondary text-[14px]'>{description}</p>
-        </div>
-
-        <div className='mt-4 flex flex-wrap gap-2'>
-          {tags.map((tag) => (
-            <p
-              key={`${name}-${tag.name}`}
-              className={`text-[14px] ${tag.color} cursor-pointer`}
-              onClick={() => onTagClick(tag.name)}
-            >
-              #{tag.name}
-            </p>
-          ))}
+              → have a look
+            </a>
+          )}
         </div>
       </div>
-    </motion.div>
+    </article>
   );
 };
 
 export function Projects() {
   const [selectedTag, setSelectedTag] = useState("");
-  const [uniqueTags, setUniqueTags] = useState([]);
 
-  useEffect(() => {
-    const tags = projects.flatMap(project => project.tags.map(tag => tag.name));
-    setUniqueTags([...new Set(tags)]);
-  }, []);
-
-  const handleTagClick = (tag) => {
-    setSelectedTag(tag);
-  };
+  const uniqueTags = useMemo(
+    () => [...new Set(projects.flatMap((p) => p.tags.map((t) => t.name)))],
+    []
+  );
 
   const filteredProjects = selectedTag
-    ? projects.filter((project) => project.tags.some((tag) => tag.name === selectedTag))
+    ? projects.filter((p) => p.tags.some((t) => t.name === selectedTag))
     : projects;
 
   return (
-    <>
-      <motion.div variants={textVariant()}>
-        <h1 className={"gradient__text"}>My Projects</h1>
-        <h2 className="mt-2 text-secondary text-[14px]" style={{ paddingLeft: '3.4%' }}>Click to Filter</h2>
-        <div className='flex flex-wrap gap-2 mt-4' style = {{paddingLeft: '3%'}}>
-          {uniqueTags.map(tag => (
-            <button
-              key={tag}
-              className="py-2 px-4 hand2"
-              style={selectedTag === tag
-                ? { background: 'var(--nb-ink)', color: 'var(--nb-paper)', borderColor: 'var(--nb-ink)', cursor: 'pointer' }
-                : { background: 'var(--nb-card)', color: 'var(--nb-ink)', cursor: 'pointer' }}
-              onClick={() => handleTagClick(tag)}
-            >
-              #{tag}
-            </button>
-          ))}
-          {selectedTag && (
-            <button
-              className='py-2 px-4 hand'
-              style={{ background: 'var(--nb-red)', color: 'var(--nb-paper)', borderColor: 'var(--nb-red)', cursor: 'pointer' }}
-              onClick={() => setSelectedTag("")}
-            >
-              Clear Filter
-            </button>
-          )}
-        </div>
-      </motion.div>
+    <main className="nb-page nb-projpage">
+      <div className="nb-page__heading">
+        <h1>things I've built</h1>
+        <span className="nb-page__aside">(snapshots taped in, roughly chronological)</span>
+      </div>
 
-      <div className='mt-20 flex flex-wrap gap-3'>
+      <div className="nb-projpage__filters script">
+        {uniqueTags.map((tag) => (
+          <button
+            key={tag}
+            type="button"
+            className={`nb-chip hand2 ${selectedTag === tag ? "nb-chip--active" : ""}`}
+            onClick={() => setSelectedTag(tag)}
+          >
+            #{tag}
+          </button>
+        ))}
+        {selectedTag && (
+          <button
+            type="button"
+            className="nb-chip nb-chip--clear hand"
+            onClick={() => setSelectedTag("")}
+          >
+            clear ✕
+          </button>
+        )}
+      </div>
+
+      <div className="nb-projpage__grid">
         {filteredProjects.map((project, index) => (
-          <ProjectCard key={`project-${index}`} index={index} {...project} onTagClick={handleTagClick} />
+          <ProjectCard
+            key={project.name}
+            project={project}
+            index={index}
+            onTagClick={setSelectedTag}
+          />
         ))}
       </div>
-    </>
-  )
+    </main>
+  );
 }

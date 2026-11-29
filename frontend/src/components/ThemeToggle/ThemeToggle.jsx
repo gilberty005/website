@@ -31,10 +31,23 @@ const ThemeToggle = () => {
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const toggle = () => {
+  const toggle = (e) => {
     const next = theme === 'night' ? 'day' : 'night';
     setTheme(next);
-    setToast(next);
+
+    // Pop the note right where the click happened. Keyboard activation
+    // reports (0,0), so fall back to just under the button itself.
+    let x = e.clientX;
+    let y = e.clientY;
+    if (!x && !y) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      x = rect.left + rect.width / 2;
+      y = rect.bottom;
+    }
+    x = Math.min(Math.max(x, 150), window.innerWidth - 150);
+    y = Math.min(Math.max(y + 16, 16), window.innerHeight - 100);
+
+    setToast({ mode: next, x, y });
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setToast(null), 2800);
   };
@@ -51,9 +64,13 @@ const ThemeToggle = () => {
         <span>{theme === 'night' ? 'lights on' : 'lights off'}</span>
       </button>
       {toast && (
-        <div className="nb-toast hand2 script" role="status">
+        <div
+          className="nb-toast hand2 script"
+          role="status"
+          style={{ left: toast.x, top: toast.y }}
+        >
           <OwlDoodle />
-          <span>{toast === 'night' ? 'night owl? me too.' : 'ah, daylight. hello again.'}</span>
+          <span>{toast.mode === 'night' ? 'night owl? me too.' : 'ah, daylight. hello again.'}</span>
         </div>
       )}
     </>

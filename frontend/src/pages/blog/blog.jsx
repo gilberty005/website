@@ -1,67 +1,60 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import "./blogpage.css";
 import { blogs } from "../../config/constants";
-import { fadeIn, textVariant } from "../../utils/motion";
-import { FaLink } from "react-icons/fa";
 
-const BlogCard = ({
-    index,
-    name,
-    description,
-    tags,
-    image,
-    source_code_link,
-  }) => {
-    return (
-      <motion.div variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
-        <div className='bg-tertiary p-5 rounded-2xl flex flex-col md:flex-row items-center w-full max-w-screen-xl mx-auto'>
-          <div className='relative w-[1000px] h-[230px] mb-4 md:mb-0'>
-            <img
-              src={image}
-              alt='project_image'
-              className='w-full h-full object-cover rounded-2xl'
-            />
-              <div className='absolute inset-0 flex justify-end m-3 card-img_hover'>
-                <div
-                  onClick={() => window.open(source_code_link, "_blank")}
-                  className='black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer'
-                >
-                  <FaLink alt='source code'/>
-                </div>
-              </div>
-            </div>
-          <div className='ml-5'>
-            <h3 className='text-white font-bold text-[24px]'>{name}</h3>
-            <p className='mt-2 text-secondary text-[14px]'>{description}</p>
-  
-            <div className='mt-4 flex flex-wrap gap-2'>
-              {tags.map((tag) => (
-                <p
-                  key={`${name}-${tag.name}`}
-                  className={`text-[14px] ${tag.color}`}
-                >
-                  #{tag.name}
-                </p>
-              ))}
-            </div>
-          </div>
-        </div>
-      </motion.div>
-    );
-  };  
+const internalPath = (url) => {
+  const marker = "gilbertworld.com/#";
+  const i = url.indexOf(marker);
+  return i === -1 ? null : url.slice(i + marker.length);
+};
 
-  export function Blog() {
-    return (
-      <>
-        <motion.div variants={textVariant()}>
-          <h1 className={"gradient__text"}>My Blogs</h1>
-        </motion.div>
-  
-        <div className='mt-20 flex flex-wrap gap-7 justify-center items-center'>
-          {blogs.map((project, index) => (
-            <BlogCard key={`project-${index}`} index={index} {...project} />
+const JournalEntry = ({ blog, index }) => {
+  const path = internalPath(blog.source_code_link);
+  const look = index % 2 === 0 ? "hand tilt1" : "hand2 tilt2";
+
+  return (
+    <article className={`nb-journal ${look}`}>
+      <div className="nb-journal__photo">
+        <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
+        <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
+        <img src={blog.image} alt={blog.name} />
+      </div>
+      <div className="nb-journal__body">
+        <span className="nb-journal__tags script">
+          {blog.tags.map((tag) => (
+            <span key={`${blog.name}-${tag.name}`}>#{tag.name}</span>
           ))}
-        </div>
-      </>
-    );
-  }
+        </span>
+        <h3>{blog.name}</h3>
+        <p>{blog.description}</p>
+        <span className="nb-journal__link script">
+          {path ? (
+            <Link to={path}>→ read the entry</Link>
+          ) : (
+            <a href={blog.source_code_link} target="_blank" rel="noopener noreferrer">→ read the entry</a>
+          )}
+        </span>
+      </div>
+    </article>
+  );
+};
+
+export function Blog() {
+  return (
+    <main className="nb-page nb-blogpage">
+      <div className="nb-page__heading">
+        <h1>field journal</h1>
+        <span className="nb-page__aside">(off-topic, on purpose)</span>
+      </div>
+
+      <div className="nb-blogpage__list">
+        {blogs.map((blog, index) => (
+          <JournalEntry key={blog.name} blog={blog} index={index} />
+        ))}
+      </div>
+
+      <span className="nb-blogpage__soon script">more entries when the research lets me breathe —</span>
+    </main>
+  );
+}

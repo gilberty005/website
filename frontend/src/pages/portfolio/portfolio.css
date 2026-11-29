@@ -1,0 +1,132 @@
+.nb-folio__tabs {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+}
+
+/* the timeline is the notebook's red margin rule */
+.nb-timeline {
+    list-style: none;
+    margin: 40px 0 10px;
+    padding: 6px 0 6px 0;
+    position: relative;
+}
+
+.nb-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 27px;
+    width: 2px;
+    background: var(--nb-red);
+    opacity: 0.65;
+}
+
+.nb-tl__item {
+    position: relative;
+    padding: 0 0 34px 76px;
+}
+
+.nb-tl__item:last-child {
+    padding-bottom: 8px;
+}
+
+.nb-tl__marker {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--nb-pframe);
+    border: 2px solid var(--nb-ink);
+    border-radius: 155px 145px 150px 160px / 150px 160px 145px 155px;
+    box-shadow: 3px 4px 0 var(--nb-shadow);
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.nb-tl__marker img {
+    width: 62%;
+    height: 62%;
+    object-fit: contain;
+}
+
+.nb-tl__card {
+    background: var(--nb-card);
+    padding: 20px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.nb-tl__card:hover {
+    transform: rotate(0deg) translateY(-3px);
+    box-shadow: 5px 7px 0 var(--nb-shadow);
+}
+
+.nb-tl__date {
+    font-size: 19px;
+    color: var(--nb-red);
+}
+
+.nb-tl__card h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--nb-ink);
+}
+
+.nb-tl__org {
+    font-size: 20px;
+    color: var(--nb-blue);
+}
+
+.nb-tl__card ul {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nb-tl__card ul li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--nb-desc);
+}
+
+/* hand-drawn dash bullets */
+.nb-tl__card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 12px;
+    height: 2px;
+    background: var(--nb-red);
+    border-radius: 2px;
+    transform: rotate(-4deg);
+}
+
+.nb-tl__card ul li:nth-child(even)::before {
+    transform: rotate(4deg);
+}
+
+@media screen and (max-width: 600px) {
+    .nb-timeline::before { left: 19px; }
+
+    .nb-tl__marker {
+        width: 40px;
+        height: 40px;
+    }
+
+    .nb-tl__item { padding-left: 56px; }
+}

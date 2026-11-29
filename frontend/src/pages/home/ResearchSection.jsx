@@ -1,27 +1,28 @@
 import React from 'react';
-import { DnaDoodle, LoopDoodle, HockeyDoodle } from '../../components/doodles/Doodles';
+import { Link } from 'react-router-dom';
+import { LoopDoodle, BrowserDoodle, HockeyDoodle } from '../../components/doodles/Doodles';
 
 const entries = [
-  {
-    tag: 'interpretability',
-    meta: 'AlQuraishi Lab @ CUIMC · since nov 2024',
-    title: 'Sparse autoencoders for genomic language models',
-    description:
-      'Pulling monosemantic features out of superposition in DNA models — then steering generation with them, feature by feature.',
-    link: null,
-    linkLabel: '→ writeup in progress',
-    doodle: <DnaDoodle />,
-    boxClass: 'hand tilt1',
-  },
   {
     tag: 'benchmark',
     meta: 'Columbia Business School · since jan 2025',
     title: 'An experiential-learning benchmark for LLM agents',
     description:
-      'Can an agent get better at a task by living it? Repeated product-recommendation dialogues where each episode should make the next one better. A web-based, non-textual version is underway.',
+      'Can an agent get better at a task by living it? Repeated product-recommendation dialogues where each episode should make the next one better.',
     link: 'https://www.experiential-learning-benchmark.com/',
     linkLabel: '→ the benchmark site',
     doodle: <LoopDoodle />,
+    boxClass: 'hand tilt1',
+  },
+  {
+    tag: 'environment',
+    meta: 'Columbia Business School · 2025 —',
+    title: 'The benchmark, but non-textual: a web-based world',
+    description:
+      'Same question, harder habitat. Rebuilding the benchmark as an interactive web environment, so the agent has to look, click, and learn — not just read.',
+    link: null,
+    linkLabel: '→ under construction',
+    doodle: <BrowserDoodle />,
     boxClass: 'hand2 tilt2',
   },
   {
@@ -62,6 +63,10 @@ const ResearchSection = () => (
         <div className="nb-card__doodle">{entry.doodle}</div>
       </article>
     ))}
+
+    <span className="nb-research__more script">
+      <Link to="/research">→ the full research pages (incl. the genomics side-quest)</Link>
+    </span>
   </section>
 );
 

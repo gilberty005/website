@@ -106,3 +106,19 @@
 .nb-card__doodle {
     flex: 0 0 auto;
 }
+
+.nb-research__more {
+    font-size: 21px;
+    align-self: flex-end;
+}
+
+.nb-research__more a {
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.nb-research__more a:hover {
+    color: var(--nb-red);
+}

@@ -1,0 +1,123 @@
+.nb-respage__list {
+    list-style: none;
+    margin: 34px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.nb-paper {
+    position: relative;
+    background: var(--nb-card);
+    padding: 26px 30px 26px 34px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.nb-paper:hover {
+    transform: rotate(0deg) translateY(-3px);
+    box-shadow: 5px 7px 0 var(--nb-shadow);
+}
+
+.nb-paper__num {
+    position: absolute;
+    top: -14px;
+    left: -12px;
+    background: var(--nb-paper);
+    color: var(--nb-red);
+    font-size: 21px;
+    font-weight: 700;
+    padding: 1px 12px;
+    transform: rotate(-4deg);
+}
+
+.nb-paper__body {
+    flex: 999 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nb-paper__meta {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nb-paper__venue {
+    font-size: 19px;
+    color: var(--nb-blue);
+}
+
+.nb-paper__status {
+    font-size: 18px;
+    color: var(--nb-red);
+    border: 2px solid var(--nb-red);
+    border-radius: 155px 25px 145px 25px / 25px 145px 25px 155px;
+    padding: 0 12px;
+    transform: rotate(-1.5deg);
+}
+
+.nb-paper__body h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--nb-ink);
+}
+
+.nb-paper__body p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--nb-desc);
+}
+
+.nb-paper__links {
+    font-size: 19px;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.nb-paper__links a {
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.nb-paper__links a:hover {
+    color: var(--nb-red);
+}
+
+.nb-paper__doodle {
+    flex: 0 0 auto;
+}
+
+.nb-respage__note {
+    display: inline-block;
+    margin: 34px 0 10px auto;
+    background: var(--nb-hl);
+    color: #22201C;
+    border-color: #22201C;
+    padding: 12px 22px;
+    font-size: 22px;
+    box-shadow: 4px 6px 0 var(--nb-shadow);
+}
+
+:root[data-theme='night'] .nb-respage__note {
+    background: #3a3421;
+    color: var(--nb-ink);
+    border-color: var(--nb-ink);
+}
+
+.nb-respage {
+    display: flex;
+    flex-direction: column;
+}

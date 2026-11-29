@@ -1,23 +1,46 @@
 .content-container {
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
     align-items: center;
-    margin: 40px 20px;
+    margin: 36px 0 10px;
 }
 
 .form-container {
     position: relative;
-    width: min(620px, 94%);
+    width: min(640px, 100%);
     background-color: var(--nb-card);
-    border: 2px solid var(--nb-ink);
-    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-    padding: 30px;
+    padding: 30px 30px 34px;
     box-shadow: 5px 7px 0 var(--nb-shadow);
 }
 
 .form-container h2 {
-    font-size: 40px;
-    text-align: center;
+    font-size: 38px;
+    color: var(--nb-ink);
+    margin-right: 90px;
+}
+
+.nb-contact__stamp {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    transform: rotate(5deg);
+}
+
+.nb-contact__postmark {
+    position: absolute;
+    top: 46px;
+    right: 84px;
+    font-size: 16px;
+    color: var(--nb-muted);
+    transform: rotate(-8deg);
+    max-width: 150px;
+    text-align: right;
+}
+
+.nb-contact__plane {
+    display: flex;
+    justify-content: flex-end;
+    padding: 6px 10vw 0 0;
 }
 
 .contact-form {
@@ -62,9 +85,9 @@ textarea:focus {
 }
 
 .submit {
-    border: 2px solid var(--nb-ink);
-    border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
     padding: 0.9rem 1.6rem;
+    font-family: var(--font-script);
+    font-size: 20px;
     text-align: center;
     background-color: var(--nb-ink);
     color: var(--nb-paper);

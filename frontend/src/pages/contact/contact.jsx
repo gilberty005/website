@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./contact.css";
 import { submitContactForm } from "../../utils/api";
+import { StampDoodle, PlaneDoodle } from "../../components/doodles/Doodles";
 
 export function Contact() {
  const [formData, setFormData] = useState({
@@ -53,11 +54,17 @@ export function Contact() {
  };
 
  return (
-   <>
-     <div className = "content-container">
-      {/*<Voronoi imageUrl={earth} />*/}
-      <div className="form-container">
-        <h2 className="gradient__text">Let's Connect!</h2>
+   <main className="nb-page nb-contact">
+     <div className="nb-page__heading">
+       <h1>send me a note</h1>
+       <span className="nb-page__aside">(postage's on me)</span>
+     </div>
+
+     <div className="content-container">
+      <div className="form-container hand tilt1">
+        <div className="nb-contact__stamp" aria-hidden="true"><StampDoodle /></div>
+        <span className="nb-contact__postmark script" aria-hidden="true">via gilbertworld post · ny</span>
+        <h2 className="script">to: gilbert</h2>
         <form onSubmit={handleSubmit} className="contact-form">
           <input
             type="text"
@@ -103,15 +110,17 @@ export function Contact() {
             {charCount}/3000
           </div>
           <br></br>
-          <input 
-            type="submit" 
-            className="submit focus-style" 
-            value={isSubmitting ? "Sending..." : "Send Message"}
+          <input
+            type="submit"
+            className="submit focus-style hand2"
+            value={isSubmitting ? "folding the paper plane..." : "mail it →"}
             disabled={isSubmitting}
           />
         </form>
       </div>
      </div>
-   </>
+
+     <div className="nb-contact__plane" aria-hidden="true"><PlaneDoodle /></div>
+   </main>
  );
 }

@@ -6,6 +6,7 @@ import './navbar.css';
 
 const links = [
   { to: '/', label: 'home', end: true },
+  { to: '/research', label: 'research' },
   { to: '/portfolio', label: 'portfolio' },
   { to: '/projects', label: 'projects' },
   { to: '/blog', label: 'blog' },
