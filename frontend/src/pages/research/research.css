@@ -78,6 +78,22 @@
     color: var(--nb-desc);
 }
 
+.nb-paper__authors {
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+    color: var(--nb-muted) !important;
+}
+
+.nb-paper__authors strong {
+    color: var(--nb-ink);
+}
+
+.nb-respage__footnote {
+    margin-top: 18px;
+    font-size: 18px;
+    color: var(--nb-muted);
+}
+
 .nb-paper__links {
     font-size: 19px;
     display: flex;

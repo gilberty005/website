@@ -247,7 +247,8 @@ textarea,
 
 .nb-article p { margin: 0 0 14px; }
 
-.nb-article ul {
+/* direct children only: nested widget markup (e.g. the carousel's ul) stays untouched */
+.nb-article > ul {
   margin: 0 0 14px;
   padding: 0;
   list-style: none;
@@ -256,12 +257,12 @@ textarea,
   gap: 10px;
 }
 
-.nb-article ul li {
+.nb-article > ul > li {
   position: relative;
   padding-left: 24px;
 }
 
-.nb-article ul li::before {
+.nb-article > ul > li::before {
   content: '';
   position: absolute;
   left: 0;
@@ -273,7 +274,7 @@ textarea,
   transform: rotate(-4deg);
 }
 
-.nb-article ul li:nth-child(even)::before { transform: rotate(4deg); }
+.nb-article > ul > li:nth-child(even)::before { transform: rotate(4deg); }
 
 .nb-article sup a { color: var(--nb-blue); }
 

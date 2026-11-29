@@ -6,32 +6,43 @@ const papers = [
   {
     num: '01',
     title: 'Seq@K: Evaluating language models under sequential feedback',
-    venue: 'Columbia Business School · submitted oct 2026',
-    status: 'preprint on arXiv',
+    venue: 'submitted oct 2026',
+    status: 'arXiv · under review @ TMLR',
+    authors: (
+      <>Thomson Yen*, <strong>Gilbert Yang</strong>*, Naimeng Ye*, Minghui Chen*, Dong Xia, Tianyi Shen,
+      Yechan Jeon, Yaqin Chen, Daksh Mittal, Fangyu Wu, Hongseok Namkoong</>
+    ),
     summary:
-      'When a model fails and gets feedback, does attempt two actually get smarter? Seq@K scores success within K sequential tries, feedback in the loop — and across 7 benchmarks and 16 frontier models it reshuffles the Pass@K rankings.',
+      'When a model fails and gets feedback, does attempt two actually get smarter? Seq@K scores success within K sequential tries, feedback in the loop — 12 feedback modes across 18 models and 9 benchmarks. Gains from resampling turn out to predict gains from feedback poorly.',
     links: [{ label: 'arXiv:2610.37859', url: 'https://arxiv.org/abs/2610.37859' }],
     doodle: <SeqDoodle />,
     boxClass: 'hand tilt1',
   },
   {
     num: '02',
-    title: 'A web-based, non-textual experiential-learning benchmark',
-    venue: 'Columbia Business School',
-    status: 'submitted · preprint soon',
+    title: 'Benchmarking in-context experiential learning across heterogeneous action and feedback channels',
+    venue: 'with Capital One Research',
+    status: 'under review @ ICLR 2027',
+    authors: (
+      <><strong>Gilbert Yang</strong>, Thomson Yen, Yaqin Chen, Dehao Yuan, Pranav Sankar,
+      Nam H. Nguyen, C. Bayan Bruss, Hongseok Namkoong</>
+    ),
     summary:
-      'The follow-up to BELA, with the text rail removed. Agents operate a real web interface — looking, clicking, and learning from what the page does back — so experience has to be earned through interaction rather than read off a transcript.',
+      "BELA's extension to the open web: an online shopping environment where agents infer preferences from dialogue and browsing behavior, not just text. A structured memory that grounds inferred preferences in observed evidence finally delivers sustained cross-episode improvement.",
     links: [],
     doodle: <BrowserDoodle />,
     boxClass: 'hand2 tilt2',
   },
   {
     num: '03',
-    title: 'Evaluating LLM agents under uncertainty: the fantasy-sports testbed',
-    venue: 'Columbia Business School',
-    status: 'submitted · preprint soon',
+    title: 'FantasyClash: Benchmarking strategic reasoning in fantasy sports',
+    venue: 'with Prof. Richard Zemel',
+    status: 'under review @ ICLR 2027',
+    authors: (
+      <><strong>Gilbert Yang</strong>*, Alena Chan*, Thomson Yen, Richard Zemel, Hongseok Namkoong</>
+    ),
     summary:
-      'An evaluation framework for sequential decision-making where events are deeply interconnected and feedback is noisy. Fantasy sports supply honest, externally-scored ground truth: every roster decision is a bet, and the league does not grade on a curve. (Yay hockey.)',
+      'A multi-agent benchmark where LLMs compete through budget-constrained auctions, lineup selection, and parimutuel betting over 16 NHL seasons. Seven interpretable strategies reveal non-transitive dominance — and agents that cannot reliably infer rival strategies from experience. (Yay hockey.)',
     links: [],
     doodle: <HockeyDoodle />,
     boxClass: 'hand tilt2',
@@ -39,10 +50,13 @@ const papers = [
   {
     num: '04',
     title: 'BELA: Benchmarking in-context experiential learning through repeated product recommendations',
-    venue: 'Columbia Business School · submitted nov 2025',
-    status: 'preprint on arXiv',
+    venue: 'submitted nov 2025',
+    status: 'arXiv · under review @ TMLR',
+    authors: (
+      <><strong>Gilbert Yang</strong>*, Yaqin Chen*, Thomson Yen*, Hongseok Namkoong</>
+    ),
     summary:
-      'A benchmark for experiential learning and active exploration: agents face repeated product-recommendation dialogues with incomplete knowledge, and are scored on whether each episode makes the next one better. Frontier models learn within an episode — but barely across them.',
+      'A benchmark for experiential learning and active exploration: 2B composable environments built from 71K products and 1M simulated shoppers. Frontier models learn within an episode — but barely across them, and they struggle to calibrate uncertainty or ask informative questions.',
     links: [
       { label: 'arXiv:2511.22130', url: 'https://arxiv.org/abs/2511.22130' },
       { label: 'benchmark site', url: 'https://www.experiential-learning-benchmark.com/' },
@@ -70,6 +84,7 @@ export function Research() {
                 <span className="nb-paper__status script">{p.status}</span>
               </div>
               <h2>{p.title}</h2>
+              {p.authors && <p className="nb-paper__authors">{p.authors}</p>}
               <p>{p.summary}</p>
               {p.links.length > 0 && (
                 <span className="nb-paper__links script">
@@ -85,6 +100,8 @@ export function Research() {
           </li>
         ))}
       </ol>
+
+      <span className="nb-respage__footnote script">* equal contribution</span>
     </main>
   );
 }

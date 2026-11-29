@@ -28,7 +28,7 @@ const entries = [
   {
     tag: 'evaluation',
     meta: 'decisions under uncertainty · submitted',
-    title: 'LLM agents under uncertainty (fantasy hockey edition)',
+    title: 'FantasyClash: strategic reasoning in fantasy sports',
     description:
       'Sequential decisions where everything is interconnected and feedback is noisy. Fantasy sports turn out to be an honest testbed. (Yay hockey.)',
     link: null,
