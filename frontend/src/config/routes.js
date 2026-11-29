@@ -11,7 +11,6 @@ export const routes = {
   lithum: '/lithum',
   frosci: '/frosci',
   pedestrian: '/pedestrian',
-  yhacks: '/yhacks',
   pokemon: '/pokemon',
   notFound: '*',
 };

@@ -1,42 +1,56 @@
-.Carousel {
-    max-width: 80%; 
-    margin: 0 auto; 
-  }
-  
-.Carousel img {
-    width: 100%; 
-    max-height: 80vh; 
-    object-fit: cover;        
-    object-position: center; 
+/* the photo reel, pinned into the notebook */
+.nb-carousel {
+    background: var(--nb-card);
+    padding: 12px;
+    margin: 0 0 30px;
+    box-shadow: 4px 6px 0 var(--nb-shadow);
 }
 
-.title_blog {
-    font-size: 36px;
-    text-align: center;
-    margin-bottom: 10px;
+.nb-carousel .carousel .slide img {
+    width: 100%;
+    max-height: 62vh;
+    object-fit: cover;
+    object-position: center;
 }
 
-.blog_content {
-    font-size: 18px;
-    line-height: 1.6;
-    color: white;
-    text-align: justify;
-    width: 70%;
-    margin-bottom: 40px;
+/* captions as sticky notes instead of the default black pill */
+.nb-carousel .carousel .slide .legend {
+    font-family: var(--font-script);
+    font-size: 20px;
+    line-height: 1.25;
+    background: var(--nb-hl);
+    color: #22201C;
+    border: 2px solid #22201C;
+    border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+    opacity: 1;
+    bottom: 26px;
+    padding: 8px 16px;
+    transform: rotate(-1deg);
+    margin-left: -45%;
+    width: 90%;
 }
 
-.subtitle {
-    font-size: 28px;
-    margin-top: 15px;
-    margin-bottom: 15px;
-    color: #81AFDD;
-    font-weight: 600;
+:root[data-theme='night'] .nb-carousel .carousel .slide .legend {
+    background: #3a3421;
+    color: var(--nb-ink);
+    border-color: var(--nb-ink);
 }
 
-.Blog {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+.nb-carousel .carousel .control-dots .dot {
+    background: var(--nb-ink);
+    box-shadow: none;
+    opacity: 0.35;
+}
+
+.nb-carousel .carousel .control-dots .dot.selected {
+    opacity: 1;
+    background: var(--nb-red);
+}
+
+.nb-carousel .carousel.carousel-slider .control-arrow {
+    opacity: 0.75;
+}
+
+.nb-carousel .carousel.carousel-slider .control-arrow:hover {
+    background: rgba(0, 0, 0, 0.15);
 }

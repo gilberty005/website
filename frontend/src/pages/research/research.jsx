@@ -32,8 +32,8 @@ const papers = [
   {
     num: '03',
     title: 'A web-based, non-textual experiential-learning environment',
-    venue: 'Columbia Business School · 2025 —',
-    status: 'building',
+    venue: 'Columbia Business School',
+    status: 'submitted · preprint soon',
     summary:
       'The follow-up to BELA, with the text rail removed. Agents operate a real web interface — looking, clicking, and learning from what the page does back — so experience has to be earned through interaction rather than read off a transcript.',
     links: [],
@@ -43,8 +43,8 @@ const papers = [
   {
     num: '04',
     title: 'Evaluating LLM agents under uncertainty: the fantasy-sports testbed',
-    venue: 'Columbia Business School · 2025 —',
-    status: 'in progress',
+    venue: 'Columbia Business School',
+    status: 'submitted · preprint soon',
     summary:
       'An evaluation framework for sequential decision-making where events are deeply interconnected and feedback is noisy. Fantasy sports supply honest, externally-scored ground truth: every roster decision is a bet, and the league does not grade on a curve. (Yay hockey.)',
     links: [],

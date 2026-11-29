@@ -149,6 +149,128 @@ textarea,
   font-family: var(--font-script);
 }
 
+/* long-form entries (project writeups, journal entries) */
+.nb-article {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 44px 32px 40px;
+  width: 100%;
+}
+
+.nb-article__back {
+  font-family: var(--font-script);
+  font-size: 20px;
+  display: inline-block;
+  margin-bottom: 18px;
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.nb-article__back:hover { color: var(--nb-red); }
+
+.nb-article h1 {
+  margin: 0 0 6px;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--nb-ink);
+  font-family: var(--font-script);
+  line-height: 1.1;
+}
+
+.nb-article__meta {
+  font-family: var(--font-script);
+  font-size: 20px;
+  color: var(--nb-red);
+  display: block;
+  margin-bottom: 22px;
+}
+
+.nb-article__figure {
+  position: relative;
+  margin: 0 0 30px;
+  background: var(--nb-pframe);
+  border: 1px solid var(--nb-pedge);
+  padding: 10px 10px 12px;
+  box-shadow: 4px 6px 0 var(--nb-shadow);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.nb-article__figure img {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  background: var(--nb-photo);
+}
+
+.nb-article__figure figcaption {
+  margin-top: 10px;
+  font-family: var(--font-script);
+  font-size: 20px;
+  text-align: center;
+  color: var(--nb-muted);
+}
+
+.nb-article h2 {
+  margin: 30px 0 10px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--nb-blue);
+  font-family: var(--font-script);
+}
+
+.nb-article p,
+.nb-article li {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--nb-desc);
+}
+
+.nb-article p { margin: 0 0 14px; }
+
+.nb-article ul {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nb-article ul li {
+  position: relative;
+  padding-left: 24px;
+}
+
+.nb-article ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 13px;
+  height: 2px;
+  background: var(--nb-red);
+  border-radius: 2px;
+  transform: rotate(-4deg);
+}
+
+.nb-article ul li:nth-child(even)::before { transform: rotate(4deg); }
+
+.nb-article sup a { color: var(--nb-blue); }
+
+.nb-article__footnote {
+  margin-top: 36px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--nb-ring);
+  font-size: 13.5px;
+  color: var(--nb-muted);
+}
+
+.nb-article__footnote a { color: var(--nb-blue); }
+.nb-article__footnote a:hover { color: var(--nb-red); }
+
 /* sticky-tape strips for photos pinned into the notebook */
 .nb-tape {
   position: absolute;

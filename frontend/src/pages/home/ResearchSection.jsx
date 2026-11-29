@@ -27,23 +27,23 @@ const entries = [
   },
   {
     tag: 'environment',
-    meta: 'Columbia Business School · 2025 —',
+    meta: 'Columbia Business School · submitted',
     title: 'The benchmark, but non-textual: a web-based world',
     description:
-      'Same question, harder habitat. Rebuilding BELA as an interactive web environment, so the agent has to look, click, and learn — not just read.',
+      'Same question, harder habitat. BELA rebuilt as an interactive web environment, so the agent has to look, click, and learn — not just read.',
     link: null,
-    linkLabel: '→ under construction',
+    linkLabel: '→ preprint coming soon',
     doodle: <BrowserDoodle />,
     boxClass: 'hand tilt1',
   },
   {
     tag: 'evaluation',
-    meta: 'Columbia Business School · 2025 —',
+    meta: 'Columbia Business School · submitted',
     title: 'LLM agents under uncertainty (fantasy hockey edition)',
     description:
       'Sequential decisions where everything is interconnected and feedback is noisy. Fantasy sports turn out to be an honest testbed. (Yay hockey.)',
     link: null,
-    linkLabel: '→ in progress',
+    linkLabel: '→ preprint coming soon',
     doodle: <HockeyDoodle />,
     boxClass: 'hand2 tilt2',
   },
@@ -53,6 +53,7 @@ const ResearchSection = () => (
   <section id="research" className="nb-research">
     <div className="nb-research__heading">
       <h2 className="script">what I'm working on</h2>
+      <span className="script nb-research__aside">(one question, four angles: do agents actually learn?)</span>
     </div>
 
     {entries.map((entry) => (

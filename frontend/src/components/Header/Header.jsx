@@ -28,9 +28,13 @@ const Header = () => (
           <span className="nb-hero__check hand2"><CheckMark /></span>
           score sequential feedback — Seq@K
         </span>
+        <span className="nb-hero__todo">
+          <span className="nb-hero__check hand"><CheckMark /></span>
+          build the web-based world
+        </span>
         <span className="nb-hero__todo nb-hero__todo--open">
-          <span className="nb-hero__check hand"></span>
-          build the web-based world (in progress)
+          <span className="nb-hero__check hand2"></span>
+          take a nap (pending since 2023)
         </span>
       </div>
       <div className="nb-hero__actions">

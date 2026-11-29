@@ -10,7 +10,6 @@ import { Frosci } from './pages/frosci/frosci.jsx';
 import { Notfound } from './pages/notfound/notfound.jsx';
 import Footer from './components/Footer/Footer';
 import { Pedestrian } from './pages/projects/project_details/pedestrian.jsx';
-import { YHacks } from './pages/projects/project_details/yhacks.jsx';
 import { Pokemon } from './pages/blog/blogs/pokemon.jsx';
 import Navbar from './components/navbar/Navbar';
 import { routes, hideNavbarFooterRoutes } from './config/routes';
@@ -33,7 +32,6 @@ const RouteWrapper = () => {
         <Route path={routes.lithum} element={<Lithum />} />
         <Route path={routes.frosci} element={<Frosci />} />
         <Route path={routes.pedestrian} element={<Pedestrian />} />
-        <Route path={routes.yhacks} element={<YHacks />} />
         <Route path={routes.pokemon} element={<Pokemon />} />
         <Route path={routes.notFound} element={<Notfound />} />
       </Routes>
