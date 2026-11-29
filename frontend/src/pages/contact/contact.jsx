@@ -99,7 +99,7 @@ export function Contact() {
             onChange={handleChange}
             required
           />
-          <div style={{ textAlign: 'right', color: 'grey' }}>
+          <div className="char-count">
             {charCount}/3000
           </div>
           <br></br>

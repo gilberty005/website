@@ -1,43 +1,58 @@
 import React, { useState } from 'react';
 import { RiMenu3Line, RiCloseLine } from 'react-icons/ri';
-import './navbar.css'; 
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
+import ThemeToggle from '../ThemeToggle/ThemeToggle';
+import './navbar.css';
 
+const links = [
+  { to: '/', label: 'home', end: true },
+  { to: '/portfolio', label: 'portfolio' },
+  { to: '/projects', label: 'projects' },
+  { to: '/blog', label: 'blog' },
+  { to: '/contact', label: 'contact' },
+];
 
-const Menu = () => (
-    <>
-    <p><Link to="/">Home</Link></p>
-    <p><Link to="/portfolio">Portfolio</Link></p>
-    <p><Link to="/projects">Projects</Link></p>
-    <p><Link to="/blog">Blog</Link></p>
-    <p><Link to="/contact">Contact</Link></p>
-    </>
+const Menu = ({ onNavigate }) => (
+  <>
+    {links.map((link) => (
+      <NavLink
+        key={link.to}
+        to={link.to}
+        end={link.end}
+        onClick={onNavigate}
+        className={({ isActive }) => (isActive ? 'nav-link nav-link--active' : 'nav-link')}
+      >
+        {link.label}
+      </NavLink>
+    ))}
+  </>
 );
 
-const Navbar = ({ signOut }) => {
-    const [toggleMenu, setToggleMenu] = useState(false); 
+const Navbar = () => {
+  const [toggleMenu, setToggleMenu] = useState(false);
 
-    return (
-        <div className="gilbert__navbar">
-            <div className="gilbert__navbar-links">
-                <div className="gilbert__navbar-links_container">
-                    <Menu />
-                </div>
-            </div>
-            <div className="gilbert__navbar_menu gilbert__navbar-menu-mobile">
-            {toggleMenu
-                ? <RiCloseLine color="#fff" size={27} onClick={() => setToggleMenu(false)} />
-                : <RiMenu3Line color="#fff" size={27} onClick={() => setToggleMenu(true)} />}
-            {toggleMenu && (
-                <div className="gilbert__navbar-menu_container scale-up-center">
-                    <div className="gilbert__navbar-menu_container-links"> 
-                        <Menu />
-                    </div>
-                </div>
-            )}
-            </div>
-        </div>
-    );
+  return (
+    <nav className="nb-navbar">
+      <NavLink to="/" className="nb-navbar__brand script">gilbert yang</NavLink>
+
+      <div className="nb-navbar__links script">
+        <Menu />
+        <ThemeToggle />
+      </div>
+
+      <div className="nb-navbar__mobile">
+        {toggleMenu
+          ? <RiCloseLine className="nb-navbar__burger" size={27} onClick={() => setToggleMenu(false)} />
+          : <RiMenu3Line className="nb-navbar__burger" size={27} onClick={() => setToggleMenu(true)} />}
+        {toggleMenu && (
+          <div className="nb-navbar__menu hand script">
+            <Menu onNavigate={() => setToggleMenu(false)} />
+            <ThemeToggle />
+          </div>
+        )}
+      </div>
+    </nav>
+  );
 };
 
-export default Navbar; 
+export default Navbar;

@@ -1,14 +1,12 @@
-import './home.css'; 
-import Header from '../../components/Header/Header'; 
-
+import './home.css';
+import Header from '../../components/Header/Header';
+import ResearchSection from './ResearchSection';
 
 export function Home() {
-    return (
-      <div className = "App">
-        <div className = "gradient_bg">
-          <Header /> 
-        </div>
-      </div>
-    )
-  }
-  
+  return (
+    <main>
+      <Header />
+      <ResearchSection />
+    </main>
+  );
+}

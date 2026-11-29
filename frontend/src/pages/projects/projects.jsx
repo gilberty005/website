@@ -68,7 +68,10 @@ export function Projects() {
           {uniqueTags.map(tag => (
             <button
               key={tag}
-              className={`py-2 px-4 rounded-md ${selectedTag === tag ? 'bg-blue-500 text-white' : 'bg-tertiary'}`}
+              className="py-2 px-4 hand2"
+              style={selectedTag === tag
+                ? { background: 'var(--nb-ink)', color: 'var(--nb-paper)', borderColor: 'var(--nb-ink)', cursor: 'pointer' }
+                : { background: 'var(--nb-card)', color: 'var(--nb-ink)', cursor: 'pointer' }}
               onClick={() => handleTagClick(tag)}
             >
               #{tag}
@@ -76,7 +79,8 @@ export function Projects() {
           ))}
           {selectedTag && (
             <button
-              className='py-2 px-4 rounded-md bg-red-500 text-white'
+              className='py-2 px-4 hand'
+              style={{ background: 'var(--nb-red)', color: 'var(--nb-paper)', borderColor: 'var(--nb-red)', cursor: 'pointer' }}
               onClick={() => setSelectedTag("")}
             >
               Clear Filter

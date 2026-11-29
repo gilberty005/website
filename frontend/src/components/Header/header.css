@@ -1,160 +1,165 @@
-.gilbert__header {
+.nb-hero {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 32px 20px;
+    width: 100%;
     display: flex;
-    flex-direction: row;
-}
-
-.gilbert__header-content .welcome-text {
-    align-self: flex-start; 
-    text-align: left; 
-}
-
-.gilbert__header-content {
-    flex: 1;
-    display: flex;
-    justify-content: center;
+    flex-wrap: wrap;
+    gap: 56px;
     align-items: flex-start;
+}
+
+.nb-hero__content {
+    flex: 999 1 460px;
+    min-width: 0;
+    display: flex;
     flex-direction: column;
-
-    margin-right: 5rem;
+    gap: 16px;
 }
 
-.gilbert__header-content h1 {
-    font-family: var(--font-family);
-    font-weight: 800;
-    font-size: 62px;
-    line-height: 75px;
-    letter-spacing: -0.04em;
+.nb-hero__eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--nb-red);
+    font-weight: 700;
 }
 
-.gilbert__header-content p {
-    font-family: var(--font-family);
-    font-weight: 400;
-    font-size: 20px;
-    line-height: 28px;
-    color: var(--color-text);
-
-    margin-top: 1.5rem;
+.nb-hero__title {
+    margin: 0;
+    font-size: 64px;
+    line-height: 1.05;
+    font-weight: 700;
+    color: var(--nb-ink);
 }
 
-.gilbert__header-content__input {
-    width: 100%;
-    margin: 2rem 0 1rem;
+.nb-hero__bio {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--nb-desc);
+    max-width: 540px;
+}
 
+.nb-hero__todos {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 22px;
+    margin-top: 6px;
+    color: var(--nb-ink);
 }
 
-.gilbert__header-content__input input {
-    flex: 2;
-    width: 100%;
-    min-height: 50px;
-    font-family: var(--font-family);
-    font-weight: 400;
-    font-size: 20px;
-    line-height: 28px;
-    background: var(--color-footer);
-    border: 2px solid var(--color-footer);
-    padding: 0 1rem;
-    outline: none;
-    color: #fff;
-
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
+.nb-hero__todo {
+    display: flex;
+    gap: 12px;
+    align-items: center;
 }
 
-.gilbert__header-content__input button {
-    flex: 0.6;
-    width: auto;
-    min-height: 50px;
+.nb-hero__todo--open {
+    color: var(--nb-muted);
+}
+
+.nb-hero__check {
+    width: 19px;
+    height: 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+}
+
+.nb-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+    align-items: center;
+}
+
+.nb-btn {
     font-family: var(--font-family);
-    font-weight: 400;
-    font-size: 20px;
-    line-height: 28px;
-    background: #742087;
-    border: 2px solid #742087;
-    padding: 0 1rem;
-    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 11px 22px;
+    background: var(--nb-card);
+    color: var(--nb-ink);
     cursor: pointer;
-    outline: none;
-
-    border-top-right-radius: 5px;
-    border-bottom-right-radius: 5px;
+    display: inline-block;
 }
 
-.gilbert__header-image {
-    flex: 1;
-    max-width: 33%;
+.nb-btn--primary {
+    background: var(--nb-ink);
+    color: var(--nb-paper);
+    border-color: var(--nb-ink);
+}
+
+.nb-btn:hover {
+    border-color: var(--nb-red);
+    color: var(--nb-red);
+}
+
+.nb-btn--primary:hover {
+    background: var(--nb-red);
+    border-color: var(--nb-red);
+    color: var(--nb-paper);
+}
+
+.nb-hero__links {
+    font-size: 19px;
+    color: var(--nb-blue);
+}
+
+.nb-hero__links a {
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.nb-hero__links a:hover {
+    color: var(--nb-red);
+}
+
+.nb-hero__photo {
+    flex: 1 1 280px;
+    max-width: 330px;
     display: flex;
-    justify-content: center; /* Center horizontally */
-    align-items: center; /* Center vertically */
+    flex-direction: column;
+    align-items: center;
 }
 
-.gilbert__header-image img {
-    width: 100%;
-    height: 100%;
-    border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(174, 103, 250, 0.15), 
-                0 0 40px rgba(174, 103, 250, 0.1);
-    border: 1px solid rgba(174, 103, 250, 0.2);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+.nb-polaroid {
+    background: var(--nb-pframe);
+    padding: 12px 12px 14px;
+    box-shadow: 4px 6px 0 var(--nb-shadow);
+    border: 1px solid var(--nb-pedge);
+    margin: 0;
+    transition: background-color 0.4s ease, border-color 0.4s ease;
 }
 
-.gilbert__header-image img:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 25px 70px rgba(174, 103, 250, 0.25), 
-                0 0 50px rgba(174, 103, 250, 0.15);
+.nb-polaroid img {
+    width: 260px;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    background: var(--nb-photo);
 }
 
-@media screen and (max-width: 1050px) {
-    .gilbert__header {
-        flex-direction: column;
-    }
-
-    .gilbert__header-content {
-        margin: 0 0 3rem;
-    }
+.nb-polaroid figcaption {
+    margin-top: 10px;
+    font-size: 22px;
+    text-align: center;
+    color: var(--nb-ink);
 }
 
 @media screen and (max-width: 650px) {
-    .gilbert__header-content h1 {
+    .nb-hero__title {
         font-size: 48px;
-        line-height: 60px;
     }
 
-    .gilbert__header-content p {
-        font-size: 16px;
-        line-height: 24px;
-    }
-    
-    .gilbert__header-content__people {
-        flex-direction: column;
-    }
-
-    .gilbert__header-content__people p {
-        margin: 0;
-    }
-
-    .gilbert__header-content__input input,
-    .gilbert__header-content__input button {
-        font-size: 16px;
-        line-height: 24px;
-    }
-}
-
-@media screen and (max-width: 490px) {
-    .gilbert__header-content h1 {
-        font-size: 36px;
-        line-height: 48px;
-    }
-
-    .gilbert__header-content p {
-        font-size: 14px;
-        line-height: 24px;
-    }
-
-    .gilbert__header-content__input input,
-    .gilbert__header-content__input button {
-        font-size: 12px;
-        line-height: 16px;
+    .nb-hero {
+        padding-top: 36px;
+        gap: 36px;
     }
 }
