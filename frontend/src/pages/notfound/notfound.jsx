@@ -159,13 +159,28 @@ function DrawShotGame() {
             }
             const power = Math.min(19, Math.max(8, span * 0.05 + pathLen * 0.02));
 
-            /* swing: translate the stick so its blade meets the puck */
+            /* swing: translate the stick so its blade meets the puck, and
+               wind up in whichever rotation moves the blade AWAY from the
+               puck first, so the downswing sweeps forward into it */
+            const ux = st.puck.x - last.x;
+            const uy = st.puck.y - last.y;
+            const rx = last.x - first.x;
+            const ry = last.y - first.y;
+            const rot = (-ry * ux + rx * uy) >= 0 ? 1 : -1;
+
+            /* the stick can only lunge so far: draw it too far away and
+               the swing is an air ball */
+            const dist = Math.hypot(ux, uy) || 1;
+            const reach = span * 1.1 + 60;
+            const frac = Math.min(1, reach / dist);
+
             st.stick = {
                 pts,
                 t: 0,
                 cur: null,
-                tx: st.puck.x - last.x - dirX * (PUCK_R + 1),
-                ty: st.puck.y - last.y - dirY * (PUCK_R + 1),
+                rot,
+                tx: (ux - dirX * (PUCK_R + 1)) * frac,
+                ty: (uy - dirY * (PUCK_R + 1)) * frac,
                 dirX, dirY, power,
             };
         };
@@ -193,6 +208,7 @@ function DrawShotGame() {
                 theta = -THETA_MAX + (THETA_MAX + THETA_F) * k * k;   // accelerating downswing
                 e = Math.min(1, (k / K_C) * (k / K_C));               // arrive at the puck as theta crosses 0
             }
+            theta *= s.rot || 1;                                      // wind away from the puck, swing into it
             const h = s.pts[0];
             const cos = Math.cos(theta);
             const sin = Math.sin(theta);
@@ -274,10 +290,15 @@ function DrawShotGame() {
                         const d = segDist(st.puck, prev[Math.min(i, prev.length - 1)], cur[i]);
                         if (d < bestD) { bestD = d; hitI = i; }
                     }
-                    if (bestD > PUCK_R + 5 && t < 1) hitI = -1;   // no touch yet
+                    if (bestD > PUCK_R + 5) hitI = -1;   // contact is earned, not given
                 }
 
-                if (hitI >= 0) {
+                if (hitI < 0 && t >= 1) {
+                    /* full swing, no puck: a whiff */
+                    showHint("a majestic swing. the puck is untouched.");
+                    st.swingOut = { s, alpha: 1 };
+                    st.stick = null;
+                } else if (hitI >= 0) {
                     /* the puck flies the way the striking point was moving,
                        as hard as the blade was actually traveling */
                     const a = prev[Math.min(hitI, prev.length - 1)];

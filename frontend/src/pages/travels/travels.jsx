@@ -87,6 +87,56 @@ export function Travels() {
   const viewRef = useRef(view);
   viewRef.current = view;
 
+  /* the photo overlays the map, taped on; tearing it off dismisses it */
+  const [pull, setPull] = useState(null);       // {dx,dy} while held
+  const [tearing, setTearing] = useState(null); // fling vector once ripped
+  const pullRef = useRef(null);
+  const tearStart = useRef(null);
+
+  const onTearDown = (e) => {
+    e.stopPropagation();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    tearStart.current = { x: e.clientX, y: e.clientY };
+    pullRef.current = { dx: 0, dy: 0 };
+    setPull(pullRef.current);
+  };
+  const onTearMove = (e) => {
+    if (!tearStart.current) return;
+    pullRef.current = { dx: e.clientX - tearStart.current.x, dy: e.clientY - tearStart.current.y };
+    setPull(pullRef.current);
+  };
+  const onTearUp = () => {
+    if (!tearStart.current) return;
+    tearStart.current = null;
+    const p = pullRef.current || { dx: 0, dy: 0 };
+    if (Math.hypot(p.dx, p.dy) > 70) {
+      setTearing(p);
+      setTimeout(() => {
+        setActive(null);
+        setTearing(null);
+        setPull(null);
+        pullRef.current = null;
+      }, 520);
+    } else {
+      pullRef.current = null;
+      setPull(null);
+    }
+  };
+
+  const overlayStyle = tearing
+    ? {
+        transform: `translate(calc(-50% + ${tearing.dx * 5}px), calc(-50% + ${tearing.dy * 5}px)) rotate(${Math.sign(tearing.dx || 1) * 28}deg)`,
+        opacity: 0,
+        transition: 'transform 0.5s ease-in, opacity 0.45s ease-in',
+      }
+    : pull
+      ? {
+          transform: `translate(calc(-50% + ${pull.dx}px), calc(-50% + ${pull.dy}px)) rotate(${-2 + pull.dx * 0.04}deg)`,
+          transition: 'none',
+          cursor: 'grabbing',
+        }
+      : undefined;
+
   const svgRef = useRef(null);
   const ptrs = useRef(new Map());
   const gesture = useRef(null);
@@ -175,8 +225,9 @@ export function Travels() {
 
   const onPointerUp = (e) => {
     /* pointer capture retargets click events to the svg, so pins are
-       hit-tested by hand on release instead */
-    if (!didPan.current && ptrs.current.size === 1) {
+       hit-tested by hand on release instead; while a photo is taped
+       over the map, it has to be torn off before the next pin */
+    if (!didPan.current && ptrs.current.size === 1 && !active) {
       const r = svgRef.current.getBoundingClientRect();
       const v = viewRef.current;
       const mx = v.x + ((e.clientX - r.left) / r.width) * v.w;
@@ -259,26 +310,35 @@ export function Travels() {
             );
           })}
         </svg>
+
+        {current && (
+          <div
+            className="nb-travels__overlay"
+            style={overlayStyle}
+            onPointerDown={onTearDown}
+            onPointerMove={onTearMove}
+            onPointerUp={onTearUp}
+            onPointerCancel={onTearUp}
+          >
+            {current.img ? (
+              <figure className="nb-polaroid">
+                <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
+                <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
+                <img src={current.img} alt={current.name} draggable="false" />
+                <figcaption className="script">{current.caption}</figcaption>
+                <span className="nb-travels__tearhint script">(rip it off to keep exploring)</span>
+              </figure>
+            ) : (
+              <div className="nb-scrapnote script nb-travels__pendingnote">
+                {current.name}: photo still in the camera roll. it'll get taped in.
+                <span className="nb-travels__tearhint script">(rip this off to keep exploring)</span>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
-      {current ? (
-        current.img ? (
-          <div className="nb-travels__photo">
-            <figure className="nb-polaroid tilt2">
-              <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
-              <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
-              <img src={current.img} alt={current.name} />
-              <figcaption className="script">{current.caption}</figcaption>
-            </figure>
-          </div>
-        ) : (
-          <div className="nb-travels__pending nb-scrapnote script tilt2">
-            {current.name}: photo still in the camera roll. it'll get taped in.
-          </div>
-        )
-      ) : (
-        <span className="nb-travels__hint script">more pins pending. the passport is doing its best.</span>
-      )}
+      <span className="nb-travels__hint script">more pins pending. the passport is doing its best.</span>
     </main>
   );
 }
