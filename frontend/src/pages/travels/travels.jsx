@@ -34,6 +34,21 @@ const places = [
     img: pokemon6,
     caption: "pokémon center pilgrimage. everything was sold out.",
   },
+  /* photos to be taped in */
+  { name: "vancouver", x: 158, y: 118 },
+  { name: "seattle", x: 160, y: 123 },
+  { name: "san francisco", x: 160, y: 151 },
+  { name: "toronto", x: 279, y: 134 },
+  { name: "boston", x: 303, y: 138 },
+  { name: "bahamas", x: 285, y: 188 },
+  { name: "puerto rico", x: 315, y: 207 },
+  { name: "paris", x: 507, y: 119 },
+  { name: "amsterdam", x: 514, y: 109 },
+  { name: "brussels", x: 512, y: 113 },
+  { name: "venice", x: 534, y: 129 },
+  { name: "beijing", x: 823, y: 145 },
+  { name: "zhengzhou", x: 816, y: 160 },
+  { name: "shanghai", x: 838, y: 170 },
 ];
 
 /*
@@ -91,8 +106,8 @@ export function Travels() {
                 className={`nb-travels__pin ${isActive ? "nb-travels__pin--active" : ""}`}
                 onClick={() => setActive(isActive ? null : p.name)}
               >
-                {/* generous invisible hit area for fingers */}
-                <circle cx={p.x} cy={p.y} r="26" fill="transparent" />
+                {/* invisible hit area for fingers; small enough that clustered pins stay clickable */}
+                <circle cx={p.x} cy={p.y} r="14" fill="transparent" />
                 <path
                   d={`M ${p.x} ${p.y} C ${p.x - 9} ${p.y - 12}, ${p.x - 7} ${p.y - 24}, ${p.x} ${p.y - 25} C ${p.x + 7} ${p.y - 24}, ${p.x + 9} ${p.y - 12}, ${p.x} ${p.y} Z`}
                   className="nb-travels__pinhead"
@@ -108,14 +123,20 @@ export function Travels() {
       </div>
 
       {current ? (
-        <div className="nb-travels__photo">
-          <figure className="nb-polaroid tilt2">
-            <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
-            <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
-            <img src={current.img} alt={current.name} />
-            <figcaption className="script">{current.caption}</figcaption>
-          </figure>
-        </div>
+        current.img ? (
+          <div className="nb-travels__photo">
+            <figure className="nb-polaroid tilt2">
+              <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
+              <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
+              <img src={current.img} alt={current.name} />
+              <figcaption className="script">{current.caption}</figcaption>
+            </figure>
+          </div>
+        ) : (
+          <div className="nb-travels__pending nb-scrapnote script tilt2">
+            {current.name}: photo still in the camera roll. it'll get taped in.
+          </div>
+        )
       ) : (
         <span className="nb-travels__hint script">more pins pending. the passport is doing its best.</span>
       )}

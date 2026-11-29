@@ -49,14 +49,19 @@
     fill: var(--nb-card);
 }
 
+/* 17 pins get crowded, so names only appear for the pin you're on */
 .nb-travels__label {
     font-family: var(--font-script);
-    font-size: 19px;
-    fill: var(--nb-blue);
+    font-size: 18px;
+    fill: var(--nb-red);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
 }
 
+.nb-travels__pin:hover .nb-travels__label,
 .nb-travels__pin--active .nb-travels__label {
-    fill: var(--nb-red);
+    opacity: 1;
 }
 
 .nb-travels__photo {
@@ -76,6 +81,12 @@
     height: auto;
     max-height: 320px;
     object-fit: cover;
+}
+
+.nb-travels__pending {
+    margin: 30px auto 10px;
+    font-size: 23px;
+    animation: nb-pop-in 0.3s ease;
 }
 
 .nb-travels__hint {
