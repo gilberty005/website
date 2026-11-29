@@ -174,6 +174,23 @@ export function Travels() {
   };
 
   const onPointerUp = (e) => {
+    /* pointer capture retargets click events to the svg, so pins are
+       hit-tested by hand on release instead */
+    if (!didPan.current && ptrs.current.size === 1) {
+      const r = svgRef.current.getBoundingClientRect();
+      const v = viewRef.current;
+      const mx = v.x + ((e.clientX - r.left) / r.width) * v.w;
+      const my = v.y + ((e.clientY - r.top) / r.height) * vh(v.w);
+      const reach = 18 * (v.w / 1000);   // pins render at constant screen size
+      let hit = null;
+      let bestD = Infinity;
+      for (const p of places) {
+        const d = Math.hypot(mx - p.x, my - (p.y - 12 * (v.w / 1000)));
+        if (d < reach && d < bestD) { bestD = d; hit = p.name; }
+      }
+      if (hit) setActive((prev) => (prev === hit ? null : hit));
+    }
+
     ptrs.current.delete(e.pointerId);
     if (ptrs.current.size === 1) {
       const [rest] = [...ptrs.current.values()];
@@ -227,12 +244,9 @@ export function Travels() {
                 key={p.name}
                 className={`nb-travels__pin ${isActive ? "nb-travels__pin--active" : ""}`}
                 transform={`translate(${p.x} ${p.y}) scale(${pinScale}) translate(${-p.x} ${-p.y})`}
-                onClick={() => {
-                  if (didPan.current) return;
-                  setActive(isActive ? null : p.name);
-                }}
               >
-                <circle cx={p.x} cy={p.y} r="14" fill="transparent" />
+                {/* hover area; actual clicks are hit-tested in onPointerUp */}
+                <circle cx={p.x} cy={p.y - 12} r="16" fill="transparent" />
                 <path
                   d={`M ${p.x} ${p.y} C ${p.x - 9} ${p.y - 12}, ${p.x - 7} ${p.y - 24}, ${p.x} ${p.y - 25} C ${p.x + 7} ${p.y - 24}, ${p.x + 9} ${p.y - 12}, ${p.x} ${p.y} Z`}
                   className="nb-travels__pinhead"

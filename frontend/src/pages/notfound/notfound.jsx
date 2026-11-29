@@ -170,18 +170,28 @@ function DrawShotGame() {
             };
         };
 
-        /* the stick's pose at swing time t: windup rotation around the
-           handle, then accelerating translation into the puck */
+        /*
+         * Swing model: a real backswing (~63 deg), then an accelerating
+         * downswing that sweeps the blade THROUGH the puck's position at
+         * peak angular speed and follows through past it. The translation
+         * finishes exactly when the stick returns to its drawn angle, so
+         * contact happens mid-arc with the blade genuinely moving.
+         */
+        const THETA_MAX = 1.1;    // backswing, rad
+        const THETA_F = 0.6;      // follow-through, rad
+        const K_C = Math.sqrt(THETA_MAX / (THETA_MAX + THETA_F));
+
         const stickPose = (s, t) => {
             let theta;
             let e;
-            if (t < 0.35) {
-                theta = -1.43 * t;           // wind back to about -0.5 rad
+            if (t < 0.4) {
+                const k = t / 0.4;
+                theta = -THETA_MAX * k * (2 - k);                     // ease into the top of the backswing
                 e = 0;
             } else {
-                const k = (t - 0.35) / 0.65;
-                theta = -0.5 * (1 - k);      // whip forward
-                e = k * k;                   // accelerating into contact
+                const k = (t - 0.4) / 0.6;
+                theta = -THETA_MAX + (THETA_MAX + THETA_F) * k * k;   // accelerating downswing
+                e = Math.min(1, (k / K_C) * (k / K_C));               // arrive at the puck as theta crosses 0
             }
             const h = s.pts[0];
             const cos = Math.cos(theta);
@@ -251,13 +261,13 @@ function DrawShotGame() {
             if (st.stick) {
                 const s = st.stick;
                 const prev = s.cur || stickPose(s, s.t);
-                s.t += 0.045;
+                s.t += 0.035;
                 const t = Math.min(1, s.t);
                 const cur = stickPose(s, t);
                 s.cur = cur;
 
                 let hitI = -1;
-                if (t >= 0.35) {
+                if (t >= 0.42) {   // only the downswing can hit; backswings don't score
                     /* check the path each stick point swept this frame */
                     let bestD = Infinity;
                     for (let i = 0; i < cur.length; i++) {
@@ -268,20 +278,29 @@ function DrawShotGame() {
                 }
 
                 if (hitI >= 0) {
-                    /* the puck flies the way the striking point was moving */
+                    /* the puck flies the way the striking point was moving,
+                       as hard as the blade was actually traveling */
                     const a = prev[Math.min(hitI, prev.length - 1)];
                     const b = cur[hitI];
                     let vx = b.x - a.x;
                     let vy = b.y - a.y;
                     let m = Math.hypot(vx, vy);
                     if (m < 1.5) { vx = s.dirX; vy = s.dirY; m = 1; }
-                    st.puck.vx = (vx / m) * s.power;
-                    st.puck.vy = (vy / m) * s.power;
+                    const shot = Math.min(24, Math.max(8, m * 0.9 + s.power * 0.4));
+                    st.puck.vx = (vx / m) * shot;
+                    st.puck.vy = (vy / m) * shot;
                     st.puck.moving = true;
-                    st.ghost = { tpts: cur };   // freeze the stick right at contact
-                    st.ghostAlpha = 1;
+                    st.swingOut = { s, alpha: 1 };   // follow through, don't freeze
                     st.stick = null;
                 }
+            }
+
+            /* follow-through: the stick keeps swinging past contact as it fades */
+            if (st.swingOut) {
+                const so = st.swingOut;
+                so.s.t = Math.min(1, so.s.t + 0.035);
+                so.alpha -= so.s.t >= 1 ? 0.06 : 0.025;
+                if (so.alpha <= 0) st.swingOut = null;
             }
 
             const p = st.puck;
@@ -414,6 +433,9 @@ function DrawShotGame() {
         const drawStrokeLayer = () => {
             if (st.drawing) drawStick(st.stroke, 0, 0, 0.9);
             if (st.stick) drawStick(st.stick.cur || st.stick.pts, 0, 0, 1);
+            if (st.swingOut) {
+                drawStick(stickPose(st.swingOut.s, st.swingOut.s.t), 0, 0, Math.max(0, st.swingOut.alpha));
+            }
             if (st.ghost && st.ghostAlpha > 0) {
                 drawStick(st.ghost.tpts, 0, 0, st.ghostAlpha);
                 st.ghostAlpha -= 0.04;
