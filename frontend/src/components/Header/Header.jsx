@@ -13,12 +13,13 @@ const scrollToResearch = () => {
 const Header = () => (
   <header className="nb-hero">
     <div className="nb-hero__content">
-      <h1 className="nb-hero__title script">Hi — I'm Gilbert.</h1>
+      <h1 className="nb-hero__title script">Hi, I'm Gilbert.</h1>
       <Squiggle />
       <p className="nb-hero__bio">
-        A junior at Columbia keeping this notebook on <span className="hi">how models learn from experience</span> and{' '}
-        <span className="hi">how to tell when they actually do</span>. CS &amp; Econ-Math by day; benchmarks,
-        agents, and the occasional platformer by night.
+        A senior at Columbia thinking about how to get LLMs to think better. This notebook collects
+        my past thoughts and experiments, things that will probably haunt me in a few years. When
+        I'm not thinking, I'm playing table tennis, badminton, or pickleball. Or I'm off journeying
+        on the other side of the world. Hard to say.
       </p>
       <div className="nb-hero__todos script">
         <span className="nb-hero__todo">

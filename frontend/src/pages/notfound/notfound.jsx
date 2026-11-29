@@ -3,9 +3,9 @@ import './notfound.css';
 import { Link } from 'react-router-dom';
 
 /* ------------------------------------------------------------------ */
-/* Draw your shot: sketch a stroke through the puck and it fires along */
-/* your line. The net moves every round and the goalie patrols it.     */
-/* Hand-drawn on canvas with theme colors — no sprites.                */
+/* Draw your stick: sketch a hockey stick anywhere, handle to blade.   */
+/* It swings at the puck and fires it the way the stick points. The    */
+/* net moves every round and the goalie actually blocks things now.    */
 /* ------------------------------------------------------------------ */
 
 const W = 900;
@@ -14,6 +14,11 @@ const BOARD_Y = 70;         // top boards; the net is an opening in them
 const NET_W = 130;
 const PUCK_R = 9;
 const TOTAL_PUCKS = 5;
+
+/* goalie as a vertical capsule so the puck can't phase through him */
+const GOALIE_TOP = BOARD_Y + 8;
+const GOALIE_BOT = BOARD_Y + 52;
+const GOALIE_R = 18;
 
 const GOAL_LINES = ["top shelf!!", "bar down!!", "five-hole. filthy.", "GOAL!!"];
 
@@ -69,7 +74,7 @@ function DrawShotGame() {
         const newRound = () => ({
             netX: 80 + Math.random() * (W - 160 - NET_W),
             puckX: 120 + Math.random() * (W - 240),
-            puckY: H - 170 + Math.random() * 90,
+            puckY: H - 180 + Math.random() * 100,
         });
 
         const freshState = () => {
@@ -80,7 +85,9 @@ function DrawShotGame() {
                 puck: { x: r.puckX, y: r.puckY, vx: 0, vy: 0, moving: false },
                 stroke: [],
                 drawing: false,
-                strokeFade: 0,
+                stick: null,      // the drawn stick mid-swing
+                ghost: null,      // the stick fading out after the hit
+                ghostAlpha: 0,
                 shots: 0,
                 goals: 0,
                 result: null,
@@ -88,7 +95,7 @@ function DrawShotGame() {
                 hint: null,
                 hintAt: 0,
                 over: false,
-                settleAt: 0,  // when set, round ends shortly after
+                settleAt: 0,
             };
         };
         let st = freshState();
@@ -122,52 +129,49 @@ function DrawShotGame() {
             }
         };
 
-        /* stroke → shot ------------------------------------------------ */
+        const showHint = (text) => {
+            st.hint = text;
+            st.hintAt = performance.now();
+        };
+
+        /* the drawn stroke becomes a stick that swings at the puck ------ */
         const resolveStroke = () => {
             const pts = st.stroke;
-            st.strokeFade = 1;
+            st.stroke = [];
             if (pts.length < 4) return;
 
-            let nearI = 0;
-            let nearD = Infinity;
-            pts.forEach((p, i) => {
-                const d = Math.hypot(p.x - st.puck.x, p.y - st.puck.y);
-                if (d < nearD) { nearD = d; nearI = i; }
-            });
-
-            if (nearD > 38) {
-                st.hint = "lovely line. the puck is unmoved.";
-                st.hintAt = performance.now();
+            const first = pts[0];
+            const last = pts[pts.length - 1];
+            const span = Math.hypot(last.x - first.x, last.y - first.y);
+            if (span < 36) {
+                showHint("that's a toothpick, not a stick. bigger.");
+                st.ghost = { pts, ox: 0, oy: 0 };
+                st.ghostAlpha = 0.8;
                 return;
             }
 
-            /* follow-through: direction from contact point onward */
-            const from = pts[nearI];
-            const to = pts[Math.min(pts.length - 1, nearI + 8)] === from
-                ? pts[pts.length - 1]
-                : pts[Math.min(pts.length - 1, nearI + 8)];
-            let dx = to.x - from.x;
-            let dy = to.y - from.y;
-            if (Math.hypot(dx, dy) < 6) {        // stroke ended on the puck
-                dx = pts[pts.length - 1].x - pts[0].x;
-                dy = pts[pts.length - 1].y - pts[0].y;
-            }
-            const mag = Math.hypot(dx, dy) || 1;
+            const dirX = (last.x - first.x) / span;
+            const dirY = (last.y - first.y) / span;
 
-            let len = 0;
+            let pathLen = 0;
             for (let i = 1; i < pts.length; i++) {
-                len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+                pathLen += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
             }
-            const speed = Math.min(21, Math.max(7, len * 0.07));
+            const power = Math.min(19, Math.max(8, span * 0.05 + pathLen * 0.02));
 
-            st.puck.vx = (dx / mag) * speed;
-            st.puck.vy = (dy / mag) * speed;
-            st.puck.moving = true;
+            /* swing: translate the stick so its blade meets the puck */
+            st.stick = {
+                pts,
+                t: 0,
+                tx: st.puck.x - last.x - dirX * (PUCK_R + 1),
+                ty: st.puck.y - last.y - dirY * (PUCK_R + 1),
+                dirX, dirY, power,
+            };
         };
 
         const onDown = (e) => {
             if (st.over) { st = freshState(); return; }
-            if (st.puck.moving || st.settleAt) return;
+            if (st.puck.moving || st.stick || st.settleAt) return;
             canvas.setPointerCapture(e.pointerId);
             st.drawing = true;
             st.stroke = [toCanvas(e)];
@@ -192,8 +196,15 @@ function DrawShotGame() {
 
         /* physics ------------------------------------------------------ */
         const goalieX = () => {
-            const patrol = (NET_W / 2) * 0.82;
+            const patrol = (NET_W / 2) * 0.8;
             return st.netX + NET_W / 2 + Math.sin(st.goalieT) * patrol;
+        };
+
+        /* distance from point to the goalie's spine segment */
+        const goalieDist = (x, y) => {
+            const gx = goalieX();
+            const cy = Math.min(GOALIE_BOT, Math.max(GOALIE_TOP, y));
+            return { d: Math.hypot(x - gx, y - cy), gx, cy };
         };
 
         const step = () => {
@@ -201,38 +212,64 @@ function DrawShotGame() {
 
             if (st.settleAt && performance.now() - st.settleAt > 900) nextRound();
 
-            const p = st.puck;
-            if (!p.moving) return;
-
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vx *= 0.992;                             // ice
-            p.vy *= 0.992;
-
-            /* side + bottom boards */
-            if (p.x < PUCK_R + 4) { p.x = PUCK_R + 4; p.vx = Math.abs(p.vx) * 0.9; }
-            if (p.x > W - PUCK_R - 4) { p.x = W - PUCK_R - 4; p.vx = -Math.abs(p.vx) * 0.9; }
-            if (p.y > H - PUCK_R - 4) { p.y = H - PUCK_R - 4; p.vy = -Math.abs(p.vy) * 0.9; }
-
-            /* top boards, with the net opening cut into them */
-            if (p.y < BOARD_Y + PUCK_R && p.vy < 0) {
-                const inMouth = p.x > st.netX + 6 && p.x < st.netX + NET_W - 6;
-                if (inMouth) {
-                    const gx = goalieX();
-                    if (Math.abs(p.x - gx) < 27) {
-                        /* save: kicked back out */
-                        p.vy = Math.abs(p.vy) * 0.65;
-                        p.vx += (p.x - gx) * 0.25;
-                        endShot("ROBBED. what a glove.", false);
-                    } else {
-                        endShot(GOAL_LINES[Math.floor(Math.random() * GOAL_LINES.length)], true);
-                    }
-                } else {
-                    p.y = BOARD_Y + PUCK_R;
-                    p.vy = Math.abs(p.vy) * 0.9;
+            /* stick swing */
+            if (st.stick) {
+                st.stick.t += 0.1;
+                if (st.stick.t >= 1) {
+                    const s = st.stick;
+                    st.puck.vx = s.dirX * s.power;
+                    st.puck.vy = s.dirY * s.power;
+                    st.puck.moving = true;
+                    st.ghost = { pts: s.pts, ox: s.tx, oy: s.ty };
+                    st.ghostAlpha = 1;
+                    st.stick = null;
                 }
             }
 
+            const p = st.puck;
+            if (!p.moving) return;
+
+            /* substep so a fast puck can't tunnel through goalie or boards */
+            const speed = Math.hypot(p.vx, p.vy);
+            const n = Math.max(1, Math.ceil(speed / 4));
+            for (let i = 0; i < n && p.moving; i++) {
+                p.x += p.vx / n;
+                p.y += p.vy / n;
+
+                /* the goalie is solid */
+                const g = goalieDist(p.x, p.y);
+                if (g.d < PUCK_R + GOALIE_R) {
+                    const nx = (p.x - g.gx) / (g.d || 1);
+                    const ny = (p.y - g.cy) / (g.d || 1);
+                    const dot = p.vx * nx + p.vy * ny;
+                    p.vx = (p.vx - 2 * dot * nx) * 0.55;
+                    p.vy = (p.vy - 2 * dot * ny) * 0.55;
+                    p.x = g.gx + nx * (PUCK_R + GOALIE_R + 1);
+                    p.y = g.cy + ny * (PUCK_R + GOALIE_R + 1);
+                    endShot("ROBBED. what a glove.", false);
+                    break;
+                }
+
+                /* top boards, with the net opening cut into them */
+                if (p.y < BOARD_Y + PUCK_R && p.vy < 0) {
+                    const inMouth = p.x > st.netX + 6 && p.x < st.netX + NET_W - 6;
+                    if (inMouth) {
+                        endShot(GOAL_LINES[Math.floor(Math.random() * GOAL_LINES.length)], true);
+                        break;
+                    }
+                    p.y = BOARD_Y + PUCK_R;
+                    p.vy = Math.abs(p.vy) * 0.9;
+                }
+
+                /* side + bottom boards */
+                if (p.x < PUCK_R + 4) { p.x = PUCK_R + 4; p.vx = Math.abs(p.vx) * 0.9; }
+                if (p.x > W - PUCK_R - 4) { p.x = W - PUCK_R - 4; p.vx = -Math.abs(p.vx) * 0.9; }
+                if (p.y > H - PUCK_R - 4) { p.y = H - PUCK_R - 4; p.vy = -Math.abs(p.vy) * 0.9; }
+            }
+
+            if (!p.moving) return;
+            p.vx *= 0.992;                             // ice
+            p.vy *= 0.992;
             if (Math.hypot(p.vx, p.vy) < 0.35) {
                 endShot("...and it dies in the neutral zone.", false);
             }
@@ -274,43 +311,60 @@ function DrawShotGame() {
 
         const drawGoalie = () => {
             const gx = goalieX();
-            const gy = BOARD_Y + 30;
             c.strokeStyle = col.ink;
             c.lineWidth = 2.5;
-            c.beginPath(); c.arc(gx, gy - 16, 9, 0, Math.PI * 2); c.stroke();  // head
-            wobblyLine(gx, gy - 7, gx, gy + 16);                                // body
-            wobblyLine(gx, gy - 2, gx - 16, gy + 10);                           // arms
-            wobblyLine(gx, gy - 2, gx + 16, gy + 10);
+            c.beginPath(); c.arc(gx, GOALIE_TOP + 6, 9, 0, Math.PI * 2); c.stroke();   // head
+            wobblyLine(gx, GOALIE_TOP + 15, gx, GOALIE_BOT - 16);                      // body
+            wobblyLine(gx, GOALIE_TOP + 20, gx - 16, GOALIE_TOP + 32);                 // arms
+            wobblyLine(gx, GOALIE_TOP + 20, gx + 16, GOALIE_TOP + 32);
             c.strokeStyle = col.red;
             c.lineWidth = 4.5;
-            wobblyLine(gx - 9, gy + 16, gx - 9, gy + 34);                       // pads
-            wobblyLine(gx + 9, gy + 16, gx + 9, gy + 34);
+            wobblyLine(gx - 9, GOALIE_BOT - 16, gx - 9, GOALIE_BOT + 2);               // pads
+            wobblyLine(gx + 9, GOALIE_BOT - 16, gx + 9, GOALIE_BOT + 2);
         };
 
-        const drawStroke = () => {
-            const pts = st.stroke;
-            if (pts.length < 2) return;
-            const alpha = st.drawing ? 0.9 : Math.max(0, st.strokeFade);
-            if (alpha <= 0) return;
+        const drawStick = (pts, ox, oy, alpha) => {
+            if (!pts || pts.length < 2) return;
             c.globalAlpha = alpha;
             c.strokeStyle = col.blue;
-            c.lineWidth = 3;
+            c.lineWidth = 3.5;
             c.lineJoin = 'round';
             c.lineCap = 'round';
             c.beginPath();
-            c.moveTo(pts[0].x, pts[0].y);
-            for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y);
+            c.moveTo(pts[0].x + ox, pts[0].y + oy);
+            for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x + ox, pts[i].y + oy);
             c.stroke();
-            /* a little blade at the end makes it a stick */
+            /* a little blade angle at the end makes it a stick */
             const a = pts[pts.length - 1];
             const b = pts[Math.max(0, pts.length - 6)];
             const ang = Math.atan2(a.y - b.y, a.x - b.x);
             c.beginPath();
-            c.moveTo(a.x, a.y);
-            c.lineTo(a.x + Math.cos(ang + 0.9) * 16, a.y + Math.sin(ang + 0.9) * 16);
+            c.moveTo(a.x + ox, a.y + oy);
+            c.lineTo(a.x + ox + Math.cos(ang + 0.9) * 17, a.y + oy + Math.sin(ang + 0.9) * 17);
+            c.stroke();
+            /* tape on the handle */
+            const h2 = pts[Math.min(pts.length - 1, 5)];
+            c.strokeStyle = col.red;
+            c.lineWidth = 5;
+            c.beginPath();
+            c.moveTo(pts[0].x + ox, pts[0].y + oy);
+            c.lineTo(h2.x + ox, h2.y + oy);
             c.stroke();
             c.globalAlpha = 1;
-            if (!st.drawing) st.strokeFade -= 0.02;
+        };
+
+        const easeOut = (t) => t * (2 - t);
+
+        const drawStrokeLayer = () => {
+            if (st.drawing) drawStick(st.stroke, 0, 0, 0.9);
+            if (st.stick) {
+                const e = easeOut(Math.min(1, st.stick.t));
+                drawStick(st.stick.pts, st.stick.tx * e, st.stick.ty * e, 1);
+            }
+            if (st.ghost && st.ghostAlpha > 0) {
+                drawStick(st.ghost.pts, st.ghost.ox, st.ghost.oy, st.ghostAlpha);
+                st.ghostAlpha -= 0.02;
+            }
         };
 
         const drawPuck = () => {
@@ -330,14 +384,14 @@ function DrawShotGame() {
 
             const now = performance.now();
 
-            if (!st.puck.moving && !st.over && !st.drawing && !st.settleAt && st.shots === 0 && st.strokeFade <= 0) {
+            if (!st.puck.moving && !st.over && !st.drawing && !st.stick && !st.settleAt && st.shots === 0 && st.ghostAlpha <= 0) {
                 c.fillStyle = col.muted;
                 c.font = script(24);
                 c.textAlign = 'center';
-                c.fillText('draw a stroke through the puck to shoot it', W / 2, H - 36);
+                c.fillText('draw a hockey stick, handle to blade. it shoots the way it points.', W / 2, H - 36);
             }
 
-            if (st.hint && now - st.hintAt < 1400) {
+            if (st.hint && now - st.hintAt < 1500) {
                 c.fillStyle = col.muted;
                 c.font = script(26);
                 c.textAlign = 'center';
@@ -381,7 +435,7 @@ function DrawShotGame() {
             drawRink();
             drawNet();
             drawGoalie();
-            drawStroke();
+            drawStrokeLayer();
             if (!st.over) drawPuck();
             drawHud();
         };
@@ -463,7 +517,7 @@ export function Notfound() {
         return (
             <div className="nf nf--game">
                 <h1 className="script">...okay. there WAS a game. shootout practice, pen edition.</h1>
-                <p className="nf-controls script">draw a stroke through the puck to shoot · the net keeps moving · the goalie has opinions</p>
+                <p className="nf-controls script">draw a hockey stick (handle → blade) · it swings at the puck · the net keeps moving</p>
                 <DrawShotGame />
                 <Link to="/" className="nb-btn hand2 nf-home">tape the page back → home</Link>
             </div>

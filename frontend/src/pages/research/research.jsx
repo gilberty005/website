@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import './research.css';
 import { LoopDoodle, BrowserDoodle, HockeyDoodle, SeqDoodle } from '../../components/doodles/Doodles';
 
@@ -17,6 +16,28 @@ const papers = [
   },
   {
     num: '02',
+    title: 'A web-based, non-textual experiential-learning benchmark',
+    venue: 'Columbia Business School',
+    status: 'submitted · preprint soon',
+    summary:
+      'The follow-up to BELA, with the text rail removed. Agents operate a real web interface — looking, clicking, and learning from what the page does back — so experience has to be earned through interaction rather than read off a transcript.',
+    links: [],
+    doodle: <BrowserDoodle />,
+    boxClass: 'hand2 tilt2',
+  },
+  {
+    num: '03',
+    title: 'Evaluating LLM agents under uncertainty: the fantasy-sports testbed',
+    venue: 'Columbia Business School',
+    status: 'submitted · preprint soon',
+    summary:
+      'An evaluation framework for sequential decision-making where events are deeply interconnected and feedback is noisy. Fantasy sports supply honest, externally-scored ground truth: every roster decision is a bet, and the league does not grade on a curve. (Yay hockey.)',
+    links: [],
+    doodle: <HockeyDoodle />,
+    boxClass: 'hand tilt2',
+  },
+  {
+    num: '04',
     title: 'BELA: Benchmarking in-context experiential learning through repeated product recommendations',
     venue: 'Columbia Business School · submitted nov 2025',
     status: 'preprint on arXiv',
@@ -27,28 +48,6 @@ const papers = [
       { label: 'benchmark site', url: 'https://www.experiential-learning-benchmark.com/' },
     ],
     doodle: <LoopDoodle />,
-    boxClass: 'hand2 tilt2',
-  },
-  {
-    num: '03',
-    title: 'A web-based, non-textual experiential-learning environment',
-    venue: 'Columbia Business School',
-    status: 'submitted · preprint soon',
-    summary:
-      'The follow-up to BELA, with the text rail removed. Agents operate a real web interface — looking, clicking, and learning from what the page does back — so experience has to be earned through interaction rather than read off a transcript.',
-    links: [],
-    doodle: <BrowserDoodle />,
-    boxClass: 'hand tilt2',
-  },
-  {
-    num: '04',
-    title: 'Evaluating LLM agents under uncertainty: the fantasy-sports testbed',
-    venue: 'Columbia Business School',
-    status: 'submitted · preprint soon',
-    summary:
-      'An evaluation framework for sequential decision-making where events are deeply interconnected and feedback is noisy. Fantasy sports supply honest, externally-scored ground truth: every roster decision is a bet, and the league does not grade on a curve. (Yay hockey.)',
-    links: [],
-    doodle: <HockeyDoodle />,
     boxClass: 'hand2 tilt1',
   },
 ];
@@ -86,10 +85,6 @@ export function Research() {
           </li>
         ))}
       </ol>
-
-      <aside className="nb-respage__note hand script tilt2">
-        smaller experiments live in the <Link to="/scratchpad">scratchpad</Link> until they earn a page here.
-      </aside>
     </main>
   );
 }

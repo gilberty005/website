@@ -16,17 +16,6 @@ const entries = [
   },
   {
     tag: 'benchmark',
-    meta: 'Columbia Business School · submitted nov 2025',
-    title: 'BELA: an experiential-learning benchmark for LLM agents',
-    description:
-      'Can an agent get better at a task by living it? Repeated product-recommendation dialogues where each episode should make the next one better.',
-    link: 'https://arxiv.org/abs/2511.22130',
-    linkLabel: '→ paper on arXiv',
-    doodle: <LoopDoodle />,
-    boxClass: 'hand2 tilt2',
-  },
-  {
-    tag: 'environment',
     meta: 'Columbia Business School · submitted',
     title: 'The benchmark, but non-textual: a web-based world',
     description:
@@ -34,7 +23,7 @@ const entries = [
     link: null,
     linkLabel: '→ preprint coming soon',
     doodle: <BrowserDoodle />,
-    boxClass: 'hand tilt1',
+    boxClass: 'hand2 tilt2',
   },
   {
     tag: 'evaluation',
@@ -45,6 +34,17 @@ const entries = [
     link: null,
     linkLabel: '→ preprint coming soon',
     doodle: <HockeyDoodle />,
+    boxClass: 'hand tilt1',
+  },
+  {
+    tag: 'benchmark',
+    meta: 'Columbia Business School · submitted nov 2025',
+    title: 'BELA: an experiential-learning benchmark for LLM agents',
+    description:
+      'Can an agent get better at a task by living it? Repeated product-recommendation dialogues where each episode should make the next one better.',
+    link: 'https://arxiv.org/abs/2511.22130',
+    linkLabel: '→ paper on arXiv',
+    doodle: <LoopDoodle />,
     boxClass: 'hand2 tilt2',
   },
 ];
