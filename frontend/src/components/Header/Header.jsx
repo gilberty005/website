@@ -34,7 +34,7 @@ const Header = () => (
           <span className="nb-hero__check hand"><CheckMark /></span>
           build the web-based world
         </span>
-        <EasterEgg message="still unchecked. the benchmarks were easier.">
+        <EasterEgg message="42.">
           <span className="nb-hero__todo nb-hero__todo--open">
             <span className="nb-hero__check hand2"></span>
             figure out life (ongoing)
