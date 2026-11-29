@@ -58,7 +58,7 @@ const Header = () => (
       <EasterEgg message="caught mid-thought. probably line changes.">
         <figure className="nb-polaroid tilt2">
           <img src={gilbert} alt="Gilbert" />
-          <figcaption className="script">me, probably thinking about hockey</figcaption>
+          <figcaption className="script">me, in the middle of the bahamas</figcaption>
         </figure>
       </EasterEgg>
     </div>

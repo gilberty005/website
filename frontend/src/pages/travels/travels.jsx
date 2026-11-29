@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./travels.css";
 import gilbert from "../../assets/photo.jpeg";
 import pokemon2 from "../../assets/pokemon2.png";
@@ -6,34 +6,15 @@ import pokemon3 from "../../assets/pokemon3.png";
 import pokemon6 from "../../assets/pokemon6.png";
 
 /*
- * Pins live in map coordinates (viewBox 0 0 1000 520).
+ * Pins live in map coordinates (viewBox 0 0 1000 520, equirectangular:
+ * x = (lon+180)/360*1000, y = (90-lat)/180*520).
  * Add a place: { name, x, y, img (optional), caption }.
  */
 const places = [
-  {
-    name: "calgary",
-    x: 183, y: 113,
-    img: pokemon2,
-    caption: "home. where the hockey allegiance was set.",
-  },
-  {
-    name: "boulder",
-    x: 208, y: 145,
-    img: pokemon3,
-    caption: "SSP summer. we chased an asteroid from here.",
-  },
-  {
-    name: "new york",
-    x: 294, y: 142,
-    img: gilbert,
-    caption: "current coordinates. columbia, mostly the library.",
-  },
-  {
-    name: "tokyo",
-    x: 888, y: 157,
-    img: pokemon6,
-    caption: "pokémon center pilgrimage. everything was sold out.",
-  },
+  { name: "calgary", x: 183, y: 113, img: pokemon2, caption: "home. where the hockey allegiance was set." },
+  { name: "boulder", x: 208, y: 145, img: pokemon3, caption: "SSP summer. we chased an asteroid from here." },
+  { name: "new york", x: 294, y: 142, img: gilbert, caption: "current coordinates. columbia, mostly the library." },
+  { name: "tokyo", x: 888, y: 157, img: pokemon6, caption: "pokémon center pilgrimage. everything was sold out." },
   /* photos to be taped in */
   { name: "vancouver", x: 158, y: 118 },
   { name: "seattle", x: 160, y: 123 },
@@ -52,48 +33,189 @@ const places = [
 ];
 
 /*
- * Continent outlines sketched over an equirectangular projection
- * (x = (lon+180)/360*1000, y = (90-lat)/180*520), so everything sits
- * where it actually belongs; the jitter keeps it hand-drawn.
+ * Coastlines sketched over the same projection, messy on purpose.
+ * Vertices were plotted from real coordinates, then left wobbly.
  */
 const CONTINENTS = [
-  // north america
-  "M 33 72 L 111 58 L 194 52 L 264 69 L 333 92 L 347 116 L 306 139 L 285 162 L 278 185 L 236 179 L 231 202 L 269 234 L 244 217 L 208 196 L 186 179 L 158 150 L 153 121 L 125 92 Z",
+  // north america: alaska, arctic, hudson bay, east coast, gulf, baja
+  "M 39 75 L 64 55 L 111 58 L 153 58 L 194 61 L 236 64 L 267 76 L 258 95 L 264 108 L 286 98 L 319 84 L 331 92 L 342 104 L 351 120 L 334 124 L 322 118 L 325 131 L 314 131 L 303 138 L 294 143 L 290 158 L 275 169 L 278 182 L 276 188 L 269 176 L 250 176 L 231 179 L 233 204 L 247 205 L 258 198 L 261 214 L 272 225 L 279 234 L 264 228 L 247 221 L 233 214 L 208 202 L 197 182 L 195 194 L 181 176 L 175 166 L 160 151 L 156 144 L 156 123 L 144 110 L 111 90 L 78 92 L 83 84 L 39 75 Z",
   // south america
-  "M 286 237 L 328 231 L 365 255 L 403 280 L 392 312 L 383 326 L 347 361 L 319 390 L 308 416 L 297 376 L 283 295 L 278 260 Z",
+  "M 286 237 L 303 225 L 322 230 L 347 243 L 361 260 L 403 276 L 403 283 L 392 298 L 389 318 L 381 326 L 367 340 L 353 358 L 339 360 L 328 373 L 319 390 L 311 404 L 308 417 L 297 393 L 296 367 L 301 347 L 306 318 L 290 300 L 286 295 L 275 277 L 278 267 L 285 257 Z",
   // greenland
-  "M 356 84 L 380 35 L 403 20 L 430 40 L 439 58 L 405 80 L 381 87 Z",
-  // eurasia (with india and arabia hanging off it)
-  "M 475 136 L 494 124 L 514 87 L 569 58 L 667 52 L 778 43 L 889 52 L 994 69 L 944 98 L 897 107 L 839 150 L 806 199 L 797 225 L 778 246 L 764 220 L 744 196 L 722 222 L 714 237 L 694 199 L 658 188 L 653 222 L 625 222 L 597 179 L 592 159 L 575 153 L 544 147 L 528 136 L 483 156 Z",
+  "M 339 75 L 344 64 L 339 52 L 317 38 L 333 40 L 372 23 L 411 19 L 450 39 L 431 48 L 439 58 L 411 64 L 389 72 L 381 87 L 356 87 Z",
+  // iceland
+  "M 433 70 L 447 69 L 452 74 L 443 78 L 432 75 Z",
+  // eurasia: iberia, north sea, scandinavia, siberia, kamchatka, china,
+  // indochina, india, arabia, the mediterranean with italy's boot
+  "M 485 156 L 474 147 L 475 134 L 494 134 L 488 121 L 500 117 L 506 113 L 514 107 L 522 95 L 528 90 L 514 81 L 533 72 L 542 64 L 572 55 L 611 69 L 622 64 L 694 52 L 778 38 L 861 49 L 917 55 L 994 69 L 994 75 L 953 84 L 935 113 L 931 92 L 897 90 L 883 104 L 867 136 L 858 157 L 850 160 L 836 147 L 828 150 L 840 153 L 838 170 L 828 189 L 817 196 L 800 202 L 803 222 L 792 233 L 778 222 L 786 256 L 772 237 L 769 211 L 761 214 L 750 196 L 739 202 L 722 215 L 715 237 L 703 214 L 692 196 L 685 188 L 658 185 L 664 195 L 653 211 L 636 220 L 625 224 L 619 211 L 608 199 L 597 179 L 590 173 L 597 166 L 586 155 L 572 149 L 564 153 L 556 146 L 553 139 L 535 129 L 540 140 L 552 145 L 545 152 L 536 142 L 525 132 L 517 135 L 500 146 L 497 153 Z",
   // africa
-  "M 483 159 L 528 153 L 589 170 L 611 217 L 642 228 L 614 266 L 611 289 L 597 324 L 556 358 L 539 335 L 533 303 L 525 248 L 508 243 L 494 246 L 478 246 L 453 220 L 456 196 L 472 173 Z",
-  // australia
-  "M 817 324 L 864 295 L 894 292 L 925 338 L 908 370 L 858 352 L 819 358 Z",
-  // japan
-  "M 886 142 L 892 159 L 880 168 L 869 162 L 878 150 Z",
-  // british isles
-  "M 489 95 L 500 110 L 486 116 L 482 104 Z",
-  // madagascar
-  "M 628 305 L 638 318 L 630 332 L 622 318 Z",
-  // indonesia-ish chain
-  "M 800 262 L 840 266 L 880 272 L 870 282 L 820 274 L 798 270 Z",
+  "M 484 157 L 508 154 L 528 152 L 547 170 L 556 168 L 583 170 L 590 175 L 600 196 L 604 208 L 619 227 L 643 226 L 633 246 L 626 254 L 614 266 L 610 272 L 609 280 L 612 295 L 613 303 L 597 317 L 590 335 L 586 346 L 551 359 L 547 347 L 540 332 L 533 312 L 537 285 L 534 277 L 526 263 L 525 259 L 527 248 L 517 248 L 509 242 L 500 244 L 489 245 L 470 242 L 464 235 L 452 218 L 456 208 L 456 199 L 479 163 Z",
+  // british isles + ireland
+  "M 489 93 L 495 99 L 500 108 L 497 114 L 490 116 L 492 106 L 487 98 Z",
+  "M 481 104 L 486 107 L 484 113 L 478 110 Z",
+  // cuba + hispaniola/puerto rico
+  "M 267 194 L 280 195 L 293 200 L 291 204 L 277 200 L 266 197 Z",
+  "M 298 202 L 312 205 L 318 207 L 312 210 L 299 206 Z",
+  // japan, as an arc
+  "M 893 130 L 901 133 L 897 139 L 890 142 L 891 150 L 888 157 L 878 159 L 868 166 L 863 171 L 867 163 L 876 155 L 884 148 L 886 140 Z",
+  // taiwan, philippines, sri lanka
+  "M 834 186 L 839 188 L 837 195 L 832 192 Z",
+  "M 834 208 L 839 212 L 841 222 L 836 228 L 833 218 Z",
+  "M 721 234 L 728 236 L 730 243 L 723 245 L 719 239 Z",
+  // sumatra, java, borneo, new guinea
+  "M 765 246 L 775 252 L 788 266 L 796 277 L 790 279 L 777 264 L 764 250 Z",
+  "M 794 281 L 812 284 L 828 286 L 826 291 L 806 288 L 793 285 Z",
+  "M 803 243 L 817 241 L 825 252 L 820 265 L 808 263 L 800 252 Z",
+  "M 864 268 L 886 266 L 903 272 L 908 281 L 888 280 L 866 274 Z",
+  // australia + tasmania
+  "M 816 324 L 839 309 L 850 300 L 864 296 L 878 305 L 886 309 L 896 291 L 905 309 L 925 340 L 920 358 L 903 370 L 885 361 L 858 351 L 847 354 L 819 359 L 822 352 Z",
+  "M 905 378 L 912 380 L 909 388 L 902 384 Z",
   // new zealand
-  "M 975 370 L 985 382 L 975 392 L 968 380 Z",
+  "M 973 365 L 980 371 L 976 378 Z",
+  "M 975 380 L 983 386 L 978 394 L 971 386 Z",
+  // madagascar
+  "M 627 300 L 636 308 L 639 320 L 632 333 L 625 322 L 624 308 Z",
 ];
+
+const BASE = { x: 0, y: 0, w: 1000 };
+const MIN_W = 110;
+const vh = (w) => w * 0.52;
 
 export function Travels() {
   const [active, setActive] = useState(null);
+  const [view, setView] = useState(BASE);
+  const viewRef = useRef(view);
+  viewRef.current = view;
+
+  const svgRef = useRef(null);
+  const ptrs = useRef(new Map());
+  const gesture = useRef(null);
+  const didPan = useRef(false);
+
   const current = places.find((p) => p.name === active) || null;
+
+  const clampView = (v) => {
+    const w = Math.min(1000, Math.max(MIN_W, v.w));
+    return {
+      w,
+      x: Math.min(1000 - w, Math.max(0, v.x)),
+      y: Math.min(520 - vh(w), Math.max(0, v.y)),
+    };
+  };
+
+  const zoomAt = (clientX, clientY, factor) => {
+    const el = svgRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const v = viewRef.current;
+    const mx = v.x + ((clientX - r.left) / r.width) * v.w;
+    const my = v.y + ((clientY - r.top) / r.height) * vh(v.w);
+    const w = Math.min(1000, Math.max(MIN_W, v.w / factor));
+    setView(clampView({ x: mx - (mx - v.x) * (w / v.w), y: my - (my - v.y) * (w / v.w), w }));
+  };
+
+  /* wheel zoom needs a non-passive listener */
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el) return;
+    const onWheel = (e) => {
+      e.preventDefault();
+      zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.18 : 1 / 1.18);
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const onPointerDown = (e) => {
+    const el = svgRef.current;
+    el.setPointerCapture(e.pointerId);
+    ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    didPan.current = false;
+    const pts = [...ptrs.current.values()];
+    if (pts.length === 1) {
+      gesture.current = { type: 'pan', sx: e.clientX, sy: e.clientY, v: viewRef.current };
+    } else if (pts.length === 2) {
+      gesture.current = {
+        type: 'pinch',
+        d0: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+        mid: { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 },
+        v: viewRef.current,
+      };
+    }
+  };
+
+  const onPointerMove = (e) => {
+    if (!ptrs.current.has(e.pointerId)) return;
+    ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const g = gesture.current;
+    if (!g) return;
+    const r = svgRef.current.getBoundingClientRect();
+
+    if (g.type === 'pan' && ptrs.current.size === 1) {
+      const dx = e.clientX - g.sx;
+      const dy = e.clientY - g.sy;
+      if (Math.hypot(dx, dy) > 5) didPan.current = true;
+      setView(clampView({
+        x: g.v.x - (dx / r.width) * g.v.w,
+        y: g.v.y - (dy / r.height) * vh(g.v.w),
+        w: g.v.w,
+      }));
+    } else if (g.type === 'pinch' && ptrs.current.size === 2) {
+      didPan.current = true;
+      const pts = [...ptrs.current.values()];
+      const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      const factor = d / (g.d0 || 1);
+      const w = Math.min(1000, Math.max(MIN_W, g.v.w / factor));
+      const mx = g.v.x + ((g.mid.x - r.left) / r.width) * g.v.w;
+      const my = g.v.y + ((g.mid.y - r.top) / r.height) * vh(g.v.w);
+      setView(clampView({ x: mx - (mx - g.v.x) * (w / g.v.w), y: my - (my - g.v.y) * (w / g.v.w), w }));
+    }
+  };
+
+  const onPointerUp = (e) => {
+    ptrs.current.delete(e.pointerId);
+    if (ptrs.current.size === 1) {
+      const [rest] = [...ptrs.current.values()];
+      gesture.current = { type: 'pan', sx: rest.x, sy: rest.y, v: viewRef.current };
+    } else if (ptrs.current.size === 0) {
+      gesture.current = null;
+    }
+  };
+
+  const zoomCenter = (factor) => {
+    const v = viewRef.current;
+    const cx = v.x + v.w / 2;
+    const cy = v.y + vh(v.w) / 2;
+    const w = Math.min(1000, Math.max(MIN_W, v.w / factor));
+    setView(clampView({ x: cx - w / 2, y: cy - vh(w) / 2, w }));
+  };
+
+  const pinScale = view.w / 1000;   // pins keep a constant on-screen size
 
   return (
     <main className="nb-page nb-travels">
       <div className="nb-page__heading">
         <h1>where I've wandered</h1>
-        <span className="nb-page__aside">(click a pin, get a photo)</span>
+        <span className="nb-page__aside">(click a pin · scroll or pinch to zoom · drag to pan)</span>
       </div>
 
       <div className="nb-travels__map hand tilt1">
-        <svg viewBox="0 0 1000 520" role="img" aria-label="Hand-drawn world map with travel pins">
+        <div className="nb-travels__zoom script">
+          <button type="button" className="hand2" onClick={() => zoomCenter(1.4)} aria-label="Zoom in">+</button>
+          <button type="button" className="hand" onClick={() => zoomCenter(1 / 1.4)} aria-label="Zoom out">−</button>
+          <button type="button" className="hand2" onClick={() => setView(BASE)} aria-label="Reset zoom">reset</button>
+        </div>
+        <svg
+          ref={svgRef}
+          viewBox={`${view.x} ${view.y} ${view.w} ${vh(view.w)}`}
+          role="img"
+          aria-label="Hand-drawn world map with travel pins"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+        >
           {CONTINENTS.map((d, i) => (
             <path key={i} d={d} className="nb-travels__land" />
           ))}
@@ -104,9 +226,12 @@ export function Travels() {
               <g
                 key={p.name}
                 className={`nb-travels__pin ${isActive ? "nb-travels__pin--active" : ""}`}
-                onClick={() => setActive(isActive ? null : p.name)}
+                transform={`translate(${p.x} ${p.y}) scale(${pinScale}) translate(${-p.x} ${-p.y})`}
+                onClick={() => {
+                  if (didPan.current) return;
+                  setActive(isActive ? null : p.name);
+                }}
               >
-                {/* invisible hit area for fingers; small enough that clustered pins stay clickable */}
                 <circle cx={p.x} cy={p.y} r="14" fill="transparent" />
                 <path
                   d={`M ${p.x} ${p.y} C ${p.x - 9} ${p.y - 12}, ${p.x - 7} ${p.y - 24}, ${p.x} ${p.y - 25} C ${p.x + 7} ${p.y - 24}, ${p.x + 9} ${p.y - 12}, ${p.x} ${p.y} Z`}

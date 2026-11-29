@@ -145,7 +145,7 @@ function DrawShotGame() {
             const span = Math.hypot(last.x - first.x, last.y - first.y);
             if (span < 36) {
                 showHint("that's a toothpick, not a stick. bigger.");
-                st.ghost = { pts, ox: 0, oy: 0 };
+                st.ghost = { tpts: pts };
                 st.ghostAlpha = 0.8;
                 return;
             }
@@ -163,10 +163,45 @@ function DrawShotGame() {
             st.stick = {
                 pts,
                 t: 0,
+                cur: null,
                 tx: st.puck.x - last.x - dirX * (PUCK_R + 1),
                 ty: st.puck.y - last.y - dirY * (PUCK_R + 1),
                 dirX, dirY, power,
             };
+        };
+
+        /* the stick's pose at swing time t: windup rotation around the
+           handle, then accelerating translation into the puck */
+        const stickPose = (s, t) => {
+            let theta;
+            let e;
+            if (t < 0.35) {
+                theta = -1.43 * t;           // wind back to about -0.5 rad
+                e = 0;
+            } else {
+                const k = (t - 0.35) / 0.65;
+                theta = -0.5 * (1 - k);      // whip forward
+                e = k * k;                   // accelerating into contact
+            }
+            const h = s.pts[0];
+            const cos = Math.cos(theta);
+            const sin = Math.sin(theta);
+            const ox = s.tx * e;
+            const oy = s.ty * e;
+            return s.pts.map((p) => {
+                const dx = p.x - h.x;
+                const dy = p.y - h.y;
+                return { x: h.x + dx * cos - dy * sin + ox, y: h.y + dx * sin + dy * cos + oy };
+            });
+        };
+
+        /* distance from point q to segment ab (for swept-contact checks) */
+        const segDist = (q, a, b) => {
+            const abx = b.x - a.x;
+            const aby = b.y - a.y;
+            const len2 = abx * abx + aby * aby;
+            const t = len2 ? Math.min(1, Math.max(0, ((q.x - a.x) * abx + (q.y - a.y) * aby) / len2)) : 0;
+            return Math.hypot(q.x - (a.x + abx * t), q.y - (a.y + aby * t));
         };
 
         const onDown = (e) => {
@@ -212,15 +247,38 @@ function DrawShotGame() {
 
             if (st.settleAt && performance.now() - st.settleAt > 900) nextRound();
 
-            /* stick swing */
+            /* stick swing: real contact detection against the swept stick */
             if (st.stick) {
-                st.stick.t += 0.055;
-                if (st.stick.t >= 1) {
-                    const s = st.stick;
-                    st.puck.vx = s.dirX * s.power;
-                    st.puck.vy = s.dirY * s.power;
+                const s = st.stick;
+                const prev = s.cur || stickPose(s, s.t);
+                s.t += 0.045;
+                const t = Math.min(1, s.t);
+                const cur = stickPose(s, t);
+                s.cur = cur;
+
+                let hitI = -1;
+                if (t >= 0.35) {
+                    /* check the path each stick point swept this frame */
+                    let bestD = Infinity;
+                    for (let i = 0; i < cur.length; i++) {
+                        const d = segDist(st.puck, prev[Math.min(i, prev.length - 1)], cur[i]);
+                        if (d < bestD) { bestD = d; hitI = i; }
+                    }
+                    if (bestD > PUCK_R + 5 && t < 1) hitI = -1;   // no touch yet
+                }
+
+                if (hitI >= 0) {
+                    /* the puck flies the way the striking point was moving */
+                    const a = prev[Math.min(hitI, prev.length - 1)];
+                    const b = cur[hitI];
+                    let vx = b.x - a.x;
+                    let vy = b.y - a.y;
+                    let m = Math.hypot(vx, vy);
+                    if (m < 1.5) { vx = s.dirX; vy = s.dirY; m = 1; }
+                    st.puck.vx = (vx / m) * s.power;
+                    st.puck.vy = (vy / m) * s.power;
                     st.puck.moving = true;
-                    st.ghost = { pts: s.pts, ox: s.tx, oy: s.ty };
+                    st.ghost = { tpts: cur };   // freeze the stick right at contact
                     st.ghostAlpha = 1;
                     st.stick = null;
                 }
@@ -353,34 +411,11 @@ function DrawShotGame() {
             c.globalAlpha = 1;
         };
 
-        /* windup around the handle, then accelerate into the puck */
-        const drawSwingingStick = (s) => {
-            const t = Math.min(1, s.t);
-            let theta;
-            let e;
-            if (t < 0.35) {
-                theta = -1.43 * t;           // wind back to about -0.5 rad
-                e = 0;
-            } else {
-                const k = (t - 0.35) / 0.65;
-                theta = -0.5 * (1 - k);      // whip forward
-                e = k * k;                   // and accelerate into contact
-            }
-            const h = s.pts[0];
-            c.save();
-            c.translate(s.tx * e, s.ty * e);
-            c.translate(h.x, h.y);
-            c.rotate(theta);
-            c.translate(-h.x, -h.y);
-            drawStick(s.pts, 0, 0, 1);
-            c.restore();
-        };
-
         const drawStrokeLayer = () => {
             if (st.drawing) drawStick(st.stroke, 0, 0, 0.9);
-            if (st.stick) drawSwingingStick(st.stick);
+            if (st.stick) drawStick(st.stick.cur || st.stick.pts, 0, 0, 1);
             if (st.ghost && st.ghostAlpha > 0) {
-                drawStick(st.ghost.pts, st.ghost.ox, st.ghost.oy, st.ghostAlpha);
+                drawStick(st.ghost.tpts, 0, 0, st.ghostAlpha);
                 st.ghostAlpha -= 0.04;
             }
         };

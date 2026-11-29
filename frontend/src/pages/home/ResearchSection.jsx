@@ -5,7 +5,7 @@ import { LoopDoodle, BrowserDoodle, HockeyDoodle, SeqDoodle } from '../../compon
 const entries = [
   {
     tag: 'evaluation',
-    meta: 'Columbia Business School · submitted oct 2026',
+    meta: 'sequential feedback · submitted oct 2026',
     title: 'Seq@K: evaluating language models under sequential feedback',
     description:
       'When a model fails and gets feedback, does attempt two actually get smarter? Seq@K scores success within K sequential tries — and it reshuffles the Pass@K rankings.',
@@ -16,7 +16,7 @@ const entries = [
   },
   {
     tag: 'benchmark',
-    meta: 'Columbia Business School · submitted',
+    meta: 'agents on the open web · submitted',
     title: 'The benchmark, but non-textual: a web-based world',
     description:
       'Same question, harder habitat. BELA rebuilt as an interactive web environment, so the agent has to look, click, and learn — not just read.',
@@ -27,7 +27,7 @@ const entries = [
   },
   {
     tag: 'evaluation',
-    meta: 'Columbia Business School · submitted',
+    meta: 'decisions under uncertainty · submitted',
     title: 'LLM agents under uncertainty (fantasy hockey edition)',
     description:
       'Sequential decisions where everything is interconnected and feedback is noisy. Fantasy sports turn out to be an honest testbed. (Yay hockey.)',
@@ -38,7 +38,7 @@ const entries = [
   },
   {
     tag: 'benchmark',
-    meta: 'Columbia Business School · submitted nov 2025',
+    meta: 'experiential learning · submitted nov 2025',
     title: 'BELA: an experiential-learning benchmark for LLM agents',
     description:
       'Can an agent get better at a task by living it? Repeated product-recommendation dialogues where each episode should make the next one better.',
