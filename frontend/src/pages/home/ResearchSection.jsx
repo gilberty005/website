@@ -1,29 +1,40 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { LoopDoodle, BrowserDoodle, HockeyDoodle } from '../../components/doodles/Doodles';
+import { LoopDoodle, BrowserDoodle, HockeyDoodle, SeqDoodle } from '../../components/doodles/Doodles';
 
 const entries = [
   {
+    tag: 'evaluation',
+    meta: 'Columbia Business School · submitted oct 2026',
+    title: 'Seq@K: evaluating language models under sequential feedback',
+    description:
+      'When a model fails and gets feedback, does attempt two actually get smarter? Seq@K scores success within K sequential tries — and it reshuffles the Pass@K rankings.',
+    link: 'https://arxiv.org/abs/2610.37859',
+    linkLabel: '→ paper on arXiv',
+    doodle: <SeqDoodle />,
+    boxClass: 'hand tilt1',
+  },
+  {
     tag: 'benchmark',
-    meta: 'Columbia Business School · since jan 2025',
-    title: 'An experiential-learning benchmark for LLM agents',
+    meta: 'Columbia Business School · submitted nov 2025',
+    title: 'BELA: an experiential-learning benchmark for LLM agents',
     description:
       'Can an agent get better at a task by living it? Repeated product-recommendation dialogues where each episode should make the next one better.',
-    link: 'https://www.experiential-learning-benchmark.com/',
-    linkLabel: '→ the benchmark site',
+    link: 'https://arxiv.org/abs/2511.22130',
+    linkLabel: '→ paper on arXiv',
     doodle: <LoopDoodle />,
-    boxClass: 'hand tilt1',
+    boxClass: 'hand2 tilt2',
   },
   {
     tag: 'environment',
     meta: 'Columbia Business School · 2025 —',
     title: 'The benchmark, but non-textual: a web-based world',
     description:
-      'Same question, harder habitat. Rebuilding the benchmark as an interactive web environment, so the agent has to look, click, and learn — not just read.',
+      'Same question, harder habitat. Rebuilding BELA as an interactive web environment, so the agent has to look, click, and learn — not just read.',
     link: null,
     linkLabel: '→ under construction',
     doodle: <BrowserDoodle />,
-    boxClass: 'hand2 tilt2',
+    boxClass: 'hand tilt1',
   },
   {
     tag: 'evaluation',
@@ -34,7 +45,7 @@ const entries = [
     link: null,
     linkLabel: '→ in progress',
     doodle: <HockeyDoodle />,
-    boxClass: 'hand tilt1',
+    boxClass: 'hand2 tilt2',
   },
 ];
 
@@ -42,7 +53,6 @@ const ResearchSection = () => (
   <section id="research" className="nb-research">
     <div className="nb-research__heading">
       <h2 className="script">what I'm working on</h2>
-      <span className="script nb-research__aside">(the load-bearing pages of this notebook)</span>
     </div>
 
     {entries.map((entry) => (
@@ -65,7 +75,7 @@ const ResearchSection = () => (
     ))}
 
     <span className="nb-research__more script">
-      <Link to="/research">→ the full research pages (incl. the genomics side-quest)</Link>
+      <Link to="/research">→ the full research pages</Link>
     </span>
   </section>
 );

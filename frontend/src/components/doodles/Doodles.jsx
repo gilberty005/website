@@ -5,6 +5,7 @@ const INK = 'var(--nb-ink)';
 const RED = 'var(--nb-red)';
 const BLUE = 'var(--nb-blue)';
 const MUTED = 'var(--nb-muted)';
+const GREEN = 'var(--nb-green)';
 
 export const Squiggle = ({ width = 250 }) => (
   <svg width={width} height="14" viewBox="0 0 250 14" aria-hidden="true">
@@ -83,6 +84,22 @@ export const SunIcon = () => (
       d="M8.5 1.2 V3 M8.5 14 V15.8 M1.2 8.5 H3 M14 8.5 H15.8 M3.4 3.4 L4.6 4.6 M12.4 12.4 L13.6 13.6 M13.6 3.4 L12.4 4.6 M4.6 12.4 L3.4 13.6"
       style={{ stroke: INK }} strokeWidth="1.6" strokeLinecap="round"
     />
+  </svg>
+);
+
+export const SeqDoodle = () => (
+  <svg width="128" height="78" viewBox="0 0 128 78" aria-hidden="true">
+    <rect x="6" y="22" width="28" height="28" rx="6" style={{ stroke: INK }} strokeWidth="2" fill="none" />
+    <rect x="50" y="22" width="28" height="28" rx="6" style={{ stroke: INK }} strokeWidth="2" fill="none" />
+    <rect x="94" y="22" width="28" height="28" rx="6" style={{ stroke: INK }} strokeWidth="2" fill="none" />
+    <path d="M14 30 L26 42 M26 30 L14 42" style={{ stroke: RED }} strokeWidth="2.2" strokeLinecap="round" />
+    <path d="M58 30 L70 42 M70 30 L58 42" style={{ stroke: RED }} strokeWidth="2.2" strokeLinecap="round" />
+    <path d="M100 37 L105 43 L116 28" style={{ stroke: GREEN }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
+    <path d="M36 32 C 40 28, 44 28, 48 32" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <path d="M44 28 L48 32 L43 34" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <path d="M80 32 C 84 28, 88 28, 92 32" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <path d="M88 28 L92 32 L87 34" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <text x="64" y="70" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: MUTED }}>k tries, feedback between</text>
   </svg>
 );
 

@@ -111,6 +111,18 @@
     box-shadow: 4px 6px 0 var(--nb-shadow);
 }
 
+.nb-respage__note a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.nb-respage__note a:hover {
+    color: var(--nb-red);
+}
+
 :root[data-theme='night'] .nb-respage__note {
     background: #3a3421;
     color: var(--nb-ink);

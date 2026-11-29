@@ -12,26 +12,25 @@ const scrollToResearch = () => {
 const Header = () => (
   <header className="nb-hero">
     <div className="nb-hero__content">
-      <span className="nb-hero__eyebrow">field notes · columbia university · est. 2023</span>
       <h1 className="nb-hero__title script">Hi — I'm Gilbert.</h1>
       <Squiggle />
       <p className="nb-hero__bio">
         A junior at Columbia keeping this notebook on <span className="hi">how models learn from experience</span> and{' '}
-        <span className="hi">what's happening inside them</span>. CS &amp; Econ-Math by day; benchmarks, sparse
-        autoencoders, and the occasional platformer by night.
+        <span className="hi">how to tell when they actually do</span>. CS &amp; Econ-Math by day; benchmarks,
+        agents, and the occasional platformer by night.
       </p>
       <div className="nb-hero__todos script">
         <span className="nb-hero__todo">
           <span className="nb-hero__check hand"><CheckMark /></span>
-          steer genomic language models — AlQuraishi Lab
+          benchmark experiential learning — BELA
         </span>
         <span className="nb-hero__todo">
           <span className="nb-hero__check hand2"><CheckMark /></span>
-          benchmark experiential learning — CBS
+          score sequential feedback — Seq@K
         </span>
         <span className="nb-hero__todo nb-hero__todo--open">
           <span className="nb-hero__check hand"></span>
-          write it all up (soon. promise.)
+          build the web-based world (in progress)
         </span>
       </div>
       <div className="nb-hero__actions">

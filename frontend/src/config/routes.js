@@ -3,6 +3,8 @@ export const routes = {
   home: '/',
   research: '/research',
   portfolio: '/portfolio',
+  scratchpad: '/scratchpad',
+  // legacy paths, redirected to the scratchpad
   projects: '/projects',
   blog: '/blog',
   contact: '/contact',
