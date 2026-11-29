@@ -67,6 +67,10 @@
 :root { color-scheme: light; }
 :root[data-theme='night'] { color-scheme: dark; }
 
+html, body {
+  overflow-x: hidden; /* tilted cards & tape strips poke past edges on phones */
+}
+
 body {
   background-color: var(--nb-paper);
   background-image: repeating-linear-gradient(0deg, var(--nb-grid) 0 1px, transparent 1px 28px),
@@ -119,6 +123,19 @@ textarea,
 .tilt2 { transform: rotate(-0.6deg); }
 
 .section__padding { padding: 4rem 6rem; }
+
+/* stray pen scratches living in the page margins */
+.nb-scatter {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.nb-scatter svg {
+  position: absolute;
+  opacity: 0.16;
+}
 
 /* shared scaffolding for the inner notebook pages */
 .nb-page {
@@ -287,17 +304,28 @@ textarea,
   display: block;
 }
 
-/* the "night owl? me too." note — pops out right where you clicked */
+/* a scrap ripped off a notepad — the surface every pop-up message lands on */
+.nb-scrapnote {
+  background-color: var(--nb-card);
+  background-image: repeating-linear-gradient(0deg, transparent 0 21px, var(--nb-grid) 21px 22px);
+  color: var(--nb-ink);
+  padding: 18px 30px;
+  clip-path: polygon(
+    1% 11%, 8% 3%, 17% 8%, 27% 2%, 37% 9%, 47% 3%, 58% 8%, 68% 2%,
+    78% 8%, 88% 3%, 97% 9%, 99% 32%, 96% 50%, 100% 68%, 97% 88%,
+    89% 97%, 79% 91%, 68% 98%, 57% 92%, 46% 98%, 35% 91%, 24% 97%,
+    13% 92%, 4% 97%, 0% 78%, 3% 58%, 1% 36%
+  );
+  filter: drop-shadow(4px 5px 0 var(--nb-shadow));
+}
+
+/* pops out right where you clicked */
 .nb-toast {
   position: fixed;
   z-index: 60;
-  background: var(--nb-card);
-  color: var(--nb-ink);
-  padding: 14px 22px;
   display: flex;
   gap: 14px;
   align-items: center;
-  box-shadow: 5px 7px 0 var(--nb-shadow);
   font-size: 26px;
   line-height: 1.2;
   white-space: nowrap;
@@ -353,4 +381,22 @@ textarea,
 
 @media screen and (max-width: 550px) {
   .section__padding { padding: 4rem 2rem; }
+
+  .nb-page { padding: 26px 18px 14px; }
+  .nb-page__heading h1 { font-size: 34px; }
+  .nb-page__aside { font-size: 18px; }
+
+  .nb-article { padding: 26px 18px 30px; }
+  .nb-article h1 { font-size: 34px; }
+  .nb-article h2 { font-size: 26px; }
+
+  .nb-toast {
+    font-size: 20px;
+    padding: 10px 16px;
+    gap: 10px;
+    white-space: normal;
+    max-width: calc(100vw - 32px);
+  }
+
+  .nb-tape { width: 58px; height: 19px; }
 }

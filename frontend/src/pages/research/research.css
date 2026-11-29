@@ -133,3 +133,9 @@
     display: flex;
     flex-direction: column;
 }
+
+@media screen and (max-width: 650px) {
+    .nb-paper { padding: 22px 20px; }
+    .nb-paper__doodle { order: -1; }
+    .nb-respage__note { font-size: 19px; margin-left: 0; }
+}

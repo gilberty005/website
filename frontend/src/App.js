@@ -12,6 +12,7 @@ import Footer from './components/Footer/Footer';
 import { Pedestrian } from './pages/projects/project_details/pedestrian.jsx';
 import { Pokemon } from './pages/blog/blogs/pokemon.jsx';
 import Navbar from './components/navbar/Navbar';
+import ScatterDoodles from './components/doodles/ScatterDoodles';
 import { routes, hideNavbarFooterRoutes } from './config/routes';
 
 const RouteWrapper = () => {
@@ -20,6 +21,7 @@ const RouteWrapper = () => {
 
   return (
     <>
+      {showHeaderFooter && <ScatterDoodles />}
       {showHeaderFooter && <Navbar />}
       <Routes>
         <Route path={routes.home} element={<Home />} />

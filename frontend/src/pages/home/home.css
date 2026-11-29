@@ -122,3 +122,14 @@
 .nb-research__more a:hover {
     color: var(--nb-red);
 }
+
+@media screen and (max-width: 650px) {
+    .nb-research { padding: 28px 18px 0; gap: 18px; }
+    .nb-research__heading h2 { font-size: 32px; }
+    .nb-research__aside { font-size: 18px; }
+    .nb-card { padding: 20px 20px; }
+
+    .nb-card__doodle {
+        order: -1; /* doodle above the text instead of squeezing beside it */
+    }
+}

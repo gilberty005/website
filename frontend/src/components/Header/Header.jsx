@@ -2,6 +2,7 @@ import React from 'react';
 import './header.css';
 import { Link } from 'react-router-dom';
 import { Squiggle, CheckMark } from '../doodles/Doodles';
+import EasterEgg from '../EasterEgg/EasterEgg';
 import gilbert from '../../assets/photo.jpeg';
 
 const scrollToResearch = () => {
@@ -32,10 +33,12 @@ const Header = () => (
           <span className="nb-hero__check hand"><CheckMark /></span>
           build the web-based world
         </span>
-        <span className="nb-hero__todo nb-hero__todo--open">
-          <span className="nb-hero__check hand2"></span>
-          take a nap (pending since 2023)
-        </span>
+        <EasterEgg message="still unchecked. the benchmarks were easier.">
+          <span className="nb-hero__todo nb-hero__todo--open">
+            <span className="nb-hero__check hand2"></span>
+            figure out whether I learn from experience (ongoing)
+          </span>
+        </EasterEgg>
       </div>
       <div className="nb-hero__actions">
         <button type="button" className="nb-btn nb-btn--primary hand" onClick={scrollToResearch}>
@@ -51,10 +54,12 @@ const Header = () => (
     </div>
 
     <div className="nb-hero__photo">
-      <figure className="nb-polaroid tilt2">
-        <img src={gilbert} alt="Gilbert" />
-        <figcaption className="script">me, probably thinking about hockey</figcaption>
-      </figure>
+      <EasterEgg message="caught mid-thought. probably line changes.">
+        <figure className="nb-polaroid tilt2">
+          <img src={gilbert} alt="Gilbert" />
+          <figcaption className="script">me, probably thinking about hockey</figcaption>
+        </figure>
+      </EasterEgg>
     </div>
   </header>
 );

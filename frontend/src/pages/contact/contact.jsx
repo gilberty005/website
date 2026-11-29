@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "./contact.css";
 import { submitContactForm } from "../../utils/api";
 import { StampDoodle, PlaneDoodle } from "../../components/doodles/Doodles";
+import EasterEgg from "../../components/EasterEgg/EasterEgg";
 
 export function Contact() {
  const [formData, setFormData] = useState({
@@ -62,7 +63,11 @@ export function Contact() {
 
      <div className="content-container">
       <div className="form-container hand tilt1">
-        <div className="nb-contact__stamp" aria-hidden="true"><StampDoodle /></div>
+        <div className="nb-contact__stamp">
+          <EasterEgg message="postage due: one good message.">
+            <StampDoodle />
+          </EasterEgg>
+        </div>
         <span className="nb-contact__postmark script" aria-hidden="true">via gilbertworld post · ny</span>
         <h2 className="script">to: gilbert</h2>
         <form onSubmit={handleSubmit} className="contact-form">

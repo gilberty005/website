@@ -53,7 +53,7 @@ const ResearchSection = () => (
   <section id="research" className="nb-research">
     <div className="nb-research__heading">
       <h2 className="script">what I'm working on</h2>
-      <span className="script nb-research__aside">(one question, four angles: do agents actually learn?)</span>
+      <span className="script nb-research__aside">(a.k.a. what I'm currently bashing my head against)</span>
     </div>
 
     {entries.map((entry) => (

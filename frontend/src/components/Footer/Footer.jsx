@@ -1,6 +1,6 @@
 import React from 'react';
 import './footer.css';
-import { Link } from 'react-router-dom';
+import EasterEgg from '../EasterEgg/EasterEgg';
 import { FaInstagram, FaGithub, FaLinkedin } from 'react-icons/fa';
 import { PiSpotifyLogoFill } from 'react-icons/pi';
 
@@ -20,11 +20,9 @@ const Footer = () => (
         </a>
       ))}
     </div>
-    <span className="nb-footer__sig script">— scribbled by gilbert, 2026</span>
-    <span className="nb-footer__ps">
-      <span className="nb-footer__ring" aria-hidden="true"></span>
-      <Link to="/wrong-turn" className="script nb-footer__pslink">p.s. mistype a URL sometime</Link>
-    </span>
+    <EasterEgg message="yes, I sign everything like this.">
+      <span className="nb-footer__sig script">— scribbled by gilbert, 2026</span>
+    </EasterEgg>
   </footer>
 );
 

@@ -155,11 +155,23 @@
 
 @media screen and (max-width: 650px) {
     .nb-hero__title {
-        font-size: 48px;
+        font-size: 44px;
     }
 
     .nb-hero {
-        padding-top: 36px;
-        gap: 36px;
+        padding: 30px 18px 10px;
+        gap: 32px;
     }
+
+    .nb-hero__photo {
+        max-width: 100%;
+    }
+
+    .nb-polaroid img {
+        width: min(260px, 72vw);
+        height: min(260px, 72vw);
+    }
+
+    .nb-hero__todos { font-size: 19px; }
+    .nb-hero__bio { font-size: 16px; }
 }

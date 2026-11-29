@@ -99,29 +99,18 @@
     text-decoration: none;
 }
 
-/* the exasperated sticky notes */
+/* the exasperated scraps of notepad */
 .nf-note {
     position: absolute;
     z-index: 2;
-    top: 50px;
+    top: 44px;
     right: -14px;
-    max-width: 240px;
-    background: var(--nb-hl);
-    color: #22201C;
-    border-color: #22201C;
-    padding: 14px 20px;
+    max-width: 250px;
     font-size: 24px;
     line-height: 1.25;
     transform: rotate(4deg);
-    box-shadow: 4px 6px 0 var(--nb-shadow);
     animation: nf-note-in 0.25s ease;
     pointer-events: none;
-}
-
-:root[data-theme='night'] .nf-note {
-    background: #3a3421;
-    color: var(--nb-ink);
-    border-color: var(--nb-ink);
 }
 
 @keyframes nf-note-in {
@@ -152,9 +141,11 @@
 
 .nf-canvas canvas {
     display: block;
-    width: min(1024px, 92vw);
+    width: min(900px, 92vw);
     height: auto;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 45 / 28;
+    touch-action: none;
+    cursor: crosshair;
 }
 
 .nf--game .nf-home {
@@ -172,4 +163,7 @@
     .nf-404 { font-size: 80px; }
 
     .nf-page { padding: 48px 28px 120px 64px; }
+
+    .nf--game h1 { font-size: 27px; padding: 0 14px; }
+    .nf-controls { font-size: 18px; text-align: center; padding: 0 14px; }
 }

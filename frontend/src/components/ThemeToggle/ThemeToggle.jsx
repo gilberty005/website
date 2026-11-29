@@ -65,7 +65,7 @@ const ThemeToggle = () => {
       </button>
       {toast && (
         <div
-          className="nb-toast hand2 script"
+          className="nb-toast nb-scrapnote script"
           role="status"
           style={{ left: toast.x, top: toast.y }}
         >
