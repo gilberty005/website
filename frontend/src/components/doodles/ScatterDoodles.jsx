@@ -1,7 +1,9 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 
 // Stray pen scratches scattered around the page margins. Fixed behind the
 // content, theme-aware via stroke vars, invisible to pointers and readers.
+// Each route gets its own set, like different pages of the same notebook.
 const INK = 'var(--nb-muted)';
 const RING = 'var(--nb-ring)';
 
@@ -54,25 +56,85 @@ const Question = () => (
   </svg>
 );
 
-const spots = [
-  { el: <Spiral />, style: { top: '16%', left: '2.5%', transform: 'rotate(-12deg)' } },
-  { el: <Scribble />, style: { top: '38%', right: '1.5%', transform: 'rotate(8deg)' } },
-  { el: <Star />, style: { top: '9%', right: '6%', transform: 'rotate(14deg)' } },
-  { el: <CrossHatch />, style: { bottom: '26%', left: '3%', transform: 'rotate(6deg)' } },
-  { el: <Question />, style: { top: '58%', left: '1.8%', transform: 'rotate(-7deg)' } },
-  { el: <Asterisk />, style: { bottom: '12%', right: '4%', transform: 'rotate(-10deg)' } },
-  { el: <CoffeeRing />, style: { bottom: '5%', right: '12%', transform: 'rotate(3deg)' } },
-  { el: <Scribble />, style: { bottom: '7%', left: '14%', transform: 'rotate(-4deg) scale(0.8)' } },
-];
-
-const ScatterDoodles = () => (
-  <div className="nb-scatter" aria-hidden="true">
-    {spots.map((s, i) => (
-      <span key={i} style={{ position: 'absolute', display: 'block', ...s.style }}>
-        {s.el}
-      </span>
-    ))}
-  </div>
+const CurlArrow = () => (
+  <svg width="70" height="54" viewBox="0 0 70 54">
+    <path d="M6 46 C 24 48, 52 40, 56 16 C 57 10, 54 8, 50 12" stroke={INK} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <path d="M60 22 L56 10 L46 17" stroke={INK} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
 );
+
+const Plane = () => (
+  <svg width="64" height="40" viewBox="0 0 64 40">
+    <path d="M4 34 C 16 28, 30 22, 40 16" stroke={INK} strokeWidth="1.5" fill="none" strokeDasharray="3 5" strokeLinecap="round" />
+    <path d="M42 15 L60 5 L50 20 L46 17 Z M60 5 L47 13" stroke={INK} strokeWidth="1.6" fill="none" strokeLinejoin="round" />
+  </svg>
+);
+
+const TicTacToe = () => (
+  <svg width="52" height="52" viewBox="0 0 52 52">
+    <path d="M19 4 L17 48 M35 5 L34 47 M4 19 L48 17 M5 35 L47 34" stroke={INK} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+    <circle cx="10" cy="10" r="5" stroke={INK} strokeWidth="1.5" fill="none" />
+    <path d="M22 22 L30 30 M30 22 L22 30" stroke={INK} strokeWidth="1.5" strokeLinecap="round" />
+    <circle cx="42" cy="26" r="5" stroke={INK} strokeWidth="1.5" fill="none" />
+  </svg>
+);
+
+/* a different page, a different set of margin scribbles */
+const LAYOUTS = {
+  '/': [
+    { el: <Spiral />, style: { top: '16%', left: '2.5%', transform: 'rotate(-12deg)' } },
+    { el: <Star />, style: { top: '9%', right: '6%', transform: 'rotate(14deg)' } },
+    { el: <Scribble />, style: { bottom: '24%', left: '2%', transform: 'rotate(-4deg)' } },
+    { el: <CoffeeRing />, style: { bottom: '6%', right: '10%', transform: 'rotate(3deg)' } },
+    { el: <Asterisk />, style: { top: '48%', right: '2.5%', transform: 'rotate(-10deg)' } },
+  ],
+  '/research': [
+    { el: <Question />, style: { top: '14%', left: '2.5%', transform: 'rotate(-8deg)' } },
+    { el: <Question />, style: { top: '20%', left: '5%', transform: 'rotate(11deg) scale(0.7)' } },
+    { el: <CurlArrow />, style: { top: '42%', right: '2%', transform: 'rotate(8deg)' } },
+    { el: <CrossHatch />, style: { bottom: '18%', left: '3%', transform: 'rotate(6deg)' } },
+    { el: <Star />, style: { bottom: '8%', right: '5%', transform: 'rotate(-14deg)' } },
+  ],
+  '/portfolio': [
+    { el: <CurlArrow />, style: { top: '18%', left: '2%', transform: 'rotate(-100deg) scaleX(-1)' } },
+    { el: <Star />, style: { top: '34%', right: '3%', transform: 'rotate(10deg)' } },
+    { el: <Star />, style: { top: '39%', right: '6%', transform: 'rotate(-16deg) scale(0.65)' } },
+    { el: <Scribble />, style: { bottom: '12%', right: '2%', transform: 'rotate(5deg)' } },
+    { el: <Spiral />, style: { bottom: '28%', left: '2.5%', transform: 'rotate(18deg) scale(0.8)' } },
+  ],
+  '/scratchpad': [
+    { el: <TicTacToe />, style: { top: '15%', right: '2.5%', transform: 'rotate(7deg)' } },
+    { el: <CrossHatch />, style: { top: '40%', left: '2%', transform: 'rotate(-9deg)' } },
+    { el: <Asterisk />, style: { bottom: '30%', right: '3.5%', transform: 'rotate(12deg)' } },
+    { el: <Scribble />, style: { bottom: '10%', left: '3%', transform: 'rotate(-3deg) scale(0.85)' } },
+    { el: <Spiral />, style: { top: '12%', left: '4%', transform: 'rotate(24deg) scale(0.7)' } },
+  ],
+  '/contact': [
+    { el: <Plane />, style: { top: '18%', left: '3%', transform: 'rotate(-6deg)' } },
+    { el: <Plane />, style: { top: '64%', right: '3%', transform: 'rotate(10deg) scaleX(-1) scale(0.8)' } },
+    { el: <Scribble />, style: { bottom: '14%', left: '2%', transform: 'rotate(4deg) scale(0.8)' } },
+    { el: <Star />, style: { top: '10%', right: '7%', transform: 'rotate(-12deg)' } },
+  ],
+  default: [
+    { el: <Question />, style: { top: '20%', left: '3%', transform: 'rotate(-10deg)' } },
+    { el: <Scribble />, style: { bottom: '14%', right: '2%', transform: 'rotate(6deg)' } },
+    { el: <Asterisk />, style: { top: '12%', right: '4%', transform: 'rotate(8deg)' } },
+  ],
+};
+
+const ScatterDoodles = () => {
+  const { pathname } = useLocation();
+  const spots = LAYOUTS[pathname] || LAYOUTS.default;
+
+  return (
+    <div className="nb-scatter" aria-hidden="true">
+      {spots.map((s, i) => (
+        <span key={`${pathname}-${i}`} style={{ position: 'absolute', display: 'block', ...s.style }}>
+          {s.el}
+        </span>
+      ))}
+    </div>
+  );
+};
 
 export default ScatterDoodles;

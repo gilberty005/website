@@ -3,25 +3,28 @@ import './notfound.css';
 import { Link } from 'react-router-dom';
 
 /* ------------------------------------------------------------------ */
-/* Puck breakout: the page is cluttered with sticky notes — clear it   */
-/* with a hockey stick and a puck. Hand-drawn on canvas, no sprites.   */
+/* Draw your shot: sketch a stroke through the puck and it fires along */
+/* your line. The net moves every round and the goalie patrols it.     */
+/* Hand-drawn on canvas with theme colors — no sprites.                */
 /* ------------------------------------------------------------------ */
 
 const W = 900;
 const H = 560;
-const COLS = 6;
-const ROWS = 4;
-const BRICK_W = 120;
-const BRICK_H = 34;
-const BRICK_GAP = 14;
-const GRID_X = (W - (COLS * BRICK_W + (COLS - 1) * BRICK_GAP)) / 2;
-const GRID_Y = 86;
-const PADDLE_W = 120;
-const PADDLE_Y = H - 46;
-const PUCK_R = 8;
-const LIVES = 3;
+const BOARD_Y = 70;         // top boards; the net is an opening in them
+const NET_W = 130;
+const PUCK_R = 9;
+const TOTAL_PUCKS = 5;
 
-function BreakoutGame() {
+const GOAL_LINES = ["top shelf!!", "bar down!!", "five-hole. filthy.", "GOAL!!"];
+
+const verdict = (goals) => {
+    if (goals >= 5) return ["flawless. someone call the scouts.", "(and maybe a physicist.)"];
+    if (goals >= 3) return ["sniper tendencies detected.", "(the goalie wants a word.)"];
+    if (goals >= 1) return ["a goal is a goal is a goal.", "(the other four were warmups.)"];
+    return ["the net kept moving.", "(that's my story for the benchmarks too.)"];
+};
+
+function DrawShotGame() {
     const canvasRef = useRef(null);
 
     useEffect(() => {
@@ -37,7 +40,6 @@ function BreakoutGame() {
             const v = (name) => s.getPropertyValue(name).trim();
             col = {
                 ink: v('--nb-ink'), red: v('--nb-red'), blue: v('--nb-blue'),
-                green: v('--nb-green'), pink: v('--nb-pink'), hl: v('--nb-hl'),
                 card: v('--nb-card'), muted: v('--nb-muted'), desc: v('--nb-desc'),
             };
         };
@@ -60,187 +62,255 @@ function BreakoutGame() {
             c.stroke();
             jc = (jc + segs) % 256;
         };
-        const wobblyRect = (x, y, w, h) => {
-            wobblyLine(x, y, x + w, y);
-            wobblyLine(x + w, y, x + w, y + h);
-            wobblyLine(x + w, y + h, x, y + h);
-            wobblyLine(x, y + h, x, y);
-        };
 
         let best = 0;
-        try { best = parseInt(localStorage.getItem('breakout-best'), 10) || 0; } catch (e) { /* fine */ }
+        try { best = parseInt(localStorage.getItem('drawshot-best'), 10) || 0; } catch (e) { /* fine */ }
 
-        const brickStyle = (row) => [
-            { tint: () => col.red, label: '!' },
-            { tint: () => col.blue, label: 'idea' },
-            { tint: () => col.green, label: 'todo' },
-            { tint: () => col.pink, label: 'later' },
-        ][row % 4];
+        const newRound = () => ({
+            netX: 80 + Math.random() * (W - 160 - NET_W),
+            puckX: 120 + Math.random() * (W - 240),
+            puckY: H - 170 + Math.random() * 90,
+        });
 
-        const freshBricks = () =>
-            Array.from({ length: ROWS * COLS }, (_, i) => {
-                const row = Math.floor(i / COLS);
-                const colI = i % COLS;
-                return {
-                    x: GRID_X + colI * (BRICK_W + BRICK_GAP),
-                    y: GRID_Y + row * (BRICK_H + BRICK_GAP),
-                    alive: true,
-                    points: (ROWS - row) * 10,
-                    tilt: ((i * 7) % 5 - 2) * 0.01,
-                    style: brickStyle(row),
-                };
+        const freshState = () => {
+            const r = newRound();
+            return {
+                netX: r.netX,
+                goalieT: Math.random() * 10,
+                puck: { x: r.puckX, y: r.puckY, vx: 0, vy: 0, moving: false },
+                stroke: [],
+                drawing: false,
+                strokeFade: 0,
+                shots: 0,
+                goals: 0,
+                result: null,
+                resultAt: 0,
+                hint: null,
+                hintAt: 0,
+                over: false,
+                settleAt: 0,  // when set, round ends shortly after
+            };
+        };
+        let st = freshState();
+
+        const toCanvas = (e) => {
+            const r = canvas.getBoundingClientRect();
+            return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) };
+        };
+
+        const nextRound = () => {
+            const r = newRound();
+            st.netX = r.netX;
+            st.puck = { x: r.puckX, y: r.puckY, vx: 0, vy: 0, moving: false };
+            st.settleAt = 0;
+        };
+
+        const endShot = (text, scored) => {
+            if (scored) st.goals += 1;
+            st.shots += 1;
+            st.result = text;
+            st.resultAt = performance.now();
+            st.puck.moving = false;
+            if (st.shots >= TOTAL_PUCKS) {
+                st.over = true;
+                if (st.goals > best) {
+                    best = st.goals;
+                    try { localStorage.setItem('drawshot-best', String(best)); } catch (e) { /* fine */ }
+                }
+            } else {
+                st.settleAt = performance.now();
+            }
+        };
+
+        /* stroke → shot ------------------------------------------------ */
+        const resolveStroke = () => {
+            const pts = st.stroke;
+            st.strokeFade = 1;
+            if (pts.length < 4) return;
+
+            let nearI = 0;
+            let nearD = Infinity;
+            pts.forEach((p, i) => {
+                const d = Math.hypot(p.x - st.puck.x, p.y - st.puck.y);
+                if (d < nearD) { nearD = d; nearI = i; }
             });
 
-        const freshState = () => ({
-            paddleX: W / 2,
-            puck: { x: W / 2, y: PADDLE_Y - 16, vx: 0, vy: 0, served: false },
-            bricks: freshBricks(),
-            score: 0,
-            lives: LIVES,
-            speed: 6,
-            over: null, // 'win' | 'lose'
-        });
-        let st = freshState();
-        const keys = { left: false, right: false };
-
-        const toCanvasX = (e) => {
-            const r = canvas.getBoundingClientRect();
-            return (e.clientX - r.left) * (W / r.width);
-        };
-
-        const serve = () => {
-            if (st.over) { st = freshState(); return; }
-            if (st.puck.served) return;
-            const a = -Math.PI / 2 + (Math.random() - 0.5) * 0.7;
-            st.puck.vx = Math.cos(a) * st.speed;
-            st.puck.vy = Math.sin(a) * st.speed;
-            st.puck.served = true;
-        };
-
-        const onMove = (e) => { st.paddleX = toCanvasX(e); };
-        const onDown = (e) => { st.paddleX = toCanvasX(e); serve(); };
-        const onKeyDown = (e) => {
-            if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = true;
-            if (e.key === 'ArrowRight' || e.key === 'd') keys.right = true;
-            if (e.key === ' ' || e.key === 'w' || e.key === 'ArrowUp') { e.preventDefault(); serve(); }
-        };
-        const onKeyUp = (e) => {
-            if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = false;
-            if (e.key === 'ArrowRight' || e.key === 'd') keys.right = false;
-        };
-
-        canvas.addEventListener('pointermove', onMove);
-        canvas.addEventListener('pointerdown', onDown);
-        window.addEventListener('keydown', onKeyDown);
-        window.addEventListener('keyup', onKeyUp);
-
-        const loseLife = () => {
-            st.lives -= 1;
-            if (st.lives <= 0) {
-                st.over = 'lose';
-                finishGame();
-            } else {
-                st.puck = { x: st.paddleX, y: PADDLE_Y - 16, vx: 0, vy: 0, served: false };
-            }
-        };
-
-        const finishGame = () => {
-            if (st.score > best) {
-                best = st.score;
-                try { localStorage.setItem('breakout-best', String(best)); } catch (e) { /* fine */ }
-            }
-        };
-
-        const step = () => {
-            if (keys.left) st.paddleX -= 9;
-            if (keys.right) st.paddleX += 9;
-            st.paddleX = Math.min(W - PADDLE_W / 2, Math.max(PADDLE_W / 2, st.paddleX));
-
-            const p = st.puck;
-            if (!p.served) {
-                p.x = st.paddleX;
-                p.y = PADDLE_Y - 16;
+            if (nearD > 38) {
+                st.hint = "lovely line. the puck is unmoved.";
+                st.hintAt = performance.now();
                 return;
             }
 
+            /* follow-through: direction from contact point onward */
+            const from = pts[nearI];
+            const to = pts[Math.min(pts.length - 1, nearI + 8)] === from
+                ? pts[pts.length - 1]
+                : pts[Math.min(pts.length - 1, nearI + 8)];
+            let dx = to.x - from.x;
+            let dy = to.y - from.y;
+            if (Math.hypot(dx, dy) < 6) {        // stroke ended on the puck
+                dx = pts[pts.length - 1].x - pts[0].x;
+                dy = pts[pts.length - 1].y - pts[0].y;
+            }
+            const mag = Math.hypot(dx, dy) || 1;
+
+            let len = 0;
+            for (let i = 1; i < pts.length; i++) {
+                len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+            }
+            const speed = Math.min(21, Math.max(7, len * 0.07));
+
+            st.puck.vx = (dx / mag) * speed;
+            st.puck.vy = (dy / mag) * speed;
+            st.puck.moving = true;
+        };
+
+        const onDown = (e) => {
+            if (st.over) { st = freshState(); return; }
+            if (st.puck.moving || st.settleAt) return;
+            canvas.setPointerCapture(e.pointerId);
+            st.drawing = true;
+            st.stroke = [toCanvas(e)];
+        };
+        const onMove = (e) => {
+            if (!st.drawing) return;
+            const p = toCanvas(e);
+            const last = st.stroke[st.stroke.length - 1];
+            if (Math.hypot(p.x - last.x, p.y - last.y) > 3) st.stroke.push(p);
+            if (st.stroke.length > 300) st.stroke.shift();
+        };
+        const onUp = () => {
+            if (!st.drawing) return;
+            st.drawing = false;
+            resolveStroke();
+        };
+
+        canvas.addEventListener('pointerdown', onDown);
+        canvas.addEventListener('pointermove', onMove);
+        canvas.addEventListener('pointerup', onUp);
+        canvas.addEventListener('pointercancel', onUp);
+
+        /* physics ------------------------------------------------------ */
+        const goalieX = () => {
+            const patrol = (NET_W / 2) * 0.82;
+            return st.netX + NET_W / 2 + Math.sin(st.goalieT) * patrol;
+        };
+
+        const step = () => {
+            st.goalieT += 0.035 + st.goals * 0.012;   // scores make it jumpy
+
+            if (st.settleAt && performance.now() - st.settleAt > 900) nextRound();
+
+            const p = st.puck;
+            if (!p.moving) return;
+
             p.x += p.vx;
             p.y += p.vy;
+            p.vx *= 0.992;                             // ice
+            p.vy *= 0.992;
 
-            if (p.x < PUCK_R) { p.x = PUCK_R; p.vx = Math.abs(p.vx); }
-            if (p.x > W - PUCK_R) { p.x = W - PUCK_R; p.vx = -Math.abs(p.vx); }
-            if (p.y < PUCK_R + 2) { p.y = PUCK_R + 2; p.vy = Math.abs(p.vy); }
-            if (p.y > H + PUCK_R * 2) { loseLife(); return; }
+            /* side + bottom boards */
+            if (p.x < PUCK_R + 4) { p.x = PUCK_R + 4; p.vx = Math.abs(p.vx) * 0.9; }
+            if (p.x > W - PUCK_R - 4) { p.x = W - PUCK_R - 4; p.vx = -Math.abs(p.vx) * 0.9; }
+            if (p.y > H - PUCK_R - 4) { p.y = H - PUCK_R - 4; p.vy = -Math.abs(p.vy) * 0.9; }
 
-            /* paddle */
-            if (p.vy > 0 && p.y + PUCK_R >= PADDLE_Y && p.y + PUCK_R <= PADDLE_Y + 16 &&
-                Math.abs(p.x - st.paddleX) <= PADDLE_W / 2 + PUCK_R) {
-                const off = (p.x - st.paddleX) / (PADDLE_W / 2);  // -1 … 1
-                const angle = off * (Math.PI / 3);                 // up to 60°
-                p.vx = Math.sin(angle) * st.speed;
-                p.vy = -Math.cos(angle) * st.speed;
-                p.y = PADDLE_Y - PUCK_R - 1;
+            /* top boards, with the net opening cut into them */
+            if (p.y < BOARD_Y + PUCK_R && p.vy < 0) {
+                const inMouth = p.x > st.netX + 6 && p.x < st.netX + NET_W - 6;
+                if (inMouth) {
+                    const gx = goalieX();
+                    if (Math.abs(p.x - gx) < 27) {
+                        /* save: kicked back out */
+                        p.vy = Math.abs(p.vy) * 0.65;
+                        p.vx += (p.x - gx) * 0.25;
+                        endShot("ROBBED. what a glove.", false);
+                    } else {
+                        endShot(GOAL_LINES[Math.floor(Math.random() * GOAL_LINES.length)], true);
+                    }
+                } else {
+                    p.y = BOARD_Y + PUCK_R;
+                    p.vy = Math.abs(p.vy) * 0.9;
+                }
             }
 
-            /* bricks */
-            for (const b of st.bricks) {
-                if (!b.alive) continue;
-                if (p.x + PUCK_R < b.x || p.x - PUCK_R > b.x + BRICK_W ||
-                    p.y + PUCK_R < b.y || p.y - PUCK_R > b.y + BRICK_H) continue;
-                b.alive = false;
-                st.score += b.points;
-                st.speed = Math.min(9.5, st.speed + 0.12);
-
-                /* bounce off the shallower side */
-                const dx = Math.min(p.x + PUCK_R - b.x, b.x + BRICK_W - (p.x - PUCK_R));
-                const dy = Math.min(p.y + PUCK_R - b.y, b.y + BRICK_H - (p.y - PUCK_R));
-                if (dx < dy) p.vx = -p.vx; else p.vy = -p.vy;
-
-                const mag = Math.hypot(p.vx, p.vy);
-                p.vx = (p.vx / mag) * st.speed;
-                p.vy = (p.vy / mag) * st.speed;
-                break;
-            }
-
-            if (st.bricks.every((b) => !b.alive)) {
-                st.over = 'win';
-                finishGame();
+            if (Math.hypot(p.vx, p.vy) < 0.35) {
+                endShot("...and it dies in the neutral zone.", false);
             }
         };
 
         /* drawing ------------------------------------------------------ */
         const script = (size) => `${size}px Caveat, cursive`;
 
-        const drawBricks = () => {
-            for (const b of st.bricks) {
-                if (!b.alive) continue;
-                c.save();
-                c.translate(b.x + BRICK_W / 2, b.y + BRICK_H / 2);
-                c.rotate(b.tilt);
-                c.fillStyle = b.style.tint();
-                c.globalAlpha = 0.22;
-                c.fillRect(-BRICK_W / 2, -BRICK_H / 2, BRICK_W, BRICK_H);
-                c.globalAlpha = 1;
-                c.strokeStyle = col.ink;
-                c.lineWidth = 2;
-                wobblyRect(-BRICK_W / 2, -BRICK_H / 2, BRICK_W, BRICK_H);
-                c.fillStyle = col.desc;
-                c.font = script(19);
-                c.textAlign = 'center';
-                c.fillText(b.style.label, 0, 6);
-                c.restore();
-            }
+        const drawRink = () => {
+            c.strokeStyle = col.ink;
+            c.lineWidth = 3;
+            wobblyLine(4, BOARD_Y, st.netX, BOARD_Y);
+            wobblyLine(st.netX + NET_W, BOARD_Y, W - 4, BOARD_Y);
+            c.lineWidth = 2;
+            c.globalAlpha = 0.35;
+            c.strokeStyle = col.blue;
+            wobblyLine(30, H - 230, W - 30, H - 230);
+            c.beginPath();
+            c.arc(W / 2, H - 230, 52, 0, Math.PI * 2);
+            c.stroke();
+            c.globalAlpha = 1;
         };
 
-        const drawPaddle = () => {
-            const x = st.paddleX;
-            c.strokeStyle = col.ink;
-            c.lineWidth = 4;
-            wobblyLine(x - PADDLE_W / 2, PADDLE_Y + 6, x + PADDLE_W / 2, PADDLE_Y + 4);    // blade
-            c.lineWidth = 3;
-            wobblyLine(x + PADDLE_W / 2 - 6, PADDLE_Y + 4, x + PADDLE_W / 2 + 46, H + 10); // shaft
+        const drawNet = () => {
+            const x = st.netX;
             c.strokeStyle = col.red;
-            c.lineWidth = 2;
-            wobblyLine(x - PADDLE_W / 2 + 8, PADDLE_Y + 12, x + PADDLE_W / 2 - 8, PADDLE_Y + 11); // tape
+            c.lineWidth = 3;
+            wobblyLine(x, BOARD_Y - 2, x + NET_W, BOARD_Y - 2);          // goal line
+            c.strokeStyle = col.ink;
+            wobblyLine(x, BOARD_Y, x, BOARD_Y - 34);                     // posts
+            wobblyLine(x + NET_W, BOARD_Y, x + NET_W, BOARD_Y - 34);
+            wobblyLine(x, BOARD_Y - 34, x + NET_W, BOARD_Y - 34);        // crossbar
+            c.lineWidth = 1;
+            c.globalAlpha = 0.3;
+            for (let i = 1; i < 6; i++) wobblyLine(x + (NET_W / 6) * i, BOARD_Y - 34, x + (NET_W / 6) * i, BOARD_Y);
+            wobblyLine(x, BOARD_Y - 17, x + NET_W, BOARD_Y - 17);
+            c.globalAlpha = 1;
+        };
+
+        const drawGoalie = () => {
+            const gx = goalieX();
+            const gy = BOARD_Y + 30;
+            c.strokeStyle = col.ink;
+            c.lineWidth = 2.5;
+            c.beginPath(); c.arc(gx, gy - 16, 9, 0, Math.PI * 2); c.stroke();  // head
+            wobblyLine(gx, gy - 7, gx, gy + 16);                                // body
+            wobblyLine(gx, gy - 2, gx - 16, gy + 10);                           // arms
+            wobblyLine(gx, gy - 2, gx + 16, gy + 10);
+            c.strokeStyle = col.red;
+            c.lineWidth = 4.5;
+            wobblyLine(gx - 9, gy + 16, gx - 9, gy + 34);                       // pads
+            wobblyLine(gx + 9, gy + 16, gx + 9, gy + 34);
+        };
+
+        const drawStroke = () => {
+            const pts = st.stroke;
+            if (pts.length < 2) return;
+            const alpha = st.drawing ? 0.9 : Math.max(0, st.strokeFade);
+            if (alpha <= 0) return;
+            c.globalAlpha = alpha;
+            c.strokeStyle = col.blue;
+            c.lineWidth = 3;
+            c.lineJoin = 'round';
+            c.lineCap = 'round';
+            c.beginPath();
+            c.moveTo(pts[0].x, pts[0].y);
+            for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y);
+            c.stroke();
+            /* a little blade at the end makes it a stick */
+            const a = pts[pts.length - 1];
+            const b = pts[Math.max(0, pts.length - 6)];
+            const ang = Math.atan2(a.y - b.y, a.x - b.x);
+            c.beginPath();
+            c.moveTo(a.x, a.y);
+            c.lineTo(a.x + Math.cos(ang + 0.9) * 16, a.y + Math.sin(ang + 0.9) * 16);
+            c.stroke();
+            c.globalAlpha = 1;
+            if (!st.drawing) st.strokeFade -= 0.02;
         };
 
         const drawPuck = () => {
@@ -250,57 +320,68 @@ function BreakoutGame() {
             c.fill();
         };
 
-        const drawLives = () => {
-            for (let i = 0; i < st.lives; i++) {
-                c.fillStyle = col.ink;
-                c.beginPath();
-                c.ellipse(W - 30 - i * 26, 62, 8, 5, 0, 0, Math.PI * 2);
-                c.fill();
-            }
-        };
-
         const drawHud = () => {
             c.fillStyle = col.desc;
             c.font = script(26);
             c.textAlign = 'left';
-            c.fillText(`score ${st.score}`, 26, 42);
+            c.fillText(`puck ${Math.min(st.shots + 1, TOTAL_PUCKS)}/${TOTAL_PUCKS}`, 26, 44);
             c.textAlign = 'right';
-            c.fillText(`best ${best}`, W - 26, 42);
-            drawLives();
+            c.fillText(`goals ${st.goals} · best ${best}`, W - 26, 44);
 
-            if (!st.puck.served && !st.over) {
+            const now = performance.now();
+
+            if (!st.puck.moving && !st.over && !st.drawing && !st.settleAt && st.shots === 0 && st.strokeFade <= 0) {
                 c.fillStyle = col.muted;
                 c.font = script(24);
                 c.textAlign = 'center';
-                c.fillText('click (or press space) to drop the puck', W / 2, H - 76);
+                c.fillText('draw a stroke through the puck to shoot it', W / 2, H - 36);
+            }
+
+            if (st.hint && now - st.hintAt < 1400) {
+                c.fillStyle = col.muted;
+                c.font = script(26);
+                c.textAlign = 'center';
+                c.fillText(st.hint, W / 2, H - 36);
+            }
+
+            if (st.result && now - st.resultAt < 1100 && !st.over) {
+                const scored = GOAL_LINES.includes(st.result);
+                c.save();
+                c.translate(W / 2, H / 2);
+                c.rotate(-0.05);
+                c.fillStyle = scored ? col.red : col.blue;
+                c.font = script(scored ? 58 : 34);
+                c.textAlign = 'center';
+                c.fillText(st.result, 0, 0);
+                c.restore();
             }
 
             if (st.over) {
+                const [big, small] = verdict(st.goals);
                 c.textAlign = 'center';
                 c.fillStyle = col.ink;
-                c.font = script(50);
-                c.fillText(st.over === 'win' ? 'page cleared!' : 'out of pucks.', W / 2, H / 2 - 20);
+                c.font = script(46);
+                c.fillText(`${st.goals} / ${TOTAL_PUCKS}`, W / 2, H / 2 - 48);
+                c.font = script(36);
+                c.fillText(big, W / 2, H / 2);
                 c.fillStyle = col.muted;
-                c.font = script(28);
-                c.fillText(
-                    st.over === 'win'
-                        ? '(the zamboni nods approvingly.)'
-                        : "(they're under the couch. they always are.)",
-                    W / 2, H / 2 + 20
-                );
+                c.font = script(27);
+                c.fillText(small, W / 2, H / 2 + 38);
                 c.fillStyle = col.red;
-                c.fillText('(click to run it back)', W / 2, H / 2 + 66);
+                c.fillText('(click to run it back)', W / 2, H / 2 + 88);
             }
         };
 
         let raf;
         const loop = () => {
             raf = window.requestAnimationFrame(loop);
-            if (!st.over) step();
+            step();
             c.fillStyle = col.card;
             c.fillRect(0, 0, W, H);
-            drawBricks();
-            drawPaddle();
+            drawRink();
+            drawNet();
+            drawGoalie();
+            drawStroke();
             if (!st.over) drawPuck();
             drawHud();
         };
@@ -308,10 +389,10 @@ function BreakoutGame() {
 
         return () => {
             window.cancelAnimationFrame(raf);
-            canvas.removeEventListener('pointermove', onMove);
             canvas.removeEventListener('pointerdown', onDown);
-            window.removeEventListener('keydown', onKeyDown);
-            window.removeEventListener('keyup', onKeyUp);
+            canvas.removeEventListener('pointermove', onMove);
+            canvas.removeEventListener('pointerup', onUp);
+            canvas.removeEventListener('pointercancel', onUp);
             mo.disconnect();
         };
     }, []);
@@ -381,9 +462,9 @@ export function Notfound() {
     if (phase === 'game') {
         return (
             <div className="nf nf--game">
-                <h1 className="script">...okay. there WAS a game. the next page is a mess — clear it.</h1>
-                <p className="nf-controls script">mouse or ←/→ to skate · click or space to drop the puck · don't lose it</p>
-                <BreakoutGame />
+                <h1 className="script">...okay. there WAS a game. shootout practice, pen edition.</h1>
+                <p className="nf-controls script">draw a stroke through the puck to shoot · the net keeps moving · the goalie has opinions</p>
+                <DrawShotGame />
                 <Link to="/" className="nb-btn hand2 nf-home">tape the page back → home</Link>
             </div>
         );

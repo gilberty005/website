@@ -36,7 +36,7 @@ const Header = () => (
         <EasterEgg message="still unchecked. the benchmarks were easier.">
           <span className="nb-hero__todo nb-hero__todo--open">
             <span className="nb-hero__check hand2"></span>
-            figure out whether I learn from experience (ongoing)
+            figure out life (ongoing)
           </span>
         </EasterEgg>
       </div>
