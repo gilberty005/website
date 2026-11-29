@@ -14,12 +14,10 @@
       icon: columbia,
       iconBg: "#383E56",
       date: "Sept 2023 - Present",
-      category: "education",
+      url: "https://www.columbia.edu",
       points: [
-        "GPA: 4.0/4.0",
-        "B.A. in CS & Econ-Math (Double Major)",
-        "Relevant coursework: Theortical Foundations of LLMs, Unsupervised Learning, NLP, ML, AI",
-        "TA for Discrete Mathematics (x2) and ML (x1)"
+        "CS & Econ-Math double major, 4.0 GPA, sleep sold separately",
+        "TA for discrete math (twice), artificial intelligence (twice), and machine learning (once). sorry about the problem sets",
       ],
     },
     {
@@ -28,11 +26,10 @@
       icon: aws,
       iconBg: "#383E56",
       date: "May 2025 - August 2025",
-      category: "professional",
+      url: "https://aws.amazon.com/marketplace",
       points: [
-        "Intern for the AWS Marketplace Procurement Team",
-        "Developed an automated ticketing agent to reduce burden of incoming on-call tickets, reducing on-call resolution time by 80%",
-        "Ate a lot of bananas :)"
+        "built a ticketing agent for AWS Marketplace that cut on-call resolution time by 80%",
+        "ate a frankly concerning number of bananas :)",
       ],
     },
     {
@@ -40,12 +37,11 @@
       company_name: "Columbia Business School",
       icon: business,
       iconBg: "#383E56",
-      date: "Janurary 2025 - Present",
-      category: "research",
+      date: "January 2025 - Present",
+      url: "/research",
       points: [
-        "Developed benchmark for evaluating in-context experiential learning in LLM-based agents via repeated product-recommendation dialogues",
-        "Working on web based, non-textual version of this benchmark",
-        "Working on evaluation framework for LLM-based agents in fantasy sports (yay hockey!), assessing decision-making under uncertainty and across deeply interconnected events",
+        "benchmarking whether LLM agents actually learn from experience (BELA, Seq@K, and friends)",
+        "the full saga lives on the research page",
       ],
     },
     {
@@ -53,12 +49,12 @@
       company_name: "AlQuraishi Lab @ CUIMC",
       icon: bio,
       iconBg: "#383E56",
-      date: "November 2024 - Present",
-      category: "research",
+      date: "November 2024 - 2025",
+      url: "https://systemsbiology.columbia.edu/faculty/mohammed-alquraishi",
       points: [
-        "Working on implementing and training sparse autoencoders (SAEs) and their variations to address superposition in genomic language models",
-        "Exploring feature-level steering methods to control generative behaviour of genomic language models, enabling targeted manipulation of outputs"
-        ],
+        "trained sparse autoencoders to pull DNA language models out of superposition",
+        "steered what they generate, one feature at a time",
+      ],
     },
     {
       title: "Student",
@@ -66,10 +62,9 @@
       icon: churchill,
       iconBg: "#383E56",
       date: "Sept 2020 - June 2023",
-      category: "education",
       points: [
-        "Honors with Distinction & Full IB Diploma (41/45)",
-        "1st provincially and 3rd nationally at the Canadian Chemistry Competition "
+        "honors with distinction & full IB diploma (41/45)",
+        "1st in the province, 3rd in Canada at the Canadian Chemistry Competition",
       ],
     },
     {
@@ -78,10 +73,10 @@
       icon: ssp,
       iconBg: "#383E56",
       date: "June 2022 - July 2022",
-      category: "research",
+      url: "https://summerscience.org",
       points: [
-        "MIT/Caltech sponsored program employing vector calculus, Python programming, and astrophysics to detect and track asteroids",
-        "Completed an extra project involving the transit method to detect exoplanet Qatar-1b",
+        "vector calculus, Python, and astrophysics to chase an asteroid across the summer sky",
+        "also caught exoplanet Qatar-1b mid-transit, for fun",
       ],
     },
   ];
@@ -90,7 +85,7 @@
     {
       name: "Pedestrian Safety System",
       description:
-        "A Swift app that uses UWB and three anchors to triangulate a location, sending data via MQTT to check if a pedestrian is in a danger zone, defined by Kalman filtering of live camera data.",
+        "An app that watches an intersection, runs Kalman filters, and warns your phone before a car finds you. UWB localization, because GPS's ±5 meters could never (we got ±10 cm).",
       tags: [
         {
           name: "research",
@@ -106,7 +101,7 @@
     {
       name: "Pokemon: The Game of Life",
       description:
-        "While perhaps this is not the conventional first blog post, I feel like I would be doing an injustice leaving out my collection and its journey from a recounting of my experiences. Scroll through the mini showcase of some of my favourite memories in Pokemon through the years :)",
+        "A decade of collecting little cardboard rectangles, and the memories taped to each one. Scroll the showcase :)",
       tags: [
         {
           name: "pokemon",

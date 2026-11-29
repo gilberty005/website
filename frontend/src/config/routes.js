@@ -4,6 +4,7 @@ export const routes = {
   research: '/research',
   portfolio: '/portfolio',
   scratchpad: '/scratchpad',
+  travels: '/travels',
   // legacy paths, redirected to the scratchpad
   projects: '/projects',
   blog: '/blog',

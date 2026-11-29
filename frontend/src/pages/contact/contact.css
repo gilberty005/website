@@ -63,7 +63,7 @@
     height: auto;
 }
 
-input,
+input:not(.submit),
 textarea {
     background-color: transparent;
     color: var(--nb-ink);
@@ -82,7 +82,7 @@ textarea::placeholder {
     color: var(--nb-muted);
 }
 
-input:focus,
+input:not(.submit):focus,
 textarea:focus {
     border-bottom: 2px solid var(--nb-red);
 }
@@ -96,15 +96,18 @@ textarea:focus {
 }
 
 .submit {
-    padding: 0.9rem 1.6rem;
+    padding: 0.8rem 1.8rem;
+    margin-top: 1.4rem;
     font-family: var(--font-script);
-    font-size: 20px;
+    font-size: 21px;
     text-align: center;
     background-color: var(--nb-ink);
     color: var(--nb-paper);
+    border-color: var(--nb-ink);
     font-weight: 600;
     cursor: pointer;
     width: auto;
+    outline: none;
 }
 
 .submit:hover {

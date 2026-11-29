@@ -109,6 +109,12 @@ const LAYOUTS = {
     { el: <Scribble />, style: { bottom: '10%', left: '3%', transform: 'rotate(-3deg) scale(0.85)' } },
     { el: <Spiral />, style: { top: '12%', left: '4%', transform: 'rotate(24deg) scale(0.7)' } },
   ],
+  '/travels': [
+    { el: <Plane />, style: { top: '12%', right: '4%', transform: 'rotate(-8deg)' } },
+    { el: <Star />, style: { top: '30%', left: '2.5%', transform: 'rotate(12deg) scale(0.8)' } },
+    { el: <Scribble />, style: { bottom: '10%', left: '3%', transform: 'rotate(-5deg) scale(0.8)' } },
+    { el: <Spiral />, style: { bottom: '22%', right: '2.5%', transform: 'rotate(16deg) scale(0.75)' } },
+  ],
   '/contact': [
     { el: <Plane />, style: { top: '18%', left: '3%', transform: 'rotate(-6deg)' } },
     { el: <Plane />, style: { top: '64%', right: '3%', transform: 'rotate(10deg) scaleX(-1) scale(0.8)' } },

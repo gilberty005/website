@@ -1,0 +1,89 @@
+.nb-travels {
+    display: flex;
+    flex-direction: column;
+}
+
+.nb-travels__map {
+    margin-top: 30px;
+    background: var(--nb-card);
+    padding: 14px;
+    box-shadow: 5px 7px 0 var(--nb-shadow);
+}
+
+.nb-travels__map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.nb-travels__land {
+    fill: var(--nb-paper);
+    stroke: var(--nb-ink);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+    transition: fill 0.4s ease, stroke 0.4s ease;
+}
+
+.nb-travels__pin {
+    cursor: pointer;
+}
+
+.nb-travels__pinhead {
+    fill: var(--nb-card);
+    stroke: var(--nb-red);
+    stroke-width: 2.4;
+    transition: fill 0.15s ease;
+}
+
+.nb-travels__pinhole {
+    fill: var(--nb-red);
+}
+
+.nb-travels__pin:hover .nb-travels__pinhead,
+.nb-travels__pin--active .nb-travels__pinhead {
+    fill: var(--nb-red);
+}
+
+.nb-travels__pin:hover .nb-travels__pinhole,
+.nb-travels__pin--active .nb-travels__pinhole {
+    fill: var(--nb-card);
+}
+
+.nb-travels__label {
+    font-family: var(--font-script);
+    font-size: 19px;
+    fill: var(--nb-blue);
+}
+
+.nb-travels__pin--active .nb-travels__label {
+    fill: var(--nb-red);
+}
+
+.nb-travels__photo {
+    display: flex;
+    justify-content: center;
+    margin: 34px 0 10px;
+}
+
+.nb-travels__photo .nb-polaroid {
+    position: relative;
+    animation: nb-pop-in 0.3s ease;
+    transform: rotate(-1.5deg);
+}
+
+.nb-travels__photo .nb-polaroid img {
+    width: min(420px, 80vw);
+    height: auto;
+    max-height: 320px;
+    object-fit: cover;
+}
+
+.nb-travels__hint {
+    margin: 30px auto 10px;
+    font-size: 21px;
+    color: var(--nb-muted);
+}
+
+@media screen and (max-width: 650px) {
+    .nb-travels__label { font-size: 26px; }
+}

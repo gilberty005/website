@@ -1,10 +1,3 @@
-.nb-folio__tabs {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-top: 26px;
-}
-
 /* the timeline is the notebook's red margin rule */
 .nb-timeline {
     list-style: none;
@@ -84,6 +77,17 @@
 .nb-tl__org {
     font-size: 20px;
     color: var(--nb-blue);
+}
+
+.nb-tl__org--link {
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.nb-tl__org--link:hover {
+    color: var(--nb-red);
 }
 
 .nb-tl__card ul {

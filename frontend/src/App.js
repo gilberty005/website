@@ -3,6 +3,7 @@ import { HashRouter as Router, Routes, Route, Navigate, useLocation } from 'reac
 import { Contact } from './pages/contact/contact.jsx';
 import { Portfolio } from './pages/portfolio/portfolio.jsx';
 import { Scratchpad } from './pages/scratchpad/scratchpad.jsx';
+import { Travels } from './pages/travels/travels.jsx';
 import { Home } from './pages/home/home.jsx';
 import { Research } from './pages/research/research.jsx';
 import { Lithum } from './pages/lithum/lithum.jsx';
@@ -28,6 +29,7 @@ const RouteWrapper = () => {
         <Route path={routes.research} element={<Research />} />
         <Route path={routes.portfolio} element={<Portfolio />} />
         <Route path={routes.scratchpad} element={<Scratchpad />} />
+        <Route path={routes.travels} element={<Travels />} />
         <Route path={routes.projects} element={<Navigate to={routes.scratchpad} replace />} />
         <Route path={routes.blog} element={<Navigate to={routes.scratchpad} replace />} />
         <Route path={routes.contact} element={<Contact />} />

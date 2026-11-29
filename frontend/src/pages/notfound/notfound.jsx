@@ -214,7 +214,7 @@ function DrawShotGame() {
 
             /* stick swing */
             if (st.stick) {
-                st.stick.t += 0.1;
+                st.stick.t += 0.055;
                 if (st.stick.t >= 1) {
                     const s = st.stick;
                     st.puck.vx = s.dirX * s.power;
@@ -353,17 +353,35 @@ function DrawShotGame() {
             c.globalAlpha = 1;
         };
 
-        const easeOut = (t) => t * (2 - t);
+        /* windup around the handle, then accelerate into the puck */
+        const drawSwingingStick = (s) => {
+            const t = Math.min(1, s.t);
+            let theta;
+            let e;
+            if (t < 0.35) {
+                theta = -1.43 * t;           // wind back to about -0.5 rad
+                e = 0;
+            } else {
+                const k = (t - 0.35) / 0.65;
+                theta = -0.5 * (1 - k);      // whip forward
+                e = k * k;                   // and accelerate into contact
+            }
+            const h = s.pts[0];
+            c.save();
+            c.translate(s.tx * e, s.ty * e);
+            c.translate(h.x, h.y);
+            c.rotate(theta);
+            c.translate(-h.x, -h.y);
+            drawStick(s.pts, 0, 0, 1);
+            c.restore();
+        };
 
         const drawStrokeLayer = () => {
             if (st.drawing) drawStick(st.stroke, 0, 0, 0.9);
-            if (st.stick) {
-                const e = easeOut(Math.min(1, st.stick.t));
-                drawStick(st.stick.pts, st.stick.tx * e, st.stick.ty * e, 1);
-            }
+            if (st.stick) drawSwingingStick(st.stick);
             if (st.ghost && st.ghostAlpha > 0) {
                 drawStick(st.ghost.pts, st.ghost.ox, st.ghost.oy, st.ghostAlpha);
-                st.ghostAlpha -= 0.02;
+                st.ghostAlpha -= 0.04;
             }
         };
 

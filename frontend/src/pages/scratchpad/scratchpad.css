@@ -1,41 +1,3 @@
-.nb-scratch__filters {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-top: 26px;
-    font-size: 20px;
-}
-
-.nb-chip {
-    font-family: var(--font-script);
-    font-size: 20px;
-    background: var(--nb-card);
-    color: var(--nb-ink);
-    padding: 3px 16px;
-    cursor: pointer;
-}
-
-.nb-chip:hover {
-    color: var(--nb-red);
-    border-color: var(--nb-red);
-}
-
-.nb-chip--active {
-    background: var(--nb-ink);
-    color: var(--nb-paper);
-    border-color: var(--nb-ink);
-}
-
-.nb-chip--active:hover {
-    color: var(--nb-paper);
-    background: var(--nb-red);
-}
-
-.nb-chip--clear {
-    color: var(--nb-red);
-    border-color: var(--nb-red);
-}
-
 .nb-scratch__grid {
     margin-top: 34px;
     display: grid;
@@ -124,17 +86,9 @@
 }
 
 .nb-scrap__tag {
-    background: none;
-    border: none;
-    padding: 0;
     font-family: var(--font-script);
     font-size: 19px;
     color: var(--nb-blue);
-    cursor: pointer;
-}
-
-.nb-scrap__tag:hover {
-    color: var(--nb-red);
 }
 
 .nb-scrap__link {
@@ -154,43 +108,14 @@
     white-space: nowrap;
 }
 
-/* the lab-notes card — a big sticky note, no photo */
-.nb-scrap--note {
-    background: var(--nb-hl);
-}
-
-.nb-scrap--note .nb-scrap__body h3,
-.nb-scrap--note .nb-scrap__body p {
-    color: #22201C;
-}
-
-.nb-scrap--note .nb-scrap__tag {
-    color: #2B4C8C;
-}
-
-.nb-scrap--note .nb-scrap__soon {
-    color: #6B6557;
-}
-
-:root[data-theme='night'] .nb-scrap--note {
-    background: #3a3421;
-}
-
-:root[data-theme='night'] .nb-scrap--note .nb-scrap__body h3,
-:root[data-theme='night'] .nb-scrap--note .nb-scrap__body p {
-    color: var(--nb-ink);
-}
-
-:root[data-theme='night'] .nb-scrap--note .nb-scrap__tag {
-    color: var(--nb-blue);
-}
-
-:root[data-theme='night'] .nb-scrap--note .nb-scrap__soon {
-    color: var(--nb-muted);
-}
-
 .nb-scrap__doodle {
     display: flex;
     justify-content: center;
+    align-items: center;
+    min-height: 160px;
     padding-top: 10px;
+}
+
+.nb-scrap__doodle svg {
+    transform: scale(1.5);
 }
