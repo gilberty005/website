@@ -7,7 +7,7 @@ const papers = [
     num: '01',
     title: 'Seq@K: Evaluating language models under sequential feedback',
     venue: 'submitted oct 2026',
-    status: 'arXiv · under review @ TMLR',
+    status: 'arXiv · submitted',
     authors: (
       <>Thomson Yen*, <strong>Gilbert Yang</strong>*, Naimeng Ye*, Minghui Chen*, Dong Xia, Tianyi Shen,
       Yechan Jeon, Yaqin Chen, Daksh Mittal, Fangyu Wu, Hongseok Namkoong</>
