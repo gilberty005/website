@@ -16,7 +16,7 @@
       date: "Sept 2023 - Present",
       url: "https://www.columbia.edu",
       points: [
-        "CS & Econ-Math double major, 4.0 GPA, sleep sold separately",
+        "CS & Econ-Math double major with a stats minor, 4.0 GPA",
         "TA for discrete math (twice), artificial intelligence (twice), and machine learning (once). sorry about the problem sets",
       ],
     },
@@ -40,9 +40,9 @@
       date: "January 2025 - Present",
       url: "/research",
       points: [
-        "benchmarking whether LLM agents actually learn from experience (BELA, Seq@K, and friends)",
-        "the full saga lives on the research page",
+        "benchmarking whether LLM agents actually learn from experience",
       ],
+      moreLink: { label: "→ more on the research page", to: "/research" },
     },
     {
       title: "Student Researcher",

@@ -90,6 +90,20 @@
     color: var(--nb-red);
 }
 
+.nb-tl__more {
+    margin-top: 10px;
+    align-self: flex-start;
+    font-size: 20px;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.nb-tl__more:hover {
+    color: var(--nb-red);
+}
+
 .nb-tl__card ul {
     margin: 8px 0 0;
     padding: 0;

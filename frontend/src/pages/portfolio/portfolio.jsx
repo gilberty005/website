@@ -43,6 +43,11 @@ const TimelineEntry = ({ experience, index }) => {
             <li key={`${experience.company_name}-${i}`}>{point}</li>
           ))}
         </ul>
+        {experience.moreLink && (
+          <Link to={experience.moreLink.to} className="nb-tl__more script">
+            {experience.moreLink.label}
+          </Link>
+        )}
       </div>
     </li>
   );
