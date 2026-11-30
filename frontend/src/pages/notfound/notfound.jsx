@@ -32,8 +32,10 @@ const verdict = (goals) => {
     return ["the net kept moving.", "(that's my story for the benchmarks too.)"];
 };
 
-function DrawShotGame() {
+function DrawShotGame({ onGameOver, onRestart }) {
     const canvasRef = useRef(null);
+    const cbRef = useRef({});
+    cbRef.current = { onGameOver, onRestart };
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -127,6 +129,7 @@ function DrawShotGame() {
                     best = st.goals;
                     try { localStorage.setItem('drawshot-best', String(best)); } catch (e) { /* fine */ }
                 }
+                if (cbRef.current.onGameOver) cbRef.current.onGameOver({ goals: st.goals, id: Date.now() });
             } else {
                 st.settleAt = performance.now();
             }
@@ -234,7 +237,11 @@ function DrawShotGame() {
         };
 
         const onDown = (e) => {
-            if (st.over) { st = freshState(); return; }
+            if (st.over) {
+                st = freshState();
+                if (cbRef.current.onRestart) cbRef.current.onRestart();
+                return;
+            }
             if (st.puck.moving || st.stick || st.settleAt) return;
             canvas.setPointerCapture(e.pointerId);
             st.drawing = true;
@@ -613,6 +620,80 @@ function DrawShotGame() {
 }
 
 /* ------------------------------------------------------------------ */
+/* The board of honor: top runs, scribbled into this browser.          */
+/* ------------------------------------------------------------------ */
+
+const MAX_SCORES = 20;
+
+const loadScores = () => {
+    try {
+        const raw = JSON.parse(localStorage.getItem('shootout-scores'));
+        return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+        return [];
+    }
+};
+
+function ScoreBoard({ lastRun }) {
+    const [scores, setScores] = useState(loadScores);
+    const [name, setName] = useState('');
+    const [savedId, setSavedId] = useState(null);
+
+    const qualifies =
+        lastRun &&
+        savedId !== lastRun.id &&
+        (scores.length < MAX_SCORES || lastRun.goals > scores[scores.length - 1].goals);
+
+    const sign = (e) => {
+        e.preventDefault();
+        if (!lastRun) return;
+        const entry = { name: (name.trim() || 'anon').slice(0, 14), goals: lastRun.goals };
+        const next = [...scores, entry]
+            .sort((a, b) => b.goals - a.goals)
+            .slice(0, MAX_SCORES);
+        setScores(next);
+        setSavedId(lastRun.id);
+        setName('');
+        try { localStorage.setItem('shootout-scores', JSON.stringify(next)); } catch (err) { /* fine */ }
+    };
+
+    return (
+        <div className="nf-board hand2 tilt1">
+            <h2 className="script">top shelf club</h2>
+            {scores.length === 0 ? (
+                <p className="nf-board__empty script">no names yet. five pucks, immortality.</p>
+            ) : (
+                <ol className="nf-board__list">
+                    {scores.map((sc, i) => (
+                        <li key={`${sc.name}-${i}`}>
+                            <span className="script nf-board__name">{i + 1}. {sc.name}</span>
+                            <span className="script nf-board__goals">{sc.goals}/5</span>
+                        </li>
+                    ))}
+                </ol>
+            )}
+            {qualifies && (
+                <form className="nf-board__entry" onSubmit={sign}>
+                    <span className="script nf-board__prompt">{lastRun.goals}/5 makes the board — sign it:</span>
+                    <input
+                        type="text"
+                        value={name}
+                        maxLength={14}
+                        placeholder="your name"
+                        onChange={(e) => setName(e.target.value)}
+                        aria-label="Your name for the scoreboard"
+                    />
+                    <button type="submit" className="hand script">sign</button>
+                </form>
+            )}
+            {lastRun && savedId === lastRun.id && (
+                <span className="nf-board__done script">immortalized.</span>
+            )}
+        </div>
+    );
+}
+
+/* ------------------------------------------------------------------ */
 /* The ripped page that insists there is no game behind it.            */
 /* Three acts: pull the page, break the word, crack the lock.          */
 /* ------------------------------------------------------------------ */
@@ -644,6 +725,7 @@ export function Notfound() {
     const [combo, setCombo] = useState('');
     const [comboShake, setComboShake] = useState(false);
     const [wrongCount, setWrongCount] = useState(0);
+    const [lastRun, setLastRun] = useState(null);
     const startY = useRef(null);
 
     const say = (text) => {
@@ -722,7 +804,8 @@ export function Notfound() {
             <div className="nf nf--game">
                 <h1 className="script">...okay. there WAS a game. shootout practice, pen edition.</h1>
                 <p className="nf-controls script">draw a hockey stick (handle → blade)</p>
-                <DrawShotGame />
+                <DrawShotGame onGameOver={setLastRun} onRestart={() => setLastRun(null)} />
+                <ScoreBoard lastRun={lastRun} />
                 <Link to="/" className="nb-btn hand2 nf-home">tape the page back → home</Link>
             </div>
         );
