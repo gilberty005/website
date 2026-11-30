@@ -105,7 +105,7 @@ const SpaceStage = ({ stage }) => {
           <path d="M 330 230 C 390 200, 610 200, 670 230" fill="none" stroke={blue} strokeWidth="1.5" strokeDasharray="5 6" opacity="0.6" />
           <path d="M 330 300 C 390 330, 610 330, 670 300" fill="none" stroke={blue} strokeWidth="1.5" strokeDasharray="5 6" opacity="0.6" />
           <circle cx="545" cy="252" r="4" fill={red} />
-          <text x="600" y="150" style={label}>your pins (all of them)</text>
+          <text x="600" y="150" style={label}>my pins (all of them)</text>
           <path d="M 598 158 C 575 180, 560 215, 550 243" fill="none" stroke={muted} strokeWidth="1.5" strokeDasharray="3 4" />
         </>
       )}
@@ -139,6 +139,9 @@ const SpaceStage = ({ stage }) => {
           <circle cx="585" cy="302" r="3" fill={blue} />
           <text x="610" y="365" style={label}>you're somewhere in here. statistically.</text>
           <path d="M 640 352 C 615 335, 600 320, 590 308" fill="none" stroke={muted} strokeWidth="1.5" strokeDasharray="3 4" />
+          <circle cx="395" cy="170" r="3" fill={red} />
+          <text x="150" y="120" style={label}>qatar-1b! hey, I remember you.</text>
+          <path d="M 300 128 C 340 140, 370 152, 390 164" fill="none" stroke={muted} strokeWidth="1.5" strokeDasharray="3 4" />
         </>
       )}
       {stage === 4 && (
@@ -166,6 +169,28 @@ export function Travels() {
   const lastOut = useRef(0);
   const stageRef = useRef(0);
   stageRef.current = stage;
+
+  /* touching the ocean wets the paper. the paper does not survive. */
+  const [soak, setSoak] = useState(null);
+  const [sheetKey, setSheetKey] = useState(0);
+  const soakRef = useRef(null);
+  soakRef.current = soak;
+
+  const startSoak = (clientX, clientY) => {
+    const card = svgRef.current ? svgRef.current.parentElement : null;
+    const r = card ? card.getBoundingClientRect() : { left: 0, top: 0 };
+    setSoak({ x: clientX - r.left, y: clientY - r.top });
+    narrate("wait— no no no, that's the OCEAN—");
+    setTimeout(() => {
+      setSoak(null);
+      setSheetKey((k) => k + 1);
+      setView(BASE);
+      setStage(0);
+      setMinusTaped(false);
+      setActive(null);
+      narrate("you WET the paper. I redrew the WHOLE THING from memory. do not touch the water again.");
+    }, 1500);
+  };
 
   /* the photo overlays the map, taped on; tearing it off dismisses it */
   const [pull, setPull] = useState(null);       // {dx,dy} while held
@@ -280,6 +305,7 @@ export function Travels() {
   };
 
   const zoomAt = (clientX, clientY, factor) => {
+    if (soakRef.current) return;
     if (stageRef.current > 0) {
       if (factor < 1) attemptZoomOut();
       return;
@@ -312,7 +338,7 @@ export function Travels() {
   }, []);
 
   const onPointerDown = (e) => {
-    if (stage > 0) return;
+    if (stage > 0 || soak) return;
     const el = svgRef.current;
     el.setPointerCapture(e.pointerId);
     ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -378,7 +404,15 @@ export function Travels() {
         const d = Math.hypot(mx - p.x, my - (p.y - 12 * (v.w / 1000)));
         if (d < reach && d < bestD) { bestD = d; hit = p.name; }
       }
-      if (hit) setActive((prev) => (prev === hit ? null : hit));
+      if (hit) {
+        setActive((prev) => (prev === hit ? null : hit));
+      } else if (!soak) {
+        /* pointer capture hides the real target, so ask the document */
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        if (el && el.classList && el.classList.contains('nb-travels__ocean')) {
+          startSoak(e.clientX, e.clientY);
+        }
+      }
     }
 
     ptrs.current.delete(e.pointerId);
@@ -433,7 +467,9 @@ export function Travels() {
           <button type="button" className="hand2" onClick={() => setView(BASE)} aria-label="Reset zoom">reset</button>
         </div>
         <svg
+          key={sheetKey}
           ref={svgRef}
+          className={`nb-travels__sheet ${soak ? 'nb-travels__sheet--soaked' : ''}`}
           viewBox={`${view.x} ${view.y} ${view.w} ${vh(view.w)}`}
           role="img"
           aria-label="Hand-drawn world map with travel pins"
@@ -442,6 +478,9 @@ export function Travels() {
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
         >
+          {stage === 0 && (
+            <rect className="nb-travels__ocean" x="0" y="0" width="1000" height="520" fill="transparent" />
+          )}
           {stage > 0 && <SpaceStage stage={stage} />}
           {stage === 0 && CONTINENTS.map((d, i) => (
             <path key={i} d={d} className="nb-travels__land" />
@@ -469,6 +508,14 @@ export function Travels() {
             );
           })}
         </svg>
+
+        {soak && (
+          <span
+            className="nb-travels__blotch"
+            style={{ left: soak.x, top: soak.y }}
+            aria-hidden="true"
+          ></span>
+        )}
 
         {spaceNote && (
           <div key={spaceKey} className="nb-travels__spacenote nb-scrapnote script" role="status">

@@ -151,9 +151,49 @@
     transform: translateX(-50%) rotate(-2deg);
     z-index: 5;
     font-size: 23px;
-    white-space: nowrap;
+    max-width: min(420px, 80%);
+    text-align: center;
+    line-height: 1.25;
     pointer-events: none;
     animation: nb-pop-in 0.3s ease;
+}
+
+/* wet paper: the sheet sags, droops, and slides off the pad */
+.nb-travels__sheet {
+    animation: nb-sheet-in 0.45s ease;
+}
+
+@keyframes nb-sheet-in {
+    from { transform: translateY(-12px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.nb-travels__sheet--soaked {
+    animation: nb-soak-off 1.45s ease-in forwards;
+    transform-origin: 30% 0;
+}
+
+@keyframes nb-soak-off {
+    0% { transform: none; opacity: 1; }
+    35% { transform: rotate(1.5deg) translateY(10px) skewY(1deg); opacity: 0.95; }
+    100% { transform: rotate(9deg) translateY(135%) skewY(5deg); opacity: 0.25; }
+}
+
+.nb-travels__blotch {
+    position: absolute;
+    z-index: 3;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--nb-blue) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: nb-blotch 1.4s ease-out forwards;
+}
+
+@keyframes nb-blotch {
+    from { transform: translate(-50%, -50%) scale(0.6); opacity: 0.4; }
+    to { transform: translate(-50%, -50%) scale(10); opacity: 0.12; }
 }
 
 .nb-travels__minuswrap {
