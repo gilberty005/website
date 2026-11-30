@@ -291,16 +291,52 @@
     margin-top: 22px;
 }
 
-/* the board of honor */
+/* the board of honor, laid over the rink once the pucks run out */
+.nf-gamewrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
 .nf-board {
-    margin-top: 26px;
-    width: min(430px, 92vw);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-1deg);
+    z-index: 6;
+    width: min(430px, 86%);
+    max-height: 92%;
+    overflow: hidden;
     background: var(--nb-card);
-    padding: 18px 26px 22px;
-    box-shadow: 4px 6px 0 var(--nb-shadow);
+    padding: 16px 26px 18px;
+    box-shadow: 6px 8px 0 var(--nb-shadow);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
+    animation: nb-pop-in-flat 0.3s ease;
+}
+
+.nf-board__run {
+    font-size: 20px;
+    color: var(--nb-red);
+    text-align: center;
+    margin-top: -4px;
+}
+
+.nf-board__again {
+    align-self: center;
+    margin-top: 4px;
+    font-size: 20px;
+    padding: 5px 20px;
+    background: var(--nb-ink);
+    color: var(--nb-paper);
+    border-color: var(--nb-ink);
+    cursor: pointer;
+}
+
+.nf-board__again:hover {
+    background: var(--nb-red);
+    border-color: var(--nb-red);
 }
 
 .nf-board h2 {

@@ -37,7 +37,7 @@ const verdict = (goals) => {
     return ["the net kept moving.", "(that's my story for the benchmarks too.)"];
 };
 
-function DrawShotGame({ onGameOver, onRestart }) {
+function DrawShotGame({ onGameOver, onRestart, restartRef }) {
     const canvasRef = useRef(null);
     const cbRef = useRef({});
     cbRef.current = { onGameOver, onRestart };
@@ -109,6 +109,12 @@ function DrawShotGame({ onGameOver, onRestart }) {
             };
         };
         let st = freshState();
+        if (restartRef) {
+            restartRef.current = () => {
+                st = freshState();
+                if (cbRef.current.onRestart) cbRef.current.onRestart();
+            };
+        }
 
         const toCanvas = (e) => {
             const r = canvas.getBoundingClientRect();
@@ -626,6 +632,7 @@ function DrawShotGame({ onGameOver, onRestart }) {
             canvas.removeEventListener('pointercancel', onUp);
             mo.disconnect();
         };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     return (
@@ -652,7 +659,7 @@ const loadScores = () => {
 
 const SCORES_API = process.env.NODE_ENV === 'development' ? null : '/api/scores';
 
-function ScoreBoard({ lastRun }) {
+function ScoreBoard({ lastRun, onRestart }) {
     const [scores, setScores] = useState(loadScores);
     const [isGlobal, setIsGlobal] = useState(false);
     const [name, setName] = useState('');
@@ -707,6 +714,9 @@ function ScoreBoard({ lastRun }) {
     return (
         <div className="nf-board hand2 tilt1">
             <h2 className="script">top shelf club{isGlobal ? '' : ' (this notebook only)'}</h2>
+            <span className="nf-board__run script">
+                your run: {lastRun.goals}/5 — {verdict(lastRun.goals)[0]}
+            </span>
             {scores.length === 0 ? (
                 <p className="nf-board__empty script">no names yet. five pucks, immortality.</p>
             ) : (
@@ -736,6 +746,9 @@ function ScoreBoard({ lastRun }) {
             {lastRun && savedId === lastRun.id && (
                 <span className="nf-board__done script">immortalized.</span>
             )}
+            <button type="button" className="nf-board__again hand script" onClick={onRestart}>
+                run it back →
+            </button>
         </div>
     );
 }
@@ -773,6 +786,7 @@ export function Notfound() {
     const [comboShake, setComboShake] = useState(false);
     const [wrongCount, setWrongCount] = useState(0);
     const [lastRun, setLastRun] = useState(null);
+    const gameRestart = useRef(null);
     const startY = useRef(null);
 
     const say = (text) => {
@@ -851,8 +865,15 @@ export function Notfound() {
             <div className="nf nf--game">
                 <h1 className="script">...okay. there WAS a game. shootout practice, pen edition.</h1>
                 <p className="nf-controls script">draw a hockey stick (handle → blade)</p>
-                <DrawShotGame onGameOver={setLastRun} onRestart={() => setLastRun(null)} />
-                {lastRun && <ScoreBoard lastRun={lastRun} />}
+                <div className="nf-gamewrap">
+                    <DrawShotGame onGameOver={setLastRun} onRestart={() => setLastRun(null)} restartRef={gameRestart} />
+                    {lastRun && (
+                        <ScoreBoard
+                            lastRun={lastRun}
+                            onRestart={() => gameRestart.current && gameRestart.current()}
+                        />
+                    )}
+                </div>
                 <Link to="/" className="nb-btn hand2 nf-home">tape the page back → home</Link>
             </div>
         );
