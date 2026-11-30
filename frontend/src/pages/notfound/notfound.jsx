@@ -620,7 +620,7 @@ export function Notfound() {
         setAttempts(n);
 
         if (n >= PULLS_TO_TEAR) {
-            say("THERE. see? I told you there was nothing. look at all this nothing.");
+            say("THERE. see? nothing. and I'm taping the binding, so that's the LAST page you pull.");
             setPhase('tearing');
             setTimeout(() => setPhase('nothing'), 950);
         } else {
@@ -676,7 +676,10 @@ export function Notfound() {
     return (
         <div className="nf">
             <div className="nf-scene">
-                <div className="nf-binding" aria-hidden="true"></div>
+                <div
+                    className={`nf-binding ${phase === 'nothing' || phase === 'lock' ? 'nf-binding--reinforced' : ''}`}
+                    aria-hidden="true"
+                ></div>
 
                 {(phase === 'page' || phase === 'tearing') && (
                     <div

@@ -99,6 +99,34 @@
     text-decoration: none;
 }
 
+/* after the first rip, the narrator tapes the binding down. twice. */
+.nf-binding--reinforced::before,
+.nf-binding--reinforced::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    width: 96px;
+    height: 28px;
+    background: var(--nb-tape);
+    border: 1px solid var(--nb-ring);
+    animation: nf-tape-in 0.5s ease;
+}
+
+@keyframes nf-tape-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.nf-binding--reinforced::before {
+    left: 8%;
+    transform: rotate(-11deg);
+}
+
+.nf-binding--reinforced::after {
+    right: 8%;
+    transform: rotate(9deg);
+}
+
 /* acts two and three live on the next page of the pad */
 .nf-page--static {
     cursor: default;
