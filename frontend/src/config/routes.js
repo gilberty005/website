@@ -11,6 +11,7 @@ export const routes = {
   contact: '/contact',
   pedestrian: '/pedestrian',
   pokemon: '/pokemon',
+  novel: '/novel',
   notFound: '*',
 };
 

@@ -11,6 +11,7 @@ import { Notfound } from './pages/notfound/notfound.jsx';
 import Footer from './components/Footer/Footer';
 import { Pedestrian } from './pages/projects/project_details/pedestrian.jsx';
 import { Pokemon } from './pages/blog/blogs/pokemon.jsx';
+import { Novel } from './pages/novel/novel.jsx';
 import Navbar from './components/navbar/Navbar';
 import ScatterDoodles from './components/doodles/ScatterDoodles';
 import { routes, hideNavbarFooterRoutes } from './config/routes';
@@ -55,6 +56,7 @@ const RouteWrapper = () => {
             <Route path={routes.contact} element={<Contact />} />
             <Route path={routes.pedestrian} element={<Pedestrian />} />
             <Route path={routes.pokemon} element={<Pokemon />} />
+            <Route path={routes.novel} element={<Novel />} />
             <Route path={routes.notFound} element={<Notfound />} />
           </Routes>
         </motion.div>

@@ -1,0 +1,220 @@
+/* ——— black and white: a printed book clipped into the notebook ——— */
+
+/* intro: taped-in cover + a scrap of explanation */
+.nb-novel__intro {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    margin-bottom: 38px;
+}
+
+.nb-novel__cover {
+    position: relative;
+    flex: 0 0 210px;
+    margin: 6px 0 0;
+    background: var(--nb-pframe);
+    border: 1px solid var(--nb-pedge);
+    padding: 9px 9px 10px;
+    box-shadow: 4px 6px 0 var(--nb-shadow);
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.nb-novel__cover img {
+    display: block;
+    width: 100%;
+    background: var(--nb-photo);
+}
+
+.nb-novel__cover figcaption {
+    margin-top: 8px;
+    font-family: var(--font-script);
+    font-size: 18px;
+    text-align: center;
+    color: var(--nb-muted);
+}
+
+.nb-novel__cover .nb-tape--left { top: -11px; left: -22px; transform: rotate(-38deg); }
+.nb-novel__cover .nb-tape--right { top: -11px; right: -22px; transform: rotate(38deg); }
+
+.nb-novel__note {
+    flex: 1;
+    font-size: 23px;
+    line-height: 1.35;
+    transform: rotate(0.6deg);
+    margin-top: 14px;
+}
+
+.nb-novel__note p { margin: 0 0 14px; }
+.nb-novel__note p:last-child { margin-bottom: 0; }
+
+/* ——— the reader: proper book typesetting on a stack of pages ——— */
+.nb-novel__reader {
+    position: relative;
+    background: var(--nb-card);
+    border: 1px solid var(--nb-pedge);
+    /* a few more pages peeking out underneath */
+    box-shadow:
+        3px 3px 0 var(--nb-card), 3.5px 3.5px 0 var(--nb-pedge),
+        7px 7px 0 var(--nb-card), 7.5px 7.5px 0 var(--nb-pedge),
+        11px 13px 0 var(--nb-shadow);
+    padding: 40px clamp(22px, 7vw, 76px) 34px;
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+/* chapter tabs, scribbled along the top edge */
+.nb-novel__tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: -40px auto 26px;
+    transform: translateY(-14px);
+}
+
+.nb-novel__tab {
+    font-family: var(--font-script);
+    font-size: 20px;
+    padding: 4px 16px 2px;
+    background: var(--nb-paper);
+    border: 1.5px solid var(--nb-ink);
+    border-radius: 10px 12px 2px 3px;
+    color: var(--nb-muted);
+    cursor: pointer;
+    box-shadow: 2px 3px 0 var(--nb-shadow);
+}
+
+.nb-novel__tab:nth-child(2) { transform: rotate(1.4deg); }
+.nb-novel__tab:nth-child(3) { transform: rotate(-1.2deg); }
+
+.nb-novel__tab:hover { color: var(--nb-red); border-color: var(--nb-red); }
+
+.nb-novel__tab--on {
+    background: var(--nb-ink);
+    color: var(--nb-paper);
+    border-color: var(--nb-ink);
+}
+
+.nb-novel__tab--on:hover { color: var(--nb-paper); border-color: var(--nb-ink); }
+
+/* the print itself */
+.nb-novel__pagebody {
+    max-width: 620px;
+    margin: 0 auto;
+    font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+    animation: nb-novel-pageturn 0.35s ease;
+}
+
+@keyframes nb-novel-pageturn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* outranks .nb-article h2 — this heading is print, not pencil */
+.nb-article .nb-novel__chnum {
+    margin: 0;
+    text-align: center;
+    font-family: inherit;
+    font-size: 27px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    font-variant: small-caps;
+    color: var(--nb-ink);
+}
+
+.nb-novel__rule {
+    text-align: center;
+    color: var(--nb-red);
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    margin: 10px 0 30px;
+}
+
+.nb-novel__para {
+    margin: 0;
+    font-size: 17.5px;
+    line-height: 1.78;
+    color: var(--nb-ink);
+    text-indent: 1.7em;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+
+.nb-novel__para--lead { text-indent: 0; }
+
+.nb-novel__para--lead::first-letter {
+    float: left;
+    font-size: 58px;
+    line-height: 0.82;
+    padding: 6px 8px 0 0;
+    color: var(--nb-red);
+}
+
+.nb-novel__chend {
+    text-align: center;
+    color: var(--nb-muted);
+    font-size: 13px;
+    letter-spacing: 0.5em;
+    margin: 34px 0 6px;
+    padding-left: 0.5em; /* recenters despite the trailing letter-spacing */
+}
+
+/* prev/next, pencilled at the foot of the page */
+.nb-novel__pagenav {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 22px;
+    border-top: 1px dashed var(--nb-ring);
+    padding-top: 12px;
+}
+
+.nb-novel__pagenav button {
+    font-family: var(--font-script);
+    font-size: 21px;
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--nb-blue);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.nb-novel__pagenav button:hover { color: var(--nb-red); }
+
+.nb-novel__tobecontinued {
+    font-family: var(--font-script);
+    font-size: 21px;
+    color: var(--nb-muted);
+    transform: rotate(-1deg);
+    display: inline-block;
+}
+
+.nb-novel__footnote {
+    margin: 30px auto 0;
+    max-width: 480px;
+    text-align: center;
+    font-size: 21px;
+    color: var(--nb-muted);
+    transform: rotate(-0.6deg);
+}
+
+@media (max-width: 700px) {
+    .nb-novel__intro {
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .nb-novel__cover { flex-basis: auto; width: min(230px, 70vw); }
+
+    .nb-novel__note { margin-top: 0; font-size: 21px; }
+
+    .nb-novel__reader { padding-top: 34px; }
+
+    .nb-novel__tabs { margin-top: -34px; flex-wrap: wrap; }
+
+    .nb-novel__para { text-align: left; }
+}

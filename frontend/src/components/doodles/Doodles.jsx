@@ -238,3 +238,26 @@ export const ArrowDoodle = () => (
     <path d="M20 26 L11 36 L24 38" style={{ stroke: BLUE }} strokeWidth="2" fill="none" strokeLinecap="round" />
   </svg>
 );
+
+/* an open book under the cover's hanging lantern */
+export const BookDoodle = () => (
+  <svg width="160" height="96" viewBox="0 0 160 96" aria-hidden="true">
+    {/* lantern on its cord, borrowed from the cover art */}
+    <line x1="128" y1="2" x2="128" y2="18" style={{ stroke: RED }} strokeWidth="1.8" />
+    <path d="M121 18 L135 18 L133 34 L123 34 Z" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinejoin="round" />
+    <path d="M124 21 C 127 24, 129 28, 127 31" style={{ stroke: RED }} strokeWidth="2" fill="none" strokeLinecap="round" />
+    <path d="M110 40 C 118 44, 138 44, 146 40" style={{ stroke: MUTED }} strokeWidth="1.6" fill="none" strokeLinecap="round" strokeDasharray="1 5" />
+    {/* open book */}
+    <path d="M14 46 C 30 38, 48 38, 58 46 C 68 38, 86 38, 102 46 L 102 82 C 86 74, 68 74, 58 82 C 48 74, 30 74, 14 82 Z"
+      style={{ stroke: INK }} strokeWidth="2.2" fill="none" strokeLinejoin="round" />
+    <line x1="58" y1="46" x2="58" y2="82" style={{ stroke: INK }} strokeWidth="2" strokeLinecap="round" />
+    {/* lines of story */}
+    <path d="M22 50 C 30 48, 40 48, 50 50 M22 56 C 30 54, 40 54, 50 56 M22 62 C 30 60, 38 60, 46 62 M22 68 C 28 66, 36 66, 44 68"
+      style={{ stroke: MUTED }} strokeWidth="1.7" fill="none" strokeLinecap="round" />
+    <path d="M66 50 C 74 48, 84 48, 94 50 M66 56 C 74 54, 84 54, 94 56 M66 62 C 74 60, 84 60, 92 62"
+      style={{ stroke: MUTED }} strokeWidth="1.7" fill="none" strokeLinecap="round" />
+    {/* bookmark ribbon */}
+    <path d="M86 44 C 87 56, 86 70, 88 86 L 92 80 L 96 85 C 95 70, 94 56, 94 45" style={{ stroke: RED }} strokeWidth="2" fill="none" strokeLinejoin="round" />
+    <text x="106" y="70" fontFamily="Caveat, cursive" fontSize="18" style={{ fill: MUTED }}>ch. 1–3</text>
+  </svg>
+);

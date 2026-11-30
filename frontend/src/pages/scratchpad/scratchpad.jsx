@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./scratchpad.css";
-import { DnaDoodle, CrossingDoodle, PokeballDoodle } from "../../components/doodles/Doodles";
+import { DnaDoodle, CrossingDoodle, PokeballDoodle, BookDoodle } from "../../components/doodles/Doodles";
 import { CONTINENTS, places } from "../travels/travels";
 
 /* a tiny live rendering of the actual travel map, pins and all */
@@ -26,6 +26,15 @@ const scraps = [
     doodle: <MiniMap />,
     to: "/travels",
     linkLabel: "→ open the map",
+  },
+  {
+    name: "Black and White",
+    description:
+      "The novel I wrote in high school — an underground town, a ban on innovation, and a brother who got Chosen. Never finished to my liking, so I'm re-editing it here, chapter by chapter.",
+    tags: ["writing", "passion project"],
+    doodle: <BookDoodle />,
+    to: "/novel",
+    linkLabel: "→ start reading",
   },
   {
     name: "Sparse autoencoders for genomic language models",
