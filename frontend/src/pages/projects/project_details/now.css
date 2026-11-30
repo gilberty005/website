@@ -1,0 +1,98 @@
+/* ——— the two-loops sketch: conditioned on the past vs. learning from it ——— */
+
+.nb-loopfig { padding: 16px 14px 12px; }
+
+.nb-loop {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* both agents lap their loop every 3s; the full story repeats every 3 laps */
+.nb-loop__spin {
+    animation: nb-loop-spin 3s linear infinite;
+}
+
+@keyframes nb-loop-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* left agent: trips at the same spot, every single lap */
+.nb-loop__x {
+    opacity: 0;
+    animation: nb-loop-x 3s linear infinite;
+}
+
+@keyframes nb-loop-x {
+    0%, 20% { opacity: 0; }
+    26%, 42% { opacity: 1; }
+    52%, 100% { opacity: 0; }
+}
+
+/* right agent, on a 9s (three-lap) timeline:
+   lap 1 it trips, writes a line; laps 2–3 it sails through */
+.nb-loop__x2 {
+    opacity: 0;
+    animation: nb-loop-x2 9s linear infinite;
+}
+
+@keyframes nb-loop-x2 {
+    0%, 6% { opacity: 0; }
+    8%, 13% { opacity: 1; }
+    17%, 100% { opacity: 0; }
+}
+
+.nb-loop__check {
+    opacity: 0;
+    animation: nb-loop-check 9s linear infinite;
+}
+
+@keyframes nb-loop-check {
+    0%, 39% { opacity: 0; }
+    41%, 47% { opacity: 1; }
+    51%, 72% { opacity: 0; }
+    74%, 80% { opacity: 1; }
+    84%, 100% { opacity: 0; }
+}
+
+.nb-loop__note { opacity: 0; }
+.nb-loop__note--1 { animation: nb-loop-note1 9s linear infinite; }
+.nb-loop__note--2 { animation: nb-loop-note2 9s linear infinite; }
+.nb-loop__note--3 { animation: nb-loop-note3 9s linear infinite; }
+
+@keyframes nb-loop-note1 {
+    0%, 13% { opacity: 0; }
+    16%, 100% { opacity: 1; }
+}
+
+@keyframes nb-loop-note2 {
+    0%, 46% { opacity: 0; }
+    49%, 100% { opacity: 1; }
+}
+
+@keyframes nb-loop-note3 {
+    0%, 79% { opacity: 0; }
+    82%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nb-loop__spin,
+    .nb-loop__x,
+    .nb-loop__x2,
+    .nb-loop__check,
+    .nb-loop__note { animation: none; }
+    .nb-loop__x { opacity: 1; }
+    .nb-loop__check { opacity: 1; }
+    .nb-loop__note { opacity: 1; }
+}
+
+/* the sign-off, scribbled */
+.nb-now__closer {
+    margin-top: 26px;
+    font-size: 22px;
+    color: var(--nb-muted);
+    transform: rotate(-0.6deg);
+}

@@ -1,0 +1,37 @@
+/* ——— the SAE napkin sketch, animated ——— */
+
+.nb-saefig { padding: 16px 14px 12px; }
+
+.nb-sae {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* the model's reading window drifts along the sequence */
+.nb-sae__win {
+    animation: nb-sae-scan 7s ease-in-out infinite alternate;
+}
+
+@keyframes nb-sae-scan {
+    from { transform: translateX(0); }
+    to { transform: translateX(346px); }
+}
+
+/* a sparse few features blink awake, each on its own beat */
+.nb-sae__fire {
+    fill-opacity: 0;
+    animation: nb-sae-fire 7s ease-in-out infinite;
+}
+
+@keyframes nb-sae-fire {
+    0%, 58%, 100% { fill-opacity: 0; }
+    70%, 86% { fill-opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nb-sae__win { animation: none; transform: translateX(170px); }
+    .nb-sae__fire { animation: none; fill-opacity: 0.7; }
+}

@@ -10,6 +10,8 @@ import { Research } from './pages/research/research.jsx';
 import { Notfound } from './pages/notfound/notfound.jsx';
 import Footer from './components/Footer/Footer';
 import { Pedestrian } from './pages/projects/project_details/pedestrian.jsx';
+import { Genomics } from './pages/projects/project_details/genomics.jsx';
+import { Now } from './pages/projects/project_details/now.jsx';
 import { Pokemon } from './pages/blog/blogs/pokemon.jsx';
 import { Novel } from './pages/novel/novel.jsx';
 import Navbar from './components/navbar/Navbar';
@@ -55,6 +57,8 @@ const RouteWrapper = () => {
             <Route path={routes.blog} element={<Navigate to={routes.scratchpad} replace />} />
             <Route path={routes.contact} element={<Contact />} />
             <Route path={routes.pedestrian} element={<Pedestrian />} />
+            <Route path={routes.genomics} element={<Genomics />} />
+            <Route path={routes.now} element={<Now />} />
             <Route path={routes.pokemon} element={<Pokemon />} />
             <Route path={routes.novel} element={<Novel />} />
             <Route path={routes.notFound} element={<Notfound />} />

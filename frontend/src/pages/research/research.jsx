@@ -13,7 +13,7 @@ const papers = [
       Yechan Jeon, Yaqin Chen, Daksh Mittal, Fangyu Wu, Hongseok Namkoong</>
     ),
     summary:
-      'When a model fails and gets feedback, does attempt two actually get smarter? Seq@K scores success within K sequential tries, feedback in the loop — 12 feedback modes across 18 models and 9 benchmarks. Gains from resampling turn out to predict gains from feedback poorly.',
+      'Pass@K rewards lucky resamples; Seq@K scores success within K sequential attempts, feedback in the loop — 12 feedback modes, from bare verdicts to detailed critiques, across 18 models and 9 benchmarks. Reading hundreds of revision trajectories shows where refinement dies: models ignore corrections, and quietly break requirements they had already satisfied. Getting better isn\'t just taking feedback — it\'s not losing ground while you do.',
     links: [{ label: 'arXiv:2610.37859', url: 'https://arxiv.org/abs/2610.37859' }],
     doodle: <SeqDoodle />,
     boxClass: 'hand tilt1',
@@ -28,7 +28,7 @@ const papers = [
       Nam H. Nguyen, C. Bayan Bruss, Hongseok Namkoong</>
     ),
     summary:
-      "BELA's extension to the open web: an online shopping environment where agents infer preferences from dialogue and browsing behavior, not just text. A structured memory that grounds inferred preferences in observed evidence finally delivers sustained cross-episode improvement.",
+      "BELA's extension to the open web, with Capital One Research: an interactive shopping site where agents must infer a customer's preferences from dialogue and browsing behavior, not just text. Decomposing learning into evidence synthesis, belief updating, and action selection locates the failures at every stage — and a structured memory that grounds each inferred preference in observed evidence finally delivers sustained cross-episode improvement.",
     links: [],
     doodle: <BrowserDoodle />,
     boxClass: 'hand2 tilt2',
@@ -42,7 +42,7 @@ const papers = [
       <><strong>Gilbert Yang</strong>*, Alena Chan*, Thomson Yen, Richard Zemel, Hongseok Namkoong</>
     ),
     summary:
-      'A multi-agent benchmark where LLMs compete through budget-constrained auctions, lineup selection, and parimutuel betting over 16 NHL seasons. Seven interpretable strategies reveal non-transitive dominance — and agents that cannot reliably infer rival strategies from experience. (Yay hockey.)',
+      'A multi-agent benchmark where LLMs compete through budget-constrained auctions, lineup selection, and parimutuel betting over 16 anonymized NHL seasons. Seven interpretable strategies reveal non-transitive win cycles — no best strategy, only best responses. The sharp finding: hand an agent its rival\'s strategy and it adapts; ask it to infer that strategy from observed play, and it can\'t. (Yay hockey.)',
     links: [],
     doodle: <HockeyDoodle />,
     boxClass: 'hand tilt2',
@@ -56,7 +56,7 @@ const papers = [
       <><strong>Gilbert Yang</strong>*, Yaqin Chen*, Thomson Yen*, Hongseok Namkoong</>
     ),
     summary:
-      'A benchmark for experiential learning and active exploration: 2B composable environments built from 71K products and 1M simulated shoppers. Frontier models learn within an episode — but barely across them, and they struggle to calibrate uncertainty or ask informative questions.',
+      'A benchmark for experiential learning and active exploration: 2B composable environments built from 71K products and 1M simulated shoppers, where tasks change across episodes but the customer\'s preferences persist. Frontier models learn within an episode but barely across them — while a positive control shows deliberate questioning reaches optimal recommendations, so the ceiling isn\'t the problem. The bottleneck isn\'t getting feedback; it\'s consolidating and reusing it.',
     links: [
       { label: 'arXiv:2511.22130', url: 'https://arxiv.org/abs/2511.22130' },
       { label: 'benchmark site', url: 'https://www.experiential-learning-benchmark.com/' },

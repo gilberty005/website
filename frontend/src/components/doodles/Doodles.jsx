@@ -239,6 +239,42 @@ export const ArrowDoodle = () => (
   </svg>
 );
 
+/* sentences funneling into one big idea, then marching on */
+export const LcmDoodle = () => (
+  <svg width="128" height="86" viewBox="0 0 128 86" aria-hidden="true">
+    {/* three scribbled sentences */}
+    <path d="M8 16 C 16 14, 28 14, 38 16 M8 22 C 14 20, 24 20, 32 22" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <path d="M8 40 C 16 38, 28 38, 40 40 M8 46 C 14 44, 22 44, 28 46" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <path d="M8 64 C 16 62, 28 62, 36 64 M8 70 C 14 68, 24 68, 34 70" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    {/* funnel into the concept */}
+    <path d="M44 19 C 54 24, 60 32, 64 40 M46 43 C 52 43, 58 43, 62 43 M44 67 C 54 62, 60 54, 64 46" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeDasharray="3 4" />
+    {/* the concept */}
+    <circle cx="80" cy="43" r="13" style={{ stroke: RED }} strokeWidth="2.2" fill="none" />
+    <text x="80" y="48" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: RED }}>idea</text>
+    {/* onward */}
+    <path d="M96 43 C 104 43, 110 43, 116 43" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
+    <path d="M111 38 L117 43 L111 48" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
+    <text x="64" y="12" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: MUTED }}>sentences → ideas</text>
+  </svg>
+);
+
+/* an agent lapping its loop, jotting down the lesson this time */
+export const MemoryDoodle = () => (
+  <svg width="130" height="92" viewBox="0 0 130 92" aria-hidden="true">
+    {/* the orbit, with an arrowhead */}
+    <ellipse cx="56" cy="48" rx="44" ry="34" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeDasharray="5 5" />
+    <path d="M94 28 L101 33 L92 38" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    {/* notebook at the center of the loop */}
+    <rect x="36" y="32" width="40" height="32" rx="3" style={{ stroke: INK }} strokeWidth="2" fill="var(--nb-scrap)" />
+    <path d="M44 40 H68 M44 47 H66 M44 54 H60" style={{ stroke: INK }} strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+    {/* the latest lesson, in red */}
+    <path d="M44 54 H60" style={{ stroke: RED }} strokeWidth="1.8" strokeLinecap="round" />
+    {/* the agent dot on the loop */}
+    <circle cx="56" cy="14" r="5" style={{ stroke: INK }} strokeWidth="2" fill="none" />
+    <text x="100" y="72" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: MUTED }}>aha!</text>
+  </svg>
+);
+
 /* an open book under the cover's hanging lantern */
 export const BookDoodle = () => (
   <svg width="160" height="96" viewBox="0 0 160 96" aria-hidden="true">

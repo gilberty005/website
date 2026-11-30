@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./scratchpad.css";
-import { DnaDoodle, CrossingDoodle, PokeballDoodle, BookDoodle } from "../../components/doodles/Doodles";
+import { DnaDoodle, CrossingDoodle, PokeballDoodle, BookDoodle, MemoryDoodle } from "../../components/doodles/Doodles";
 import { CONTINENTS, places } from "../travels/travels";
 
 /* a tiny live rendering of the actual travel map, pins and all */
@@ -28,13 +28,22 @@ const scraps = [
     linkLabel: "→ open the map",
   },
   {
+    name: "Agents that learn, not just remember",
+    description:
+      "The live notebook of my current research: why agents with million-token memories still repeat their mistakes, and what I'm building to stop it — benchmarks, memory harnesses, and models that think in sentences.",
+    tags: ["research"],
+    doodle: <MemoryDoodle />,
+    to: "/now",
+    linkLabel: "→ open the notebook",
+  },
+  {
     name: "Sparse autoencoders for genomic language models",
     description:
       "A stretch in the AlQuraishi Lab teaching DNA language models to explain themselves, one sparse feature at a time. Never became a paper, but the notes were good.",
     tags: ["research"],
     doodle: <DnaDoodle />,
-    href: "https://www.aqlab.io/",
-    linkLabel: "→ the lab",
+    to: "/genomics",
+    linkLabel: "→ read the story",
   },
   {
     name: "Pedestrian Safety System",
