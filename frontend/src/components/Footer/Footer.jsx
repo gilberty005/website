@@ -1,14 +1,13 @@
 import React from 'react';
 import './footer.css';
 import EasterEgg from '../EasterEgg/EasterEgg';
-import { FaInstagram, FaGithub, FaLinkedin } from 'react-icons/fa';
-import { PiSpotifyLogoFill } from 'react-icons/pi';
+import { InstaDoodle, GithubDoodle, LinkedinDoodle, SpotifyDoodle } from '../doodles/Doodles';
 
 const socialLinks = [
-  { id: 1, label: 'Instagram', icon: <FaInstagram />, url: 'https://www.instagram.com/gilberty005/' },
-  { id: 2, label: 'GitHub', icon: <FaGithub />, url: 'https://github.com/gilberty005' },
-  { id: 3, label: 'LinkedIn', icon: <FaLinkedin />, url: 'https://www.linkedin.com/in/gilbert-y-b3b901114/' },
-  { id: 4, label: 'Spotify', icon: <PiSpotifyLogoFill />, url: 'https://open.spotify.com/user/rssy28luca89a00yw0jqxsynu' },
+  { id: 1, label: 'Instagram', icon: <InstaDoodle />, url: 'https://www.instagram.com/gilberty005/' },
+  { id: 2, label: 'GitHub', icon: <GithubDoodle />, url: 'https://github.com/gilberty005' },
+  { id: 3, label: 'LinkedIn', icon: <LinkedinDoodle />, url: 'https://www.linkedin.com/in/gilbert-y-b3b901114/' },
+  { id: 4, label: 'Spotify', icon: <SpotifyDoodle />, url: 'https://open.spotify.com/user/rssy28luca89a00yw0jqxsynu' },
 ];
 
 const Footer = () => (

@@ -95,7 +95,9 @@ textarea:focus {
     margin-top: 4px;
 }
 
-.submit {
+input.submit {
+    -webkit-appearance: none;
+    appearance: none;
     padding: 0.8rem 1.8rem;
     margin-top: 1.4rem;
     font-family: var(--font-script);
@@ -103,19 +105,19 @@ textarea:focus {
     text-align: center;
     background-color: var(--nb-ink);
     color: var(--nb-paper);
-    border-color: var(--nb-ink);
+    border: 2px solid var(--nb-ink);
     font-weight: 600;
     cursor: pointer;
     width: auto;
     outline: none;
 }
 
-.submit:hover {
+input.submit:hover {
     background-color: var(--nb-red);
     border-color: var(--nb-red);
 }
 
-.submit:disabled {
+input.submit:disabled {
     opacity: 0.6;
     cursor: wait;
 }

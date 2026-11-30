@@ -41,34 +41,6 @@
     max-width: 540px;
 }
 
-.nb-hero__todos {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    font-size: 22px;
-    margin-top: 6px;
-    color: var(--nb-ink);
-}
-
-.nb-hero__todo {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-}
-
-.nb-hero__todo--open {
-    color: var(--nb-muted);
-}
-
-.nb-hero__check {
-    width: 19px;
-    height: 19px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-}
-
 .nb-hero__actions {
     display: flex;
     flex-wrap: wrap;
@@ -172,6 +144,5 @@
         height: min(260px, 72vw);
     }
 
-    .nb-hero__todos { font-size: 19px; }
     .nb-hero__bio { font-size: 16px; }
 }

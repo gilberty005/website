@@ -5,8 +5,8 @@ import { LoopDoodle, BrowserDoodle, HockeyDoodle, SeqDoodle } from '../../compon
 const papers = [
   {
     num: '01',
-    title: 'Seq@K: Evaluating language models under sequential feedback',
-    venue: 'submitted oct 2026',
+    title: 'Seq@K: Evaluating Language Models Under Sequential Feedback',
+    venue: 'evaluation · oct 2026',
     status: 'arXiv',
     authors: (
       <>Thomson Yen*, <strong>Gilbert Yang</strong>*, Naimeng Ye*, Minghui Chen*, Dong Xia, Tianyi Shen,
@@ -20,8 +20,8 @@ const papers = [
   },
   {
     num: '02',
-    title: 'Benchmarking in-context experiential learning across heterogeneous action and feedback channels',
-    venue: 'with Capital One Research',
+    title: 'Benchmarking In-Context Experiential Learning Across Heterogeneous Action and Feedback Channels',
+    venue: 'benchmark · 2026',
     status: 'under review @ ICLR 2027',
     authors: (
       <><strong>Gilbert Yang</strong>, Thomson Yen, Yaqin Chen, Dehao Yuan, Pranav Sankar,
@@ -35,8 +35,8 @@ const papers = [
   },
   {
     num: '03',
-    title: 'FantasyClash: Benchmarking strategic reasoning in fantasy sports',
-    venue: 'with Prof. Richard Zemel',
+    title: 'FantasyClash: Benchmarking Strategic Reasoning in Fantasy Sports',
+    venue: 'benchmark · 2026',
     status: 'under review @ ICLR 2027',
     authors: (
       <><strong>Gilbert Yang</strong>*, Alena Chan*, Thomson Yen, Richard Zemel, Hongseok Namkoong</>
@@ -49,8 +49,8 @@ const papers = [
   },
   {
     num: '04',
-    title: 'BELA: Benchmarking in-context experiential learning through repeated product recommendations',
-    venue: 'submitted nov 2025',
+    title: 'BELA: Benchmarking In-Context Experiential Learning Through Repeated Product Recommendations',
+    venue: 'benchmark · nov 2025',
     status: 'arXiv · under review @ TMLR',
     authors: (
       <><strong>Gilbert Yang</strong>*, Yaqin Chen*, Thomson Yen*, Hongseok Namkoong</>

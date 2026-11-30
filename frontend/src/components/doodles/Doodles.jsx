@@ -134,6 +134,48 @@ export const StampDoodle = () => (
   </svg>
 );
 
+/* social icons, scribbled: stroke follows currentColor so hovers work */
+export const InstaDoodle = () => (
+  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+    <path d="M8 3.5 C 13 3, 18 3, 19 3.5 C 22 4, 23 6, 22.5 9 C 23 13, 22.7 17, 22.5 18.5 C 22 21.5, 20 23, 17.5 22.5 C 13 23, 9 22.8, 7.5 22.5 C 4.8 22, 3.4 20.4, 3.5 17.5 C 3.2 13, 3.3 9, 3.5 8 C 3.8 5, 5.5 3.8, 8 3.5 Z"
+      stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />
+    <path d="M13 8.6 C 16 8.4, 17.6 10.4, 17.4 13 C 17.3 15.6, 15.4 17.4, 13 17.4 C 10.5 17.4, 8.7 15.6, 8.6 13.2 C 8.5 10.5, 10.3 8.8, 13 8.6 Z"
+      stroke="currentColor" strokeWidth="2" fill="none" />
+    <circle cx="19" cy="7.2" r="1.5" fill="currentColor" />
+  </svg>
+);
+
+export const GithubDoodle = () => (
+  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+    <path d="M7 6.5 C 5.5 3.5, 6.5 2.6, 9.2 4.4 C 11.6 3.6, 14.4 3.6, 16.8 4.4 C 19.5 2.6, 20.5 3.5, 19 6.5 C 20.3 8.3, 20.6 10.6, 19.8 12.8 C 18.8 15.5, 16.4 16.6, 13 16.6 C 9.6 16.6, 7.2 15.5, 6.2 12.8 C 5.4 10.6, 5.7 8.3, 7 6.5 Z"
+      stroke="currentColor" strokeWidth="2" fill="none" strokeLinejoin="round" />
+    <path d="M10 16.8 C 9.4 18.6, 9.4 20.4, 10 22.5 M16 16.8 C 16.6 18.6, 16.6 20.4, 16 22.5 M10 20.5 C 7.5 21.6, 5.8 20.9, 4.5 18.6"
+      stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />
+    <circle cx="10.5" cy="9.8" r="1" fill="currentColor" />
+    <circle cx="15.5" cy="9.8" r="1" fill="currentColor" />
+  </svg>
+);
+
+export const LinkedinDoodle = () => (
+  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+    <path d="M8 3.6 C 12.5 3.2, 17.5 3.3, 18.5 3.6 C 21.4 4, 22.8 5.8, 22.4 8.6 C 22.7 12.6, 22.6 16.6, 22.4 18 C 22 21, 20.2 22.8, 17.6 22.4 C 13.4 22.7, 9.2 22.6, 7.8 22.4 C 5, 22, 3.5 20.3, 3.6 17.6 C 3.3 13.4, 3.4 9.2, 3.6 8.2 C 3.9 5.3, 5.4 3.9, 8 3.6 Z"
+      stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />
+    <path d="M8.2 11.2 L8.3 18 M8.2 8 L8.25 8.4"
+      stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+    <path d="M12.2 11.4 L12.3 18 M12.3 13.6 C 13 11.5, 16.4 10.6, 17.3 13 C 17.7 14.2, 17.6 16.4, 17.5 18"
+      stroke="currentColor" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+  </svg>
+);
+
+export const SpotifyDoodle = () => (
+  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+    <path d="M13 3.6 C 19 3.3, 22.7 7, 22.4 13 C 22.2 18.8, 18.8 22.6, 13 22.4 C 7.2 22.2, 3.5 18.6, 3.6 12.8 C 3.7 7.2, 7.4 3.8, 13 3.6 Z"
+      stroke="currentColor" strokeWidth="2" fill="none" />
+    <path d="M8 10.2 C 12 9, 16 9.4, 19 11.2 M8.4 13.8 C 11.8 12.8, 15 13.2, 17.6 14.7 M8.8 17 C 11.6 16.2, 14 16.5, 16.2 17.7"
+      stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />
+  </svg>
+);
+
 export const ArrowDoodle = () => (
   <svg width="120" height="46" viewBox="0 0 120 46" aria-hidden="true">
     <path d="M110 6 C 70 2, 30 10, 12 34" style={{ stroke: BLUE }} strokeWidth="2" fill="none" strokeLinecap="round" />

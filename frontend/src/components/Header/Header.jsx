@@ -1,7 +1,7 @@
 import React from 'react';
 import './header.css';
 import { Link } from 'react-router-dom';
-import { Squiggle, CheckMark } from '../doodles/Doodles';
+import { Squiggle } from '../doodles/Doodles';
 import EasterEgg from '../EasterEgg/EasterEgg';
 import gilbert from '../../assets/photo.jpeg';
 
@@ -21,26 +21,6 @@ const Header = () => (
         I'm not thinking, I'm playing table tennis, badminton, or pickleball. Or I'm off journeying
         on the other side of the world. Hard to say.
       </p>
-      <div className="nb-hero__todos script">
-        <span className="nb-hero__todo">
-          <span className="nb-hero__check hand"><CheckMark /></span>
-          benchmark experiential learning — BELA
-        </span>
-        <span className="nb-hero__todo">
-          <span className="nb-hero__check hand2"><CheckMark /></span>
-          score sequential feedback — Seq@K
-        </span>
-        <span className="nb-hero__todo">
-          <span className="nb-hero__check hand"><CheckMark /></span>
-          build the web-based world
-        </span>
-        <EasterEgg message="42.">
-          <span className="nb-hero__todo nb-hero__todo--open">
-            <span className="nb-hero__check hand2"></span>
-            figure out life (ongoing)
-          </span>
-        </EasterEgg>
-      </div>
       <div className="nb-hero__actions">
         <button type="button" className="nb-btn nb-btn--primary hand" onClick={scrollToResearch}>
           read the research ↓

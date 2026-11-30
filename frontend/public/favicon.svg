@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .paper { fill: #FBF8EF; }
+    .ink { stroke: #22201C; }
+    .grid { stroke: #2B4C8C; opacity: 0.18; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #15161B; }
+      .ink { stroke: #F2F0E8; }
+      .grid { stroke: #8FB4F0; opacity: 0.22; }
+    }
+  </style>
+  <!-- paper -->
+  <rect class="paper" x="2" y="2" width="60" height="60" rx="14"/>
+  <!-- faint graph grid -->
+  <path class="grid" d="M4 22 H60 M4 42 H60 M22 4 V60 M42 4 V60" stroke-width="1.6" fill="none"/>
+  <!-- wobbly hand-drawn border -->
+  <path class="ink" fill="none" stroke-width="3" stroke-linecap="round"
+    d="M16 4.5 C 28 3, 44 4, 50 4.5 C 57 5, 60 9, 59.5 16 C 60 28, 59 44, 59.5 50 C 59 57, 56 60, 49 59.5 C 38 60, 22 59, 15 59.5 C 8 59, 4.5 56, 4.5 49 C 4 38, 5 22, 4.5 15 C 5 8, 9 4, 16 4.5 Z"/>
+  <!-- a scribbled lowercase g -->
+  <circle class="ink" cx="27.5" cy="30" r="10.5" stroke-width="5.5" fill="none"/>
+  <path class="ink" fill="none" stroke-width="5.5" stroke-linecap="round"
+    d="M38.5 20.5 C 38 27, 38.5 34, 38.5 40.5 C 38.5 51, 32 56, 23.5 52.5"/>
+</svg>
