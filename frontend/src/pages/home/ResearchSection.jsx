@@ -15,7 +15,7 @@ const entries = [
   },
   {
     tag: 'benchmark',
-    title: 'The Benchmark, But Non-Textual: A Web-Based World',
+    title: 'Benchmarking In-Context Experiential Learning Across Heterogeneous Action and Feedback Channels',
     description:
       'Same question, harder habitat. BELA rebuilt as an interactive web environment, so the agent has to look, click, and learn — not just read.',
     link: null,
@@ -25,7 +25,7 @@ const entries = [
   },
   {
     tag: 'evaluation',
-    title: 'FantasyClash: Strategic Reasoning in Fantasy Sports',
+    title: 'FantasyClash: Benchmarking Strategic Reasoning in Fantasy Sports',
     description:
       'Sequential decisions where everything is interconnected and feedback is noisy. Fantasy sports turn out to be an honest testbed. (Yay hockey.)',
     link: null,
@@ -35,7 +35,7 @@ const entries = [
   },
   {
     tag: 'benchmark',
-    title: 'BELA: An Experiential-Learning Benchmark for LLM Agents',
+    title: 'BELA: Benchmarking In-Context Experiential Learning Through Repeated Product Recommendations',
     description:
       'Can an agent get better at a task by living it? Repeated product-recommendation dialogues where each episode should make the next one better.',
     link: 'https://arxiv.org/abs/2511.22130',
