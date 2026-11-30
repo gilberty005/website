@@ -23,7 +23,7 @@ const places = [
   { name: "paris", x: 507, y: 119, img: "/travels/paris.jpg", caption: "sacré-cœur before the crowds woke up." },
   { name: "amsterdam", x: 514, y: 109, img: "/travels/amsterdam.jpg", caption: "a museum made entirely of orange. fitting." },
   { name: "brussels", x: 512, y: 113, img: "/travels/brussels.jpg", caption: "a quiet courtyard off the grand place." },
-  { name: "venice", x: 534, y: 129, img: "/travels/venice.jpg", caption: "canal rush hour: two ducks, one gondola." },
+  { name: "venice", x: 534, y: 129, img: "/travels/venice.jpg", caption: "a back canal at blue hour, lamps doing their best." },
   { name: "beijing", x: 823, y: 145, img: "/travels/beijing.jpg", caption: "10,500 km from calgary. found tim hortons anyway." },
   { name: "zhengzhou", x: 816, y: 160, img: "/travels/zhengzhou.jpg", caption: "family turf. dinner is serious business here." },
   { name: "shanghai", x: 838, y: 170, img: "/travels/shanghai.jpg", caption: "the pearl tower, dressed for the evening." },
