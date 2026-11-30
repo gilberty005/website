@@ -2,22 +2,34 @@
   <style>
     .paper { fill: #FBF8EF; }
     .ink { stroke: #22201C; }
-    .grid { stroke: #2B4C8C; opacity: 0.18; }
+    .red { stroke: #A23319; }
+    .grid { stroke: #2B4C8C; opacity: 0.16; }
     @media (prefers-color-scheme: dark) {
       .paper { fill: #15161B; }
       .ink { stroke: #F2F0E8; }
-      .grid { stroke: #8FB4F0; opacity: 0.22; }
+      .red { stroke: #F08B7D; }
+      .grid { stroke: #8FB4F0; opacity: 0.2; }
     }
   </style>
-  <!-- paper -->
-  <rect class="paper" x="2" y="2" width="60" height="60" rx="14"/>
-  <!-- faint graph grid -->
-  <path class="grid" d="M4 22 H60 M4 42 H60 M22 4 V60 M42 4 V60" stroke-width="1.6" fill="none"/>
-  <!-- wobbly hand-drawn border -->
-  <path class="ink" fill="none" stroke-width="3" stroke-linecap="round"
-    d="M16 4.5 C 28 3, 44 4, 50 4.5 C 57 5, 60 9, 59.5 16 C 60 28, 59 44, 59.5 50 C 59 57, 56 60, 49 59.5 C 38 60, 22 59, 15 59.5 C 8 59, 4.5 56, 4.5 49 C 4 38, 5 22, 4.5 15 C 5 8, 9 4, 16 4.5 Z"/>
-  <!-- a scribbled lowercase g -->
-  <circle class="ink" cx="27.5" cy="30" r="10.5" stroke-width="5.5" fill="none"/>
-  <path class="ink" fill="none" stroke-width="5.5" stroke-linecap="round"
-    d="M38.5 20.5 C 38 27, 38.5 34, 38.5 40.5 C 38.5 51, 32 56, 23.5 52.5"/>
+  <g transform="rotate(-2 32 32)">
+    <!-- paper -->
+    <rect class="paper" x="3" y="3" width="58" height="58" rx="12"/>
+    <!-- faint graph grid -->
+    <path class="grid" d="M5 22 H59 M5 42 H59 M22 5 V59 M42 5 V59" stroke-width="1.5" fill="none"/>
+    <!-- sketchy border, traced twice like a real pen pass -->
+    <path class="ink" fill="none" stroke-width="2.6" stroke-linecap="round"
+      d="M15 4.5 C 26 3.2, 42 4.2, 49 4 C 56.5 4.4, 60 8.5, 59.4 15.5 C 60.2 27, 59 43, 59.6 49 C 59.2 56.5, 55.5 60.2, 48.5 59.5 C 37 60.3, 21 59.2, 15 59.7 C 8 59.3, 4 55.8, 4.4 48.8 C 3.8 37, 4.8 21, 4.3 15.2 C 4.7 8.2, 8.5 4.1, 15 4.5 Z"/>
+    <path class="ink" fill="none" stroke-width="1.3" stroke-linecap="round" opacity="0.45"
+      d="M17 6.8 C 28 5.8, 41 6.6, 48 6.3 C 54 6.7, 57.6 10, 57.2 16 C 57.8 27, 57 42, 57.4 48 C 57 54, 53.6 57.6, 48 57.2 C 38 57.9, 23 57.1, 16.5 57.4 C 10.5 57, 7 53.6, 7.2 48 C 6.7 37.5, 7.4 22, 7 16 C 7.3 10.2, 10.8 6.5, 17 6.8"/>
+    <!-- a handwritten g: wobbly bowl, stem, loopy descender -->
+    <path class="ink" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"
+      d="M 37.5 21.5 C 34 16.5, 24.5 16.5, 20.5 22.5 C 16.8 28.2, 18.5 35.5, 24.5 37.5 C 29.5 39.2, 35 36.5, 36.5 31.5"/>
+    <path class="ink" fill="none" stroke-width="5" stroke-linecap="round"
+      d="M 38 19 C 38.8 27, 38.8 35, 37.5 43.5 C 36.5 50.5, 30 54.5, 25 51.5 C 21.5 49.3, 22.5 44.5, 27 44.5"/>
+    <!-- a quick red flick, because every page gets one -->
+    <path class="red" fill="none" stroke-width="2.6" stroke-linecap="round"
+      d="M 44 50 C 47 47.5, 49.5 51, 53 48.5"/>
+    <path class="red" fill="none" stroke-width="2.2" stroke-linecap="round"
+      d="M 46 13 L 49.5 9.5 M 49.5 13.5 L 46.5 9.8"/>
+  </g>
 </svg>
