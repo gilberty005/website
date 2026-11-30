@@ -1,11 +1,19 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 
-// Stray pen scratches scattered around the page margins. Fixed behind the
-// content, theme-aware via stroke vars, invisible to pointers and readers.
-// Each route gets its own set, like different pages of the same notebook.
+/*
+ * Stray pen scratches in the page margins: part idle scribbles, part the
+ * things a researcher actually doodles (loss curves, scatter plots, tiny
+ * networks, equations). A fresh random handful is dealt on every reload
+ * and every page turn; each route keeps one signature mark. All fixed
+ * behind the content, theme-aware, invisible to pointers and readers.
+ */
 const INK = 'var(--nb-muted)';
 const RING = 'var(--nb-ring)';
+const BLUE = 'var(--nb-blue)';
+const RED = 'var(--nb-red)';
+
+/* --- idle scribbles ------------------------------------------------- */
 
 const Spiral = () => (
   <svg width="54" height="54" viewBox="0 0 54 54">
@@ -79,64 +87,146 @@ const TicTacToe = () => (
   </svg>
 );
 
-/* a different page, a different set of margin scribbles */
-const LAYOUTS = {
-  '/': [
-    { el: <Spiral />, style: { top: '16%', left: '2.5%', transform: 'rotate(-12deg)' } },
-    { el: <Star />, style: { top: '9%', right: '6%', transform: 'rotate(14deg)' } },
-    { el: <Scribble />, style: { bottom: '24%', left: '2%', transform: 'rotate(-4deg)' } },
-    { el: <CoffeeRing />, style: { bottom: '6%', right: '10%', transform: 'rotate(3deg)' } },
-    { el: <Asterisk />, style: { top: '48%', right: '2.5%', transform: 'rotate(-10deg)' } },
-  ],
-  '/research': [
-    { el: <Question />, style: { top: '14%', left: '2.5%', transform: 'rotate(-8deg)' } },
-    { el: <Question />, style: { top: '20%', left: '5%', transform: 'rotate(11deg) scale(0.7)' } },
-    { el: <CurlArrow />, style: { top: '42%', right: '2%', transform: 'rotate(8deg)' } },
-    { el: <CrossHatch />, style: { bottom: '18%', left: '3%', transform: 'rotate(6deg)' } },
-    { el: <Star />, style: { bottom: '8%', right: '5%', transform: 'rotate(-14deg)' } },
-  ],
-  '/portfolio': [
-    { el: <CurlArrow />, style: { top: '18%', left: '2%', transform: 'rotate(-100deg) scaleX(-1)' } },
-    { el: <Star />, style: { top: '34%', right: '3%', transform: 'rotate(10deg)' } },
-    { el: <Star />, style: { top: '39%', right: '6%', transform: 'rotate(-16deg) scale(0.65)' } },
-    { el: <Scribble />, style: { bottom: '12%', right: '2%', transform: 'rotate(5deg)' } },
-    { el: <Spiral />, style: { bottom: '28%', left: '2.5%', transform: 'rotate(18deg) scale(0.8)' } },
-  ],
-  '/scratchpad': [
-    { el: <TicTacToe />, style: { top: '15%', right: '2.5%', transform: 'rotate(7deg)' } },
-    { el: <CrossHatch />, style: { top: '40%', left: '2%', transform: 'rotate(-9deg)' } },
-    { el: <Asterisk />, style: { bottom: '30%', right: '3.5%', transform: 'rotate(12deg)' } },
-    { el: <Scribble />, style: { bottom: '10%', left: '3%', transform: 'rotate(-3deg) scale(0.85)' } },
-    { el: <Spiral />, style: { top: '12%', left: '4%', transform: 'rotate(24deg) scale(0.7)' } },
-  ],
-  '/travels': [
-    { el: <Plane />, style: { top: '12%', right: '4%', transform: 'rotate(-8deg)' } },
-    { el: <Star />, style: { top: '30%', left: '2.5%', transform: 'rotate(12deg) scale(0.8)' } },
-    { el: <Scribble />, style: { bottom: '10%', left: '3%', transform: 'rotate(-5deg) scale(0.8)' } },
-    { el: <Spiral />, style: { bottom: '22%', right: '2.5%', transform: 'rotate(16deg) scale(0.75)' } },
-  ],
-  '/contact': [
-    { el: <Plane />, style: { top: '18%', left: '3%', transform: 'rotate(-6deg)' } },
-    { el: <Plane />, style: { top: '64%', right: '3%', transform: 'rotate(10deg) scaleX(-1) scale(0.8)' } },
-    { el: <Scribble />, style: { bottom: '14%', left: '2%', transform: 'rotate(4deg) scale(0.8)' } },
-    { el: <Star />, style: { top: '10%', right: '7%', transform: 'rotate(-12deg)' } },
-  ],
-  default: [
-    { el: <Question />, style: { top: '20%', left: '3%', transform: 'rotate(-10deg)' } },
-    { el: <Scribble />, style: { bottom: '14%', right: '2%', transform: 'rotate(6deg)' } },
-    { el: <Asterisk />, style: { top: '12%', right: '4%', transform: 'rotate(8deg)' } },
-  ],
+/* --- the data-centric ones ------------------------------------------ */
+
+const LossCurve = () => (
+  <svg width="78" height="60" viewBox="0 0 78 60">
+    <path d="M8 6 L7 52 L72 53" stroke={INK} strokeWidth="1.6" fill="none" strokeLinecap="round" />
+    <path d="M12 12 C 22 34, 30 40, 40 44 C 52 48, 62 48, 70 47"
+      stroke={BLUE} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <text x="46" y="38" fontFamily="Caveat, cursive" fontSize="13" fill={INK}>loss ↓</text>
+  </svg>
+);
+
+const ScatterTrend = () => (
+  <svg width="74" height="60" viewBox="0 0 74 60">
+    <path d="M8 6 L7 52 L68 53" stroke={INK} strokeWidth="1.6" fill="none" strokeLinecap="round" />
+    {[[16, 44], [23, 38], [30, 41], [36, 30], [44, 26], [51, 29], [58, 18], [63, 14]].map(([x, y], i) => (
+      <circle key={i} cx={x} cy={y} r="2" fill={INK} />
+    ))}
+    <path d="M12 48 C 30 40, 48 28, 66 12" stroke={RED} strokeWidth="1.5" fill="none" strokeDasharray="4 4" />
+  </svg>
+);
+
+const BarSketch = () => (
+  <svg width="64" height="58" viewBox="0 0 64 58">
+    <path d="M6 52 L60 53" stroke={INK} strokeWidth="1.6" fill="none" strokeLinecap="round" />
+    <path d="M11 52 L12 36 L20 35 L21 52 M26 52 L26 22 L34 23 L35 52 M40 53 L40 42 L48 41 L48 52 M52 52 L53 14 L60 15 L60 53"
+      stroke={INK} strokeWidth="1.6" fill="none" strokeLinejoin="round" />
+    <path d="M52 52 L53 14 L60 15 L60 53" stroke={BLUE} strokeWidth="1.6" fill="none" strokeLinejoin="round" />
+  </svg>
+);
+
+const TinyNet = () => (
+  <svg width="66" height="56" viewBox="0 0 66 56">
+    {[[10, 12], [10, 28], [10, 44]].map(([x, y], i) => (
+      <circle key={`a${i}`} cx={x} cy={y} r="4.5" stroke={INK} strokeWidth="1.5" fill="none" />
+    ))}
+    {[[36, 20], [36, 38]].map(([x, y], i) => (
+      <circle key={`b${i}`} cx={x} cy={y} r="4.5" stroke={INK} strokeWidth="1.5" fill="none" />
+    ))}
+    <circle cx="58" cy="29" r="4.5" stroke={RED} strokeWidth="1.5" fill="none" />
+    <path d="M15 12 L31 19 M15 12 L31 36 M15 28 L31 21 M15 28 L31 37 M15 44 L31 22 M15 44 L31 39 M41 21 L53 27 M41 37 L53 31"
+      stroke={INK} strokeWidth="1" fill="none" opacity="0.7" />
+  </svg>
+);
+
+const AttnMatrix = () => (
+  <svg width="54" height="54" viewBox="0 0 54 54">
+    <path d="M8 8 L47 7 L48 47 L7 46 Z M21 7 L21 46 M34 8 L34 47 M8 21 L47 20 M7 33 L48 34"
+      stroke={INK} strokeWidth="1.4" fill="none" strokeLinejoin="round" />
+    <path d="M10 18 L19 10 M13 19 L19 14" stroke={BLUE} strokeWidth="1.2" fill="none" />
+    <path d="M23 31 L32 23 M26 32 L32 27 M23 27 L28 22" stroke={BLUE} strokeWidth="1.2" fill="none" />
+    <path d="M36 44 L46 36 M39 45 L46 40" stroke={BLUE} strokeWidth="1.2" fill="none" />
+  </svg>
+);
+
+const BoxPlot = () => (
+  <svg width="70" height="34" viewBox="0 0 70 34">
+    <path d="M6 17 L20 16 M20 10 L20 23 M50 17 L64 18 M64 11 L64 24"
+      stroke={INK} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+    <path d="M20 8 L50 7 L51 26 L21 27 Z M36 8 L35 26" stroke={INK} strokeWidth="1.6" fill="none" strokeLinejoin="round" />
+  </svg>
+);
+
+const EqEpsilon = () => (
+  <svg width="70" height="30" viewBox="0 0 70 30">
+    <text x="4" y="22" fontFamily="Caveat, cursive" fontSize="20" fill={INK}>ε = 0.05?</text>
+  </svg>
+);
+
+const EqArgmax = () => (
+  <svg width="90" height="30" viewBox="0 0 90 30">
+    <text x="4" y="22" fontFamily="Caveat, cursive" fontSize="19" fill={INK}>argmax p(a|s)</text>
+  </svg>
+);
+
+const EqSum = () => (
+  <svg width="74" height="36" viewBox="0 0 74 36">
+    <text x="4" y="27" fontFamily="Caveat, cursive" fontSize="23" fill={INK}>Σ r·γᵗ</text>
+  </svg>
+);
+
+/* -------------------------------------------------------------------- */
+
+const POOL = [
+  Spiral, Asterisk, Star, Scribble, CrossHatch, Question, CurlArrow, TicTacToe,
+  LossCurve, ScatterTrend, BarSketch, TinyNet, AttnMatrix, BoxPlot,
+  EqEpsilon, EqArgmax, EqSum, CoffeeRing,
+];
+
+/* each page keeps one signature mark; the rest is dealt at random */
+const FLAVOR = {
+  '/': LossCurve,
+  '/research': Question,
+  '/portfolio': CurlArrow,
+  '/scratchpad': TicTacToe,
+  '/travels': Plane,
+  '/contact': Plane,
+};
+
+const dealDoodles = (pathname) => {
+  const count = 7;
+  const picks = [];
+  const flavor = FLAVOR[pathname];
+  if (flavor) picks.push(flavor);
+
+  const shuffled = [...POOL].sort(() => Math.random() - 0.5);
+  for (const D of shuffled) {
+    if (picks.length >= count) break;
+    if (!picks.includes(D)) picks.push(D);
+  }
+
+  /* edge bands only, vertical slots with jitter, so nothing sits under content */
+  const slotH = 80 / picks.length;
+  return picks.map((D, i) => {
+    const left = i % 2 === 0;
+    const edge = (0.5 + Math.random() * 3).toFixed(1);
+    const top = (8 + i * slotH + Math.random() * slotH * 0.5).toFixed(1);
+    return {
+      D,
+      key: `${i}-${Math.random().toString(36).slice(2, 7)}`,
+      style: {
+        position: 'absolute',
+        display: 'block',
+        top: `${top}%`,
+        [left ? 'left' : 'right']: `${edge}%`,
+        transform: `rotate(${(Math.random() * 36 - 18).toFixed(0)}deg) scale(${(0.65 + Math.random() * 0.45).toFixed(2)})`,
+        opacity: (0.12 + Math.random() * 0.08).toFixed(2),
+      },
+    };
+  });
 };
 
 const ScatterDoodles = () => {
   const { pathname } = useLocation();
-  const spots = LAYOUTS[pathname] || LAYOUTS.default;
+  const spots = useMemo(() => dealDoodles(pathname), [pathname]);
 
   return (
     <div className="nb-scatter" aria-hidden="true">
-      {spots.map((s, i) => (
-        <span key={`${pathname}-${i}`} style={{ position: 'absolute', display: 'block', ...s.style }}>
-          {s.el}
+      {spots.map((s) => (
+        <span key={s.key} style={s.style}>
+          <s.D />
         </span>
       ))}
     </div>

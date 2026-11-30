@@ -132,11 +132,6 @@ textarea,
   pointer-events: none;
 }
 
-.nb-scatter svg {
-  position: absolute;
-  opacity: 0.16;
-}
-
 /* shared scaffolding for the inner notebook pages */
 .nb-page {
   max-width: 1080px;
