@@ -186,7 +186,7 @@ const FLAVOR = {
 };
 
 const dealDoodles = (pathname) => {
-  const count = 7;
+  const count = 6 + Math.floor(Math.random() * 4);   // 6–9
   const picks = [];
   const flavor = FLAVOR[pathname];
   if (flavor) picks.push(flavor);
@@ -197,22 +197,31 @@ const dealDoodles = (pathname) => {
     if (!picks.includes(D)) picks.push(D);
   }
 
-  /* edge bands only, vertical slots with jitter, so nothing sits under content */
-  const slotH = 80 / picks.length;
+  /* chaotic placement: random spots in the edge bands, rejection-sampled
+     just enough that doodles don't pile directly on top of each other */
+  const placed = [];
   return picks.map((D, i) => {
-    const left = i % 2 === 0;
-    const edge = (0.5 + Math.random() * 3).toFixed(1);
-    const top = (8 + i * slotH + Math.random() * slotH * 0.5).toFixed(1);
+    let left; let top; let edge;
+    for (let tries = 0; tries < 24; tries++) {
+      left = Math.random() < 0.5;
+      top = 3 + Math.random() * 90;
+      edge = Math.random() < 0.8
+        ? 0.5 + Math.random() * 4        // hugging the edge
+        : 4 + Math.random() * 5;         // occasionally drifting inward
+      const clash = placed.some((p) => p.left === left && Math.abs(p.top - top) < 8);
+      if (!clash) break;
+    }
+    placed.push({ left, top });
     return {
       D,
       key: `${i}-${Math.random().toString(36).slice(2, 7)}`,
       style: {
         position: 'absolute',
         display: 'block',
-        top: `${top}%`,
-        [left ? 'left' : 'right']: `${edge}%`,
-        transform: `rotate(${(Math.random() * 36 - 18).toFixed(0)}deg) scale(${(0.65 + Math.random() * 0.45).toFixed(2)})`,
-        opacity: (0.12 + Math.random() * 0.08).toFixed(2),
+        top: `${top.toFixed(1)}%`,
+        [left ? 'left' : 'right']: `${edge.toFixed(1)}%`,
+        transform: `rotate(${(Math.random() * 60 - 30).toFixed(0)}deg) scale(${(0.55 + Math.random() * 0.7).toFixed(2)})`,
+        opacity: (0.11 + Math.random() * 0.1).toFixed(2),
       },
     };
   });
