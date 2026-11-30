@@ -20,7 +20,12 @@ const GOALIE_TOP = BOARD_Y + 8;
 const GOALIE_BOT = BOARD_Y + 52;
 const GOALIE_R = 20;
 
-const GOAL_LINES = ["top shelf!!", "bar down!!", "five-hole. filthy.", "GOAL!!"];
+const GOAL_LINES = ["top shelf!!", "bar down!!", "five-hole. filthy.", "GOAL!!", "clean as a whistle.", "the net never saw it coming."];
+const SAVE_LINES = ["ROBBED. what a glove.", "stoned at the doorstep.", "the pads said no.", "denied. the goalie's insufferable now."];
+const SAVE_WIDE_LINE = "it wasn't going in anyways...";
+const MISS_LINES = ["...and it dies in the neutral zone.", "the puck has given up. relatable.", "friction 1, you 0."];
+const WHIFF_LINES = ["a majestic swing. the puck is untouched.", "you missed the entire puck.", "the air is devastated."];
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
 const verdict = (goals) => {
     if (goals >= 5) return ["flawless. someone call the scouts.", "(and maybe a physicist.)"];
@@ -305,7 +310,7 @@ function DrawShotGame({ onGameOver, onRestart }) {
 
                 if (hitI < 0 && t >= 1) {
                     /* full swing, no puck: a whiff */
-                    showHint("a majestic swing. the puck is untouched.");
+                    showHint(pick(WHIFF_LINES));
                     st.swingOut = { s, alpha: 1 };
                     st.stick = null;
                 } else if (hitI >= 0) {
@@ -341,6 +346,10 @@ function DrawShotGame({ onGameOver, onRestart }) {
             const speed = Math.hypot(p.vx, p.vy);
             const n = Math.max(1, Math.ceil(speed / 4));
             for (let i = 0; i < n && p.moving; i++) {
+                const vxBefore = p.vx;
+                const vyBefore = p.vy;
+                const xBefore = p.x;
+                const yBefore = p.y;
                 p.x += p.vx / n;
                 p.y += p.vy / n;
 
@@ -354,7 +363,14 @@ function DrawShotGame({ onGameOver, onRestart }) {
                     p.vy = (p.vy - 2 * dot * ny) * 0.55;
                     p.x = g.gx + nx * (PUCK_R + GOALIE_R + 1);
                     p.y = g.cy + ny * (PUCK_R + GOALIE_R + 1);
-                    endShot("ROBBED. what a glove.", false);
+                    /* was it even on target? project the pre-save trajectory */
+                    let onTarget = false;
+                    if (vyBefore < 0) {
+                        const t = (BOARD_Y - yBefore) / vyBefore;
+                        const xAtLine = xBefore + vxBefore * t;
+                        onTarget = t > 0 && xAtLine > st.netX + 6 && xAtLine < st.netX + NET_W - 6;
+                    }
+                    endShot(onTarget ? pick(SAVE_LINES) : SAVE_WIDE_LINE, false);
                     break;
                 }
 
@@ -379,7 +395,7 @@ function DrawShotGame({ onGameOver, onRestart }) {
             p.vx *= 0.992;                             // ice
             p.vy *= 0.992;
             if (Math.hypot(p.vx, p.vy) < 0.35) {
-                endShot("...and it dies in the neutral zone.", false);
+                endShot(pick(MISS_LINES), false);
             }
         };
 
@@ -634,32 +650,63 @@ const loadScores = () => {
     }
 };
 
+const SCORES_API = process.env.NODE_ENV === 'development' ? null : '/api/scores';
+
 function ScoreBoard({ lastRun }) {
     const [scores, setScores] = useState(loadScores);
+    const [isGlobal, setIsGlobal] = useState(false);
     const [name, setName] = useState('');
     const [savedId, setSavedId] = useState(null);
+
+    useEffect(() => {
+        if (!SCORES_API) return;
+        fetch(SCORES_API)
+            .then((r) => (r.ok ? r.json() : Promise.reject(r)))
+            .then((d) => {
+                if (Array.isArray(d.scores)) {
+                    setScores(d.scores);
+                    setIsGlobal(true);
+                }
+            })
+            .catch(() => { /* cloud napping: the local list stands in */ });
+    }, []);
 
     const qualifies =
         lastRun &&
         savedId !== lastRun.id &&
         (scores.length < MAX_SCORES || lastRun.goals > scores[scores.length - 1].goals);
 
-    const sign = (e) => {
-        e.preventDefault();
-        if (!lastRun) return;
-        const entry = { name: (name.trim() || 'anon').slice(0, 14), goals: lastRun.goals };
+    const saveLocal = (entry) => {
         const next = [...scores, entry]
             .sort((a, b) => b.goals - a.goals)
             .slice(0, MAX_SCORES);
         setScores(next);
+        try { localStorage.setItem('shootout-scores', JSON.stringify(next)); } catch (err) { /* fine */ }
+    };
+
+    const sign = (e) => {
+        e.preventDefault();
+        if (!lastRun) return;
+        const entry = { name: (name.trim() || 'anon').slice(0, 14), goals: lastRun.goals };
         setSavedId(lastRun.id);
         setName('');
-        try { localStorage.setItem('shootout-scores', JSON.stringify(next)); } catch (err) { /* fine */ }
+        if (SCORES_API && isGlobal) {
+            fetch(SCORES_API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(entry),
+            })
+                .then((r) => (r.ok ? r.json() : Promise.reject(r)))
+                .then((d) => { if (Array.isArray(d.scores)) setScores(d.scores); })
+                .catch(() => saveLocal(entry));
+        } else {
+            saveLocal(entry);
+        }
     };
 
     return (
         <div className="nf-board hand2 tilt1">
-            <h2 className="script">top shelf club</h2>
+            <h2 className="script">top shelf club{isGlobal ? '' : ' (this notebook only)'}</h2>
             {scores.length === 0 ? (
                 <p className="nf-board__empty script">no names yet. five pucks, immortality.</p>
             ) : (
