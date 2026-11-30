@@ -5,7 +5,6 @@ import { LoopDoodle, BrowserDoodle, HockeyDoodle, SeqDoodle } from '../../compon
 const entries = [
   {
     tag: 'evaluation',
-    meta: 'sequential feedback',
     title: 'Seq@K: Evaluating Language Models Under Sequential Feedback',
     description:
       'When a model fails and gets feedback, does attempt two actually get smarter? Seq@K scores success within K sequential tries — and it reshuffles the Pass@K rankings.',
@@ -16,7 +15,6 @@ const entries = [
   },
   {
     tag: 'benchmark',
-    meta: 'agents on the open web',
     title: 'The Benchmark, But Non-Textual: A Web-Based World',
     description:
       'Same question, harder habitat. BELA rebuilt as an interactive web environment, so the agent has to look, click, and learn — not just read.',
@@ -27,7 +25,6 @@ const entries = [
   },
   {
     tag: 'evaluation',
-    meta: 'decisions under uncertainty',
     title: 'FantasyClash: Strategic Reasoning in Fantasy Sports',
     description:
       'Sequential decisions where everything is interconnected and feedback is noisy. Fantasy sports turn out to be an honest testbed. (Yay hockey.)',
@@ -38,7 +35,6 @@ const entries = [
   },
   {
     tag: 'benchmark',
-    meta: 'experiential learning',
     title: 'BELA: An Experiential-Learning Benchmark for LLM Agents',
     description:
       'Can an agent get better at a task by living it? Repeated product-recommendation dialogues where each episode should make the next one better.',
@@ -61,7 +57,6 @@ const ResearchSection = () => (
         <div className="nb-card__body">
           <div className="nb-card__meta script">
             <span className="nb-card__tag">{entry.tag}</span>
-            <span className="nb-card__lab">{entry.meta}</span>
           </div>
           <h3>{entry.title}</h3>
           <p>{entry.description}</p>
