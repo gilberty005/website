@@ -40,8 +40,11 @@ export async function onRequestPost({ request, env }) {
   if (!name || !email || !subject || !message) {
     return json({ error: 'All fields are required' }, 400);
   }
-  if (String(message).length > 3000) {
-    return json({ error: 'Message too long' }, 400);
+  const limits = { name: 100, email: 254, subject: 150, message: 3000 };
+  for (const [field, max] of Object.entries(limits)) {
+    if (String({ name, email, subject, message }[field]).length > max) {
+      return json({ error: `${field} too long` }, 400);
+    }
   }
 
   const esc = {

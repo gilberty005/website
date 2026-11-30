@@ -56,16 +56,21 @@ export function Contact() {
    }
  };
 
+ const LIMITS = { name: 100, email: 254, subject: 150, message: 3000 };
+ const LIMIT_NOTES = {
+   name: "that's a majestic name, but I only have so much margin.",
+   email: "no email address is this long. not even in academia.",
+   subject: "that's not a subject, that's the message. it goes below :)",
+   message: "I'm honoured you want to write this much — save the rest for a follow-up :)",
+ };
+
  const handleChange = (e) => {
    const { name, value } = e.target;
+   if (value.length > LIMITS[name]) {
+     setErrors((prev) => ({ ...prev, [name]: LIMIT_NOTES[name] }));
+     return;
+   }
    if (name === 'message') {
-    if (value.length > 3000) {
-      setErrors((prev) => ({
-        ...prev,
-        message: "I'm honoured you want to write this much — save the rest for a follow-up :)",
-      }));
-      return;
-    }
     setCharCount(value.length);
   }
 
