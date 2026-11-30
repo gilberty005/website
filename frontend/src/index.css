@@ -26,6 +26,7 @@
   --nb-shadow: rgba(34, 32, 28, 0.14);
   --nb-ring: rgba(166, 124, 82, 0.25);
   --nb-tape: rgba(222, 210, 168, 0.55);
+  --nb-scrap: #FFFDF4;
 
   /* legacy aliases so not-yet-rewritten styles follow the theme */
   --color-bg: var(--nb-paper);
@@ -55,6 +56,7 @@
   --nb-shadow: rgba(0, 0, 0, 0.5);
   --nb-ring: rgba(166, 124, 82, 0.35);
   --nb-tape: rgba(255, 255, 255, 0.14);
+  --nb-scrap: #282B35;
 }
 
 * {
@@ -294,17 +296,21 @@ textarea,
   z-index: 2;
 }
 
-/* a scrap ripped off a notepad — the surface every pop-up message lands on */
+/* a scrap ripped off a notepad — the surface every pop-up message lands on.
+   ruled lines, a red margin, and properly ragged torn edges. */
 .nb-scrapnote {
-  background-color: var(--nb-card);
-  background-image: repeating-linear-gradient(0deg, transparent 0 21px, var(--nb-grid) 21px 22px);
+  background-color: var(--nb-scrap);
+  background-image:
+    linear-gradient(90deg, transparent 0 17px, var(--nb-red) 17px 18.5px, transparent 18.5px),
+    repeating-linear-gradient(0deg, transparent 0 21px, var(--nb-grid) 21px 22px);
   color: var(--nb-ink);
-  padding: 18px 30px;
+  padding: 22px 30px 22px 36px;
   clip-path: polygon(
-    1% 11%, 8% 3%, 17% 8%, 27% 2%, 37% 9%, 47% 3%, 58% 8%, 68% 2%,
-    78% 8%, 88% 3%, 97% 9%, 99% 32%, 96% 50%, 100% 68%, 97% 88%,
-    89% 97%, 79% 91%, 68% 98%, 57% 92%, 46% 98%, 35% 91%, 24% 97%,
-    13% 92%, 4% 97%, 0% 78%, 3% 58%, 1% 36%
+    0% 15%, 5% 3%, 12% 12%, 21% 2%, 29% 13%, 39% 3%, 48% 12%, 57% 2%,
+    66% 12%, 75% 3%, 84% 13%, 92% 4%, 100% 13%, 97% 30%, 100% 48%,
+    96% 66%, 100% 83%, 94% 97%, 86% 88%, 77% 98%, 67% 89%, 57% 98%,
+    47% 89%, 37% 97%, 27% 88%, 18% 98%, 9% 90%, 2% 98%, 0% 80%,
+    3% 62%, 0% 42%
   );
   filter: drop-shadow(4px 5px 0 var(--nb-shadow));
 }

@@ -49,7 +49,7 @@ const ThemeToggle = () => {
 
     setToast({ mode: next, x, y });
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setToast(null), 2800);
+    timer.current = setTimeout(() => setToast(null), 3400);
   };
 
   return (

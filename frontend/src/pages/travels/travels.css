@@ -169,7 +169,7 @@
 }
 
 .nb-travels__sheet--soaked {
-    animation: nb-soak-off 1.45s ease-in forwards;
+    animation: nb-soak-off 2.1s ease-in forwards;
     transform-origin: 30% 0;
 }
 
@@ -188,7 +188,7 @@
     background: radial-gradient(circle, var(--nb-blue) 0%, transparent 70%);
     transform: translate(-50%, -50%);
     pointer-events: none;
-    animation: nb-blotch 1.4s ease-out forwards;
+    animation: nb-blotch 2s ease-out forwards;
 }
 
 @keyframes nb-blotch {
@@ -203,6 +203,8 @@
 
 /* the narrator's tape over the minus button */
 .nb-travels__minustape {
+    padding: 0 !important;
+    background-image: none;
     position: absolute;
     top: -8px;
     left: -9px;

@@ -22,7 +22,7 @@ const EasterEgg = ({ message, children, className = '' }) => {
     y = Math.min(Math.max(y + 14, 14), window.innerHeight - 110);
     setPop({ x, y });
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setPop(null), 2600);
+    timer.current = setTimeout(() => setPop(null), 3200);
   };
 
   return (

@@ -188,7 +188,7 @@ export function Travels() {
       setStage(0);
       setActive(null);
       narrate("you WET the paper. I redrew the WHOLE THING from memory. do not touch the water again.");
-    }, 1500);
+    }, 2200);
   };
 
   /* the tape is waterproof to clicks, not to carried ocean */
@@ -209,7 +209,7 @@ export function Travels() {
   /* notes fade on their own once we're back on the map */
   useEffect(() => {
     if (!spaceNote || stage !== 0) return undefined;
-    const t = setTimeout(() => setSpaceNote(null), 2800);
+    const t = setTimeout(() => setSpaceNote(null), 4200);
     return () => clearTimeout(t);
   }, [spaceNote, spaceKey, stage]);
 
@@ -285,7 +285,7 @@ export function Travels() {
 
   const attemptZoomOut = () => {
     const now = performance.now();
-    if (now - lastOut.current < 650) return;
+    if (now - lastOut.current < 1000) return;
     lastOut.current = now;
     const next = Math.min(stageRef.current + 1, 4);
     if (next === stageRef.current) return;
@@ -298,8 +298,8 @@ export function Travels() {
         setView(BASE);
         setMinusTaped(true);
         narrate("there. reset. and the minus button is MINE now.");
-        setTimeout(() => setSpaceNote(null), 3200);
-      }, 2200);
+        setTimeout(() => setSpaceNote(null), 5000);
+      }, 3400);
     }
   };
 
