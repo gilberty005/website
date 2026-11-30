@@ -28,15 +28,6 @@ const scraps = [
     linkLabel: "→ open the map",
   },
   {
-    name: "Black and White",
-    description:
-      "The novel I wrote in high school — an underground town, a ban on innovation, and a brother who got Chosen. Never finished to my liking, so I'm re-editing it here, chapter by chapter.",
-    tags: ["writing", "passion project"],
-    doodle: <BookDoodle />,
-    to: "/novel",
-    linkLabel: "→ start reading",
-  },
-  {
     name: "Sparse autoencoders for genomic language models",
     description:
       "A stretch in the AlQuraishi Lab teaching DNA language models to explain themselves, one sparse feature at a time. Never became a paper, but the notes were good.",
@@ -58,10 +49,19 @@ const scraps = [
     name: "Pokemon: The Game of Life",
     description:
       "A decade of collecting little cardboard rectangles, and the memories taped to each one. Scroll the showcase :)",
-    tags: ["pokemon", "lifestyle"],
+    tags: ["lifestyle"],
     doodle: <PokeballDoodle />,
     to: "/pokemon",
     linkLabel: "→ have a look",
+  },
+  {
+    name: "Black and White",
+    description:
+      "The novel I wrote in high school — an underground town, a ban on innovation, and a brother who got Chosen. Never finished to my liking, so I'm re-editing it here, chapter by chapter. (I know it is really bad)",
+    tags: ["writing"],
+    doodle: <BookDoodle />,
+    to: "/novel",
+    linkLabel: "→ start reading",
   },
 ];
 

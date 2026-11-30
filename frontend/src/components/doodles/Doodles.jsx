@@ -258,6 +258,6 @@ export const BookDoodle = () => (
       style={{ stroke: MUTED }} strokeWidth="1.7" fill="none" strokeLinecap="round" />
     {/* bookmark ribbon */}
     <path d="M86 44 C 87 56, 86 70, 88 86 L 92 80 L 96 85 C 95 70, 94 56, 94 45" style={{ stroke: RED }} strokeWidth="2" fill="none" strokeLinejoin="round" />
-    <text x="106" y="70" fontFamily="Caveat, cursive" fontSize="18" style={{ fill: MUTED }}>ch. 1–3</text>
+    <text x="106" y="70" fontFamily="Caveat, cursive" fontSize="18" style={{ fill: MUTED }}>ch. 1–6</text>
   </svg>
 );

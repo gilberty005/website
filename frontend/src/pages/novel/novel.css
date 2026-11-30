@@ -65,6 +65,7 @@
 .nb-novel__tabs {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 10px;
     margin: -40px auto 26px;
     transform: translateY(-14px);
@@ -94,6 +95,128 @@
 }
 
 .nb-novel__tab--on:hover { color: var(--nb-paper); border-color: var(--nb-ink); }
+
+/* the reading-mode picker, pencilled in the corner */
+.nb-novel__modes {
+    text-align: right;
+    font-family: var(--font-script);
+    font-size: 18px;
+    color: var(--nb-muted);
+    margin: -14px 0 14px;
+}
+
+.nb-novel__modes button {
+    font-family: var(--font-script);
+    font-size: 18px;
+    background: none;
+    border: none;
+    padding: 0 2px;
+    color: var(--nb-blue);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.nb-novel__modes button:hover { color: var(--nb-red); }
+
+.nb-novel__modes .nb-novel__mode--on {
+    color: var(--nb-ink);
+    text-decoration: none;
+    cursor: default;
+}
+
+/* ——— e-reader mode: an open book, two facing pages, text flowing into columns ——— */
+.nb-novel__pagebody.nb-novel__pagebody--book { max-width: none; }
+
+.nb-ereader {
+    position: relative;
+    overflow: hidden;
+    height: min(62vh, 540px);
+}
+
+/* the crease where the two pages meet */
+.nb-ereader--spread::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    bottom: -6px;
+    left: calc(50% - 30px);
+    width: 60px;
+    background: linear-gradient(90deg, transparent, var(--nb-grid) 46%, var(--nb-ring) 50%, var(--nb-grid) 54%, transparent);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* each flip re-mounts this wrapper, turning the page */
+.nb-ereader__turn {
+    height: 100%;
+    animation: nb-turnpage 0.4s ease;
+    transform-origin: center;
+}
+
+@keyframes nb-turnpage {
+    from { transform: perspective(1100px) rotateY(-9deg); opacity: 0.35; }
+    to { transform: none; opacity: 1; }
+}
+
+.nb-ereader__flow {
+    height: 100%;
+    margin: 0 auto;
+    column-fill: auto;
+}
+
+.nb-ereader__flow .nb-novel__chend { margin-top: 26px; }
+
+.nb-ereader__flow .nb-novel__tobecontinued {
+    display: block;
+    text-align: center;
+    margin-top: 6px;
+    font-family: var(--font-script);
+    font-size: 21px;
+}
+
+.nb-ereader__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 18px;
+    border-top: 1px dashed var(--nb-ring);
+    padding-top: 12px;
+}
+
+.nb-ereader__bar button {
+    font-family: var(--font-script);
+    font-size: 21px;
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--nb-blue);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.nb-ereader__bar button:hover:not(:disabled) { color: var(--nb-red); }
+
+.nb-ereader__bar button:disabled {
+    color: var(--nb-muted);
+    opacity: 0.45;
+    cursor: default;
+    text-decoration: none;
+}
+
+.nb-ereader__count {
+    font-family: var(--font-script);
+    font-size: 19px;
+    color: var(--nb-muted);
+    text-align: center;
+}
 
 /* the print itself */
 .nb-novel__pagebody {
