@@ -14,11 +14,28 @@ export function Contact() {
 
  const [charCount, setCharCount] = useState(0);
  const [isSubmitting, setIsSubmitting] = useState(false);
+ const [errors, setErrors] = useState({});
+
+ // native validation bubbles can't be themed, so the notebook does it itself
+ const validate = () => {
+   const errs = {};
+   if (!formData.name.trim()) errs.name = "a note needs a sender.";
+   if (!formData.email.trim()) errs.email = "I'll need an address to write back to.";
+   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) errs.email = "that address doesn't look mailable.";
+   if (!formData.subject.trim()) errs.subject = "give it a subject. any subject.";
+   if (!formData.message.trim()) errs.message = "the page is blank. write something :)";
+   return errs;
+ };
 
  const handleSubmit = async(e) => {
    e.preventDefault();
+
+   const errs = validate();
+   setErrors(errs);
+   if (Object.keys(errs).length > 0) return;
+
    setIsSubmitting(true);
-   
+
    try {
      await submitContactForm(formData);
      alert("Your message has been delivered!");
@@ -52,6 +69,7 @@ export function Contact() {
      ...prevData,
      [name]: value,
    }));
+   setErrors((prev) => (prev[name] ? { ...prev, [name]: undefined } : prev));
  };
 
  return (
@@ -70,7 +88,7 @@ export function Contact() {
         </div>
         <span className="nb-contact__postmark script" aria-hidden="true">via gilbertworld post · ny</span>
         <h2 className="script">to: gilbert</h2>
-        <form onSubmit={handleSubmit} className="contact-form">
+        <form onSubmit={handleSubmit} className="contact-form" noValidate>
           <input
             type="text"
             id="name"
@@ -78,9 +96,9 @@ export function Contact() {
             placeholder="Full name"
             value={formData.name}
             onChange={handleChange}
-            required
+            className={errors.name ? 'nb-invalid' : ''}
           />
-          <br></br>
+          {errors.name && <span className="nb-field-error script">{errors.name}</span>}
           <input
             type="email"
             id="email"
@@ -88,9 +106,9 @@ export function Contact() {
             placeholder="Email"
             value={formData.email}
             onChange={handleChange}
-            required
+            className={errors.email ? 'nb-invalid' : ''}
           />
-          <br></br>
+          {errors.email && <span className="nb-field-error script">{errors.email}</span>}
           <input
             type="text"
             id="subject"
@@ -98,9 +116,9 @@ export function Contact() {
             placeholder="Subject"
             value={formData.subject}
             onChange={handleChange}
-            required
+            className={errors.subject ? 'nb-invalid' : ''}
           />
-          <br></br>
+          {errors.subject && <span className="nb-field-error script">{errors.subject}</span>}
           <textarea
             id="message"
             name="message"
@@ -109,8 +127,9 @@ export function Contact() {
             placeholder="Message"
             value={formData.message}
             onChange={handleChange}
-            required
+            className={errors.message ? 'nb-invalid' : ''}
           />
+          {errors.message && <span className="nb-field-error script">{errors.message}</span>}
           <div className="char-count">
             {charCount}/3000
           </div>
