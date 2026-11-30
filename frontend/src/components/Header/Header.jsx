@@ -22,6 +22,8 @@ const Header = () => (
           <a href="https://github.com/gilberty005" target="_blank" rel="noopener noreferrer">github</a>
           {' · '}
           <a href="https://www.linkedin.com/in/gilbert-y-b3b901114/" target="_blank" rel="noopener noreferrer">linkedin</a>
+          {' · '}
+          <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">cv</a>
         </span>
       </div>
     </div>
