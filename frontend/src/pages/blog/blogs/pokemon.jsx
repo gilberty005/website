@@ -28,6 +28,8 @@ export function Pokemon() {
       <span className="nb-article__meta">field journal · a decade of little cardboard rectangles</span>
 
       <div className="nb-carousel hand tilt1">
+        <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
+        <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
         <Carousel showThumbs={false} autoPlay infiniteLoop showStatus={false}>
           {slides.map((slide) => (
             <div key={slide.alt}>

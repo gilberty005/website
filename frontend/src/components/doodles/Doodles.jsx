@@ -71,6 +71,41 @@ export const OwlDoodle = () => (
   </svg>
 );
 
+export const CrossingDoodle = () => (
+  <svg width="150" height="92" viewBox="0 0 150 92" aria-hidden="true">
+    {/* car */}
+    <path d="M12 58 C 12 48, 18 44, 28 44 L 44 44 C 52 44, 56 48, 57 56 L 57 62 L 12 62 Z"
+      style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinejoin="round" />
+    <circle cx="23" cy="63" r="5" style={{ stroke: INK }} strokeWidth="2" fill="none" />
+    <circle cx="46" cy="63" r="5" style={{ stroke: INK }} strokeWidth="2" fill="none" />
+    {/* danger zone */}
+    <path d="M 60 52 C 75 44, 90 44, 104 52 M 60 62 C 76 56, 90 56, 103 61"
+      style={{ stroke: RED }} strokeWidth="1.8" fill="none" strokeDasharray="4 4" strokeLinecap="round" />
+    <text x="70" y="40" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: RED }}>danger!</text>
+    {/* pedestrian with phone */}
+    <circle cx="118" cy="38" r="7" style={{ stroke: INK }} strokeWidth="2" fill="none" />
+    <path d="M118 45 L118 64 M118 50 L108 58 M118 50 L127 56 M118 64 L110 80 M118 64 L126 80"
+      style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
+    {/* uwb pings */}
+    <path d="M131 44 C 134 41, 134 37, 131 34 M136 47 C 141 42, 141 36, 136 31"
+      style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    {/* crosswalk */}
+    <path d="M70 84 H84 M92 84 H106 M114 84 H128" style={{ stroke: MUTED }} strokeWidth="4" strokeLinecap="round" opacity="0.6" />
+  </svg>
+);
+
+export const PokeballDoodle = () => (
+  <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+    <path d="M48 8 C 72 8, 88 24, 88 48 C 88 72, 72 88, 48 88 C 24 88, 8 72, 8 48 C 8 25, 25 8, 48 8 Z"
+      style={{ stroke: INK }} strokeWidth="2.6" fill="none" />
+    <path d="M9 46 C 32 43, 62 43, 87 46" style={{ stroke: RED }} strokeWidth="2.6" fill="none" strokeLinecap="round" />
+    <path d="M9 52 C 32 55, 62 55, 87 52" style={{ stroke: RED }} strokeWidth="2.6" fill="none" strokeLinecap="round" />
+    <circle cx="48" cy="49" r="9" style={{ stroke: INK }} strokeWidth="2.4" fill="var(--nb-scrap)" />
+    <circle cx="48" cy="49" r="3.4" style={{ stroke: INK }} strokeWidth="1.8" fill="none" />
+    <path d="M70 16 L74 10 M78 24 L84 20" style={{ stroke: MUTED }} strokeWidth="1.8" strokeLinecap="round" />
+  </svg>
+);
+
 export const EnvelopeDoodle = () => (
   <svg width="74" height="50" viewBox="0 0 74 50" aria-hidden="true">
     <path d="M6 8 C 25 6, 50 6, 68 8 C 70 20, 70 32, 68 43 C 48 45, 26 45, 6 43 C 4 31, 4 19, 6 8 Z"
