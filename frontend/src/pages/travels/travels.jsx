@@ -16,7 +16,7 @@ const places = [
   { name: "seattle", x: 160, y: 123, img: "/travels/seattle.jpg", caption: "cherry blossom season clocked in." },
   { name: "austin", x: 229, y: 173, img: "/travels/austin.jpg", caption: "brisket studies, summer term." },
   { name: "san francisco", x: 160, y: 151, img: "/travels/sanfrancisco.jpg", caption: "the bridge, doing its one job: being photogenic." },
-  { name: "toronto", x: 279, y: 134, img: "/travels/toronto.jpg", caption: "the CN tower's real attraction: the dessert." },
+  { name: "toronto", x: 279, y: 134, img: "/travels/toronto.jpg", caption: "the CN tower and the rogers centre, both showing off." },
   { name: "boston", x: 303, y: 138, img: "/travels/boston.jpg", caption: "allegedly a city. I mostly saw concerts." },
   { name: "bahamas", x: 285, y: 188, img: "/travels/bahamas.jpg", caption: "the water is not photoshopped. promise." },
   { name: "puerto rico", x: 315, y: 207, img: "/travels/puertorico.jpg", caption: "old san juan, before breakfast." },
