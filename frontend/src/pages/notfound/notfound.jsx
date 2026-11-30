@@ -24,6 +24,15 @@ const GOAL_LINES = ["top shelf!!", "bar down!!", "five-hole. filthy.", "GOAL!!",
 const SAVE_LINES = ["ROBBED. what a glove.", "stoned at the doorstep.", "the pads said no.", "denied. the goalie's insufferable now."];
 const SAVE_WIDE_LINE = "it wasn't going in anyways...";
 const MISS_LINES = ["...and it dies in the neutral zone.", "the puck has given up. relatable.", "friction 1, you 0."];
+const NEAR_POST_LINES = ["INCHES. the post is still vibrating.", "off the frame?! robbed by geometry."];
+const NEAR_LINES = ["so close the net felt the breeze.", "a coat of paint away."];
+const FAR_LINES = ["that was geographically ambitious.", "the net is over THERE.", "bold choice of direction."];
+const missLineFor = (d) => {
+    if (d < 26) return pick(NEAR_POST_LINES);
+    if (d < 85) return pick(NEAR_LINES);
+    if (d < 220) return pick(MISS_LINES);
+    return pick(FAR_LINES);
+};
 const WHIFF_LINES = ["a majestic swing. the puck is untouched.", "you missed the entire puck.", "the air is devastated."];
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
@@ -332,6 +341,7 @@ function DrawShotGame({ onGameOver, onRestart, restartRef }) {
                     st.puck.vx = (vx / m) * shot;
                     st.puck.vy = (vy / m) * shot;
                     st.puck.moving = true;
+                    st.minMouthDist = Infinity;
                     st.swingOut = { s, alpha: 1 };   // follow through, don't freeze
                     st.stick = null;
                 }
@@ -356,6 +366,15 @@ function DrawShotGame({ onGameOver, onRestart, restartRef }) {
                 const vyBefore = p.vy;
                 const xBefore = p.x;
                 const yBefore = p.y;
+
+                /* how close is this run getting to the mouth of the net? */
+                {
+                    const mx1 = st.netX + 6;
+                    const mx2 = st.netX + NET_W - 6;
+                    const cx = Math.max(mx1, Math.min(mx2, p.x));
+                    const d = Math.hypot(p.x - cx, p.y - BOARD_Y);
+                    if (d < (st.minMouthDist || Infinity)) st.minMouthDist = d;
+                }
                 p.x += p.vx / n;
                 p.y += p.vy / n;
 
@@ -371,12 +390,23 @@ function DrawShotGame({ onGameOver, onRestart, restartRef }) {
                     p.y = g.cy + ny * (PUCK_R + GOALIE_R + 1);
                     /* was it even on target? project the pre-save trajectory */
                     let onTarget = false;
+                    let offBy = Infinity;
                     if (vyBefore < 0) {
                         const t = (BOARD_Y - yBefore) / vyBefore;
-                        const xAtLine = xBefore + vxBefore * t;
-                        onTarget = t > 0 && xAtLine > st.netX + 6 && xAtLine < st.netX + NET_W - 6;
+                        if (t > 0) {
+                            const xAtLine = xBefore + vxBefore * t;
+                            const mx1 = st.netX + 6;
+                            const mx2 = st.netX + NET_W - 6;
+                            onTarget = xAtLine > mx1 && xAtLine < mx2;
+                            offBy = onTarget ? 0 : Math.min(Math.abs(xAtLine - mx1), Math.abs(xAtLine - mx2));
+                        }
                     }
-                    endShot(onTarget ? pick(SAVE_LINES) : SAVE_WIDE_LINE, false);
+                    endShot(
+                        onTarget ? pick(SAVE_LINES)
+                        : offBy < 35 ? "okay, that one ALMOST counted. still no."
+                        : SAVE_WIDE_LINE,
+                        false
+                    );
                     break;
                 }
 
@@ -401,7 +431,7 @@ function DrawShotGame({ onGameOver, onRestart, restartRef }) {
             p.vx *= 0.992;                             // ice
             p.vy *= 0.992;
             if (Math.hypot(p.vx, p.vy) < 0.35) {
-                endShot(pick(MISS_LINES), false);
+                endShot(missLineFor(st.minMouthDist == null ? Infinity : st.minMouthDist), false);
             }
         };
 
