@@ -167,6 +167,18 @@ export const LinkedinDoodle = () => (
   </svg>
 );
 
+export const ScholarDoodle = () => (
+  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+    <path d="M13 4.5 L23.5 9.6 L13 14.6 L2.5 9.6 Z"
+      stroke="currentColor" strokeWidth="2" fill="none" strokeLinejoin="round" />
+    <path d="M7 12 C 6.8 15, 6.9 16.8, 7.2 18 C 9 20.6, 17 20.6, 18.8 18 C 19.1 16.8, 19.2 15, 19 12"
+      stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />
+    <path d="M23.5 9.6 C 23.3 12.4, 23.3 14.4, 23.5 16.4"
+      stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <circle cx="23.5" cy="18.2" r="1.4" fill="currentColor" />
+  </svg>
+);
+
 export const SpotifyDoodle = () => (
   <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
     <path d="M13 3.6 C 19 3.3, 22.7 7, 22.4 13 C 22.2 18.8, 18.8 22.6, 13 22.4 C 7.2 22.2, 3.5 18.6, 3.6 12.8 C 3.7 7.2, 7.4 3.8, 13 3.6 Z"

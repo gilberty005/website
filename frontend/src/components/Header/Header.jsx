@@ -21,6 +21,8 @@ const Header = () => (
         <span className="nb-hero__links script">
           <a href="https://www.linkedin.com/in/gilbert-y-b3b901114/" target="_blank" rel="noopener noreferrer">linkedin</a>
           {' · '}
+          <a href="https://scholar.google.com/citations?user=Fk_esOAAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">google scholar</a>
+          {' · '}
           <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">cv</a>
         </span>
       </div>
