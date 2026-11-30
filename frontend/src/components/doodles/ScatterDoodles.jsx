@@ -201,15 +201,19 @@ const dealDoodles = (pathname) => {
      just enough that doodles don't pile directly on top of each other */
   const placed = [];
   return picks.map((D, i) => {
-    let left; let top; let edge;
+    let left = Math.random() < 0.5;
+    let top = 3 + Math.random() * 90;
+    let edge = 0.5 + Math.random() * 4;
     for (let tries = 0; tries < 24; tries++) {
-      left = Math.random() < 0.5;
-      top = 3 + Math.random() * 90;
-      edge = Math.random() < 0.8
+      const candLeft = Math.random() < 0.5;
+      const candTop = 3 + Math.random() * 90;
+      const candEdge = Math.random() < 0.8
         ? 0.5 + Math.random() * 4        // hugging the edge
         : 4 + Math.random() * 5;         // occasionally drifting inward
-      const clash = placed.some((p) => p.left === left && Math.abs(p.top - top) < 8);
-      if (!clash) break;
+      left = candLeft;
+      top = candTop;
+      edge = candEdge;
+      if (!placed.some((p) => p.left === candLeft && Math.abs(p.top - candTop) < 8)) break;
     }
     placed.push({ left, top });
     return {
