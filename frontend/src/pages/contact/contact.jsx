@@ -44,8 +44,8 @@ export function Contact() {
      setFormData({ name: "", email: "", subject: "", message: "" });
      setCharCount(0);
      setStatus('folding');
-     setTimeout(() => setStatus('flying'), 950);
-     setTimeout(() => setStatus('sent'), 2450);
+     setTimeout(() => setStatus('flying'), 1300);
+     setTimeout(() => setStatus('sent'), 3450);
    } catch (error) {
      console.error('Error sending message:', error);
      setStatus('fail');
@@ -93,10 +93,14 @@ export function Contact() {
           <EnvelopeDoodle />
         </div>
       )}
+      {status === 'sent' ? (
+        <div className="nb-sentfinal nb-scrapnote script tilt2" role="status">
+          delivered! I'll write back soon.
+        </div>
+      ) : (
       <div className={`form-container hand tilt1 ${
         status === 'folding' ? 'form-container--folding'
         : status === 'flying' ? 'form-container--hidden'
-        : status === 'sent' ? 'form-container--return'
         : ''
       }`}>
         <div className="nb-contact__stamp">
@@ -158,11 +162,6 @@ export function Contact() {
             value={isSubmitting ? "folding the paper plane..." : "mail it →"}
             disabled={isSubmitting}
           />
-          {status === 'sent' && (
-            <div className="nb-sendnote nb-scrapnote script" role="status">
-              delivered! I'll write back soon.
-            </div>
-          )}
           {status === 'fail' && (
             <div className="nb-sendnote nb-scrapnote script" role="alert">
               uh oh — my magical postage seems to be broken. email me the
@@ -171,6 +170,7 @@ export function Contact() {
           )}
         </form>
       </div>
+      )}
      </div>
 
      <div className="nb-contact__plane" aria-hidden="true"><PlaneDoodle /></div>

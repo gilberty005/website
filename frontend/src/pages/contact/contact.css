@@ -8,7 +8,7 @@
 
 /* the send: postcard folds up, the owl carries it off */
 .form-container--folding {
-    animation: nb-fold 0.95s ease-in forwards;
+    animation: nb-fold 1.3s ease-in forwards;
     transform-origin: 50% 25%;
     pointer-events: none;
 }
@@ -43,7 +43,7 @@
     align-items: center;
     gap: 0;
     pointer-events: none;
-    animation: nb-flyaway 1.55s ease-in forwards;
+    animation: nb-flyaway 2.15s ease-in forwards;
 }
 
 @keyframes nb-flyaway {
@@ -211,4 +211,12 @@ input.submit:hover {
 input.submit:disabled {
     opacity: 0.6;
     cursor: wait;
+}
+
+/* the end state: no form, just the note */
+.nb-sentfinal {
+    margin: 70px auto;
+    font-size: 27px;
+    padding: 26px 40px 26px 46px;
+    animation: nb-card-return 0.5s ease;
 }
