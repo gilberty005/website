@@ -773,11 +773,9 @@ const Poker = () => {
       </p>
       {!h.over ? (
         <div className="nb-poker__acts">
-          {facing && (
-            <button type="button" className="nb-poker__act script" onClick={() => act('fold')} disabled={h.waitBot}>
-              fold
-            </button>
-          )}
+          <button type="button" className="nb-poker__act script" onClick={() => act('fold')} disabled={h.waitBot}>
+            fold
+          </button>
           <button type="button" className="nb-poker__act script" onClick={() => act('call')} disabled={h.waitBot}>
             {facing ? `call ${h.toCall}` : 'check'}
           </button>
