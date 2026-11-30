@@ -32,6 +32,16 @@
     52%, 100% { opacity: 0; }
 }
 
+/* …and commits a different classic sin each lap */
+.nb-loop__sin { opacity: 0; }
+.nb-loop__sin--1 { animation: nb-loop-sin1 9s linear infinite; }
+.nb-loop__sin--2 { animation: nb-loop-sin2 9s linear infinite; }
+.nb-loop__sin--3 { animation: nb-loop-sin3 9s linear infinite; }
+
+@keyframes nb-loop-sin1 { 0%, 7% { opacity: 0; } 10%, 28% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@keyframes nb-loop-sin2 { 0%, 40% { opacity: 0; } 43%, 61% { opacity: 1; } 66%, 100% { opacity: 0; } }
+@keyframes nb-loop-sin3 { 0%, 73% { opacity: 0; } 76%, 94% { opacity: 1; } 99%, 100% { opacity: 0; } }
+
 /* right agent, on a 9s (three-lap) timeline:
    lap 1 it trips, writes a line; laps 2–3 it sails through */
 .nb-loop__x2 {
@@ -78,17 +88,6 @@
     82%, 100% { opacity: 1; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .nb-loop__spin,
-    .nb-loop__x,
-    .nb-loop__x2,
-    .nb-loop__check,
-    .nb-loop__note { animation: none; }
-    .nb-loop__x { opacity: 1; }
-    .nb-loop__check { opacity: 1; }
-    .nb-loop__note { opacity: 1; }
-}
-
 /* ——— shared frame for the per-thread sketches ——— */
 .nb-anifig { padding: 16px 14px 12px; }
 
@@ -100,132 +99,174 @@
     margin: 0 auto;
 }
 
-/* ——— seq@k: independent rolls flicker, the chain builds ——— */
-.nb-seq__roll {
+/* ——— seq@k: the whack-a-mole checklist, one attempt at a time ——— */
+.nb-reg__a1, .nb-reg__f1, .nb-reg__a2, .nb-reg__e2,
+.nb-reg__f2, .nb-reg__a3, .nb-reg__e3, .nb-reg__sum { opacity: 0; }
+
+.nb-reg__a1 { animation: nb-reg-a1 11s linear infinite; }
+.nb-reg__f1 { animation: nb-reg-f1 11s linear infinite; }
+.nb-reg__a2 { animation: nb-reg-a2 11s linear infinite; }
+.nb-reg__e2 { animation: nb-reg-e2 11s linear infinite; }
+.nb-reg__f2 { animation: nb-reg-f2 11s linear infinite; }
+.nb-reg__a3 { animation: nb-reg-a3 11s linear infinite; }
+.nb-reg__e3 { animation: nb-reg-e3 11s linear infinite; }
+.nb-reg__sum { animation: nb-reg-sum 11s linear infinite; }
+
+@keyframes nb-reg-a1 { 0%, 2% { opacity: 0; } 5%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes nb-reg-f1 { 0%, 12% { opacity: 0; } 15%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes nb-reg-a2 { 0%, 22% { opacity: 0; } 25%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes nb-reg-e2 { 0%, 34% { opacity: 0; } 37%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes nb-reg-f2 { 0%, 46% { opacity: 0; } 49%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes nb-reg-a3 { 0%, 56% { opacity: 0; } 59%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes nb-reg-e3 { 0%, 68% { opacity: 0; } 71%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes nb-reg-sum { 0%, 78% { opacity: 0; } 81%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+
+/* ——— bela: the ledger fills, the gap asks, the answer gets filed ——— */
+.nb-led__r1, .nb-led__r2, .nb-led__r3,
+.nb-led__ask, .nb-led__res, .nb-led__moral { opacity: 0; }
+
+.nb-led__r1 { animation: nb-led-r1 12s linear infinite; }
+.nb-led__r2 { animation: nb-led-r2 12s linear infinite; }
+.nb-led__r3 { animation: nb-led-r3 12s linear infinite; }
+.nb-led__ask { animation: nb-led-ask 12s linear infinite; }
+.nb-led__res { animation: nb-led-res 12s linear infinite; }
+.nb-led__moral { animation: nb-led-moral 12s linear infinite; }
+
+@keyframes nb-led-r1 { 0%, 3% { opacity: 0; } 6%, 94% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes nb-led-r2 { 0%, 17% { opacity: 0; } 20%, 94% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes nb-led-r3 { 0%, 31% { opacity: 0; } 34%, 94% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes nb-led-ask { 0%, 45% { opacity: 0; } 48%, 94% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes nb-led-res { 0%, 62% { opacity: 0; } 66%, 94% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes nb-led-moral { 0%, 76% { opacity: 0; } 80%, 94% { opacity: 1; } 99%, 100% { opacity: 0; } }
+
+/* the unresolved mark frets until it's answered */
+.nb-led__q { animation: nb-led-q 12s linear infinite; }
+
+@keyframes nb-led-q {
+    0%, 31% { opacity: 0; }
+    34%, 62% { opacity: 1; }
+    66%, 100% { opacity: 0; }
+}
+
+/* ——— fantasyclash: same rival, two conditions, two bars ——— */
+.nb-rvi__setup, .nb-rvi__planL, .nb-rvi__planR,
+.nb-rvi__vL, .nb-rvi__vR, .nb-rvi__moral { opacity: 0; }
+
+.nb-rvi__setup { animation: nb-rvi-setup 10s linear infinite; }
+.nb-rvi__planL { animation: nb-rvi-plan 10s linear infinite; }
+.nb-rvi__planR { animation: nb-rvi-plan 10s linear infinite; }
+.nb-rvi__vL { animation: nb-rvi-verdict 10s linear infinite; }
+.nb-rvi__vR { animation: nb-rvi-verdict 10s linear infinite; }
+.nb-rvi__moral { animation: nb-rvi-moral 10s linear infinite; }
+
+@keyframes nb-rvi-setup { 0%, 2% { opacity: 0; } 6%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes nb-rvi-plan { 0%, 20% { opacity: 0; } 24%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes nb-rvi-verdict { 0%, 66% { opacity: 0; } 70%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes nb-rvi-moral { 0%, 78% { opacity: 0; } 82%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+
+.nb-rvi__barL,
+.nb-rvi__barR {
+    transform-box: fill-box;
+    transform-origin: left center;
+    transform: scaleX(0);
+}
+
+.nb-rvi__barL { animation: nb-rvi-bar 10s ease-in-out infinite; }
+.nb-rvi__barR { animation: nb-rvi-bar 10s ease-in-out infinite; }
+
+@keyframes nb-rvi-bar {
+    0%, 38% { transform: scaleX(0); opacity: 1; }
+    62%, 93% { transform: scaleX(1); opacity: 1; }
+    98%, 100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* ——— lcm: three round-trips, one cliff ——— */
+.nb-lcm2__r1, .nb-lcm2__r2, .nb-lcm2__m2,
+.nb-lcm2__r3, .nb-lcm2__m3 { opacity: 0; }
+
+.nb-lcm2__r1 { animation: nb-lcm2-r1 11s linear infinite; }
+.nb-lcm2__r2 { animation: nb-lcm2-r2 11s linear infinite; }
+.nb-lcm2__m2 { animation: nb-lcm2-m2 11s linear infinite; }
+.nb-lcm2__r3 { animation: nb-lcm2-r3 11s linear infinite; }
+.nb-lcm2__m3 { animation: nb-lcm2-m3 11s linear infinite; }
+
+@keyframes nb-lcm2-r1 { 0%, 6% { opacity: 0; } 10%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes nb-lcm2-r2 { 0%, 26% { opacity: 0; } 30%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes nb-lcm2-m2 { 0%, 38% { opacity: 0; } 42%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes nb-lcm2-r3 { 0%, 58% { opacity: 0; } 62%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes nb-lcm2-m3 { 0%, 72% { opacity: 0; } 76%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+
+/* ——— uwb: the blob shrugs, the arcs close in ——— */
+.nb-uwb__blob {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nb-uwb-blob 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes nb-uwb-blob {
+    from { transform: scale(1) rotate(0deg); }
+    to { transform: scale(1.06) rotate(1.2deg); }
+}
+
+.nb-uwb__arc { opacity: 0; }
+.nb-uwb__arc--1 { animation: nb-uwb-a1 9s linear infinite; }
+.nb-uwb__arc--2 { animation: nb-uwb-a2 9s linear infinite; }
+.nb-uwb__arc--3 { animation: nb-uwb-a3 9s linear infinite; }
+.nb-uwb__arc--4 { animation: nb-uwb-a4 9s linear infinite; }
+
+@keyframes nb-uwb-a1 { 0%, 6% { opacity: 0; } 10%, 92% { opacity: 0.55; } 98%, 100% { opacity: 0; } }
+@keyframes nb-uwb-a2 { 0%, 18% { opacity: 0; } 22%, 92% { opacity: 0.55; } 98%, 100% { opacity: 0; } }
+@keyframes nb-uwb-a3 { 0%, 30% { opacity: 0; } 34%, 92% { opacity: 0.55; } 98%, 100% { opacity: 0; } }
+@keyframes nb-uwb-a4 { 0%, 42% { opacity: 0; } 46%, 92% { opacity: 0.55; } 98%, 100% { opacity: 0; } }
+
+.nb-uwb__dot,
+.nb-uwb__say { opacity: 0; }
+
+.nb-uwb__dot { animation: nb-uwb-dot 9s linear infinite; }
+.nb-uwb__say { animation: nb-uwb-dot 9s linear infinite; }
+
+@keyframes nb-uwb-dot { 0%, 52% { opacity: 0; } 56%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+
+.nb-uwb__ping {
+    transform-box: fill-box;
+    transform-origin: center;
     opacity: 0;
-    animation: nb-seq-blink 7s ease-in-out infinite;
+    animation: nb-uwb-ping 2.4s ease-out infinite;
+    animation-delay: 5s;
 }
 
-@keyframes nb-seq-blink {
-    0%, 8% { opacity: 0; }
-    14%, 78% { opacity: 1; }
-    88%, 100% { opacity: 0; }
+@keyframes nb-uwb-ping {
+    0% { transform: scale(0.6); opacity: 0.8; }
+    60% { transform: scale(2.4); opacity: 0; }
+    100% { transform: scale(2.4); opacity: 0; }
 }
 
-.nb-seq__s1,
-.nb-seq__a1,
-.nb-seq__s2,
-.nb-seq__a2,
-.nb-seq__s3 { opacity: 0; }
-
-.nb-seq__s1 { animation: nb-seq-s1 7s linear infinite; }
-.nb-seq__a1 { animation: nb-seq-a1 7s linear infinite; }
-.nb-seq__s2 { animation: nb-seq-s2 7s linear infinite; }
-.nb-seq__a2 { animation: nb-seq-a2 7s linear infinite; }
-.nb-seq__s3 { animation: nb-seq-s3 7s linear infinite; }
-
-@keyframes nb-seq-s1 { 0%, 6% { opacity: 0; } 11%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
-@keyframes nb-seq-a1 { 0%, 20% { opacity: 0; } 25%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
-@keyframes nb-seq-s2 { 0%, 34% { opacity: 0; } 39%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
-@keyframes nb-seq-a2 { 0%, 48% { opacity: 0; } 53%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
-@keyframes nb-seq-s3 { 0%, 62% { opacity: 0; } 67%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
-
-/* ——— bela: the chart draws itself, flat line first ——— */
-.nb-curve__flat {
-    stroke-dasharray: 1 1;
-    stroke-dashoffset: 1;
-    animation: nb-curve-flat 8s ease-in-out infinite;
-}
-
-@keyframes nb-curve-flat {
-    0%, 4% { stroke-dashoffset: 1; opacity: 1; }
-    30%, 90% { stroke-dashoffset: 0; opacity: 1; }
-    97%, 100% { stroke-dashoffset: 0; opacity: 0; }
-}
-
-.nb-curve__rise {
-    stroke-dasharray: 1 1;
-    stroke-dashoffset: 1;
-    animation: nb-curve-rise 8s ease-in-out infinite;
-}
-
-@keyframes nb-curve-rise {
-    0%, 34% { stroke-dashoffset: 1; opacity: 1; }
-    64%, 90% { stroke-dashoffset: 0; opacity: 1; }
-    97%, 100% { stroke-dashoffset: 0; opacity: 0; }
-}
-
-.nb-curve__flatlabel { opacity: 0; animation: nb-curve-flatlabel 8s linear infinite; }
-.nb-curve__riselabel { opacity: 0; animation: nb-curve-riselabel 8s linear infinite; }
-
-@keyframes nb-curve-flatlabel { 0%, 28% { opacity: 0; } 34%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
-@keyframes nb-curve-riselabel { 0%, 62% { opacity: 0; } 68%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
-
-/* ——— fantasyclash: the beats-arrows chase each other around ——— */
-.nb-cycle__arrow {
-    opacity: 0.25;
-    animation: nb-cycle-pulse 6s linear infinite;
-}
-
-@keyframes nb-cycle-pulse {
-    0%, 28% { opacity: 1; }
-    36%, 92% { opacity: 0.25; }
-    100% { opacity: 1; }
-}
-
-/* ——— lcm: squeeze, decode, discover the leak ——— */
-.nb-lcm__squeeze {
-    animation: nb-lcm-squeeze 8s ease-in-out infinite;
-}
-
-@keyframes nb-lcm-squeeze {
-    0%, 100% { opacity: 0.35; }
-    12%, 24% { opacity: 1; }
-    36% { opacity: 0.35; }
-}
-
-.nb-lcm__concept {
-    animation: nb-lcm-concept 8s ease-in-out infinite;
-    transform-origin: 238px 62px;
-}
-
-@keyframes nb-lcm-concept {
-    0%, 14%, 40%, 100% { transform: scale(1); }
-    24% { transform: scale(1.14); }
-}
-
-.nb-lcm__decode { opacity: 0; animation: nb-lcm-decode 8s linear infinite; }
-
-@keyframes nb-lcm-decode {
-    0%, 36% { opacity: 0; }
-    44%, 92% { opacity: 1; }
-    98%, 100% { opacity: 0; }
-}
-
-.nb-lcm__leak { opacity: 0; animation: nb-lcm-leak 8s linear infinite; }
-
-@keyframes nb-lcm-leak {
-    0%, 56% { opacity: 0; }
-    62%, 92% { opacity: 1; }
-    98%, 100% { opacity: 0; }
-}
-
+/* ——— stillness for those who ask for it ——— */
 @media (prefers-reduced-motion: reduce) {
-    .nb-seq__roll,
-    .nb-seq__s1, .nb-seq__a1, .nb-seq__s2, .nb-seq__a2, .nb-seq__s3,
-    .nb-curve__flat, .nb-curve__rise,
-    .nb-curve__flatlabel, .nb-curve__riselabel,
-    .nb-cycle__arrow,
-    .nb-lcm__squeeze, .nb-lcm__concept,
-    .nb-lcm__decode, .nb-lcm__leak { animation: none; }
+    .nb-loop__spin, .nb-loop__x, .nb-loop__x2, .nb-loop__check, .nb-loop__note,
+    .nb-loop__sin,
+    .nb-reg__a1, .nb-reg__f1, .nb-reg__a2, .nb-reg__e2,
+    .nb-reg__f2, .nb-reg__a3, .nb-reg__e3, .nb-reg__sum,
+    .nb-led__r1, .nb-led__r2, .nb-led__r3,
+    .nb-led__ask, .nb-led__res, .nb-led__moral, .nb-led__q,
+    .nb-rvi__setup, .nb-rvi__planL, .nb-rvi__planR,
+    .nb-rvi__vL, .nb-rvi__vR, .nb-rvi__moral,
+    .nb-rvi__barL, .nb-rvi__barR,
+    .nb-lcm2__r1, .nb-lcm2__r2, .nb-lcm2__m2, .nb-lcm2__r3, .nb-lcm2__m3,
+    .nb-uwb__blob, .nb-uwb__arc, .nb-uwb__dot, .nb-uwb__say, .nb-uwb__ping { animation: none; }
 
-    .nb-seq__roll,
-    .nb-seq__s1, .nb-seq__a1, .nb-seq__s2, .nb-seq__a2, .nb-seq__s3,
-    .nb-curve__flatlabel, .nb-curve__riselabel,
-    .nb-lcm__decode, .nb-lcm__leak { opacity: 1; }
+    .nb-loop__x, .nb-loop__check, .nb-loop__note, .nb-loop__sin--1,
+    .nb-reg__a1, .nb-reg__f1, .nb-reg__a2, .nb-reg__e2,
+    .nb-reg__f2, .nb-reg__a3, .nb-reg__e3, .nb-reg__sum,
+    .nb-led__r1, .nb-led__r2, .nb-led__r3,
+    .nb-led__ask, .nb-led__res, .nb-led__moral,
+    .nb-rvi__setup, .nb-rvi__planL, .nb-rvi__planR,
+    .nb-rvi__vL, .nb-rvi__vR, .nb-rvi__moral,
+    .nb-lcm2__r1, .nb-lcm2__r2, .nb-lcm2__m2, .nb-lcm2__r3, .nb-lcm2__m3,
+    .nb-uwb__dot, .nb-uwb__say { opacity: 1; }
 
-    .nb-curve__flat, .nb-curve__rise { stroke-dashoffset: 0; }
-    .nb-cycle__arrow { opacity: 0.8; }
+    .nb-uwb__arc { opacity: 0.55; }
+    .nb-rvi__barL, .nb-rvi__barR { transform: scaleX(1); }
 }
 
 /* the sign-off, scribbled */

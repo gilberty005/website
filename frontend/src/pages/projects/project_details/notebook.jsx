@@ -39,6 +39,16 @@ const LoopFigure = () => (
       <text x="110" y="101" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="17" style={{ fill: MUTED }}>
         no notes
       </text>
+      {/* a different sin, every single lap */}
+      <text className="nb-loop__sin nb-loop__sin--1" x="166" y="124" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: RED }}>
+        retries the failed call
+      </text>
+      <text className="nb-loop__sin nb-loop__sin--2" x="166" y="124" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: RED }}>
+        re-adds the fixed bug
+      </text>
+      <text className="nb-loop__sin nb-loop__sin--3" x="166" y="124" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: RED }}>
+        re-asks the question
+      </text>
       <text x="110" y="186" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="19" style={{ fill: INK }}>
         remembers the past
       </text>
@@ -79,8 +89,137 @@ const LoopFigure = () => (
   </figure>
 );
 
-/* pass@k rerolls the dice; seq@k hands the dice back with advice */
+/* what hundreds of revision traces actually look like: requirement whack-a-mole */
+const REQS = ['parses', 'edge cases', 'fast'];
+const ATTEMPTS = [
+  { x: 10, marks: ['y', 'n', 'y'], cls: 'nb-reg__a1' },
+  { x: 192, marks: ['y', 'y', 'n'], broke: 2, ecls: 'nb-reg__e2', cls: 'nb-reg__a2' },
+  { x: 374, marks: ['n', 'y', 'y'], broke: 0, ecls: 'nb-reg__e3', cls: 'nb-reg__a3' },
+];
+const ROW_Y = [58, 86, 114];
+
 const SeqFigure = () => (
+  <figure className="nb-article__figure nb-anifig tilt1">
+    <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
+    <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
+    <svg
+      className="nb-ani"
+      viewBox="0 0 520 224"
+      role="img"
+      aria-label="Three sequential attempts at a task: each attempt fixes the requirement the feedback flagged, while a requirement that already passed quietly breaks"
+    >
+      {ATTEMPTS.map((a, ai) => (
+        <g key={ai} className={a.cls}>
+          <text x={a.x + 68} y="24" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="17" style={{ fill: INK }}>
+            attempt {ai + 1}
+          </text>
+          <rect x={a.x} y="34" width="136" height="112" rx="8" style={{ stroke: INK }} strokeWidth="2" fill="none" />
+          {REQS.map((r, ri) => {
+            const y = ROW_Y[ri];
+            const mx = a.x + 114;
+            return (
+              <g key={r}>
+                <text x={a.x + 12} y={y} fontFamily="Caveat, cursive" fontSize="16" style={{ fill: MUTED }}>
+                  {r}
+                </text>
+                {a.marks[ri] === 'y' ? (
+                  <path d={`M${mx - 8} ${y - 6} L${mx - 2} ${y} L${mx + 10} ${y - 14}`} style={{ stroke: GREEN }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
+                ) : (
+                  <path d={`M${mx - 7} ${y - 12} L${mx + 7} ${y} M${mx + 7} ${y - 12} L${mx - 7} ${y}`} style={{ stroke: RED }} strokeWidth="2.2" strokeLinecap="round" />
+                )}
+              </g>
+            );
+          })}
+        </g>
+      ))}
+      {/* the regressions, circled in alarm */}
+      <ellipse className="nb-reg__e2" cx="306" cy="108" rx="18" ry="13" style={{ stroke: RED }} strokeWidth="2" fill="none" transform="rotate(-6 306 108)" />
+      <ellipse className="nb-reg__e3" cx="488" cy="52" rx="18" ry="13" style={{ stroke: RED }} strokeWidth="2" fill="none" transform="rotate(5 488 52)" />
+      {/* the feedback, duly obeyed */}
+      <g className="nb-reg__f1">
+        <path d="M152 88 C 162 78, 176 78, 186 88" style={{ stroke: BLUE }} strokeWidth="2" fill="none" strokeLinecap="round" />
+        <path d="M181 82 L187 88 L180 91" style={{ stroke: BLUE }} strokeWidth="2" fill="none" strokeLinecap="round" />
+        <text x="169" y="168" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: BLUE }}>
+          &ldquo;fix the edges&rdquo;
+        </text>
+      </g>
+      <g className="nb-reg__f2">
+        <path d="M334 88 C 344 78, 358 78, 368 88" style={{ stroke: BLUE }} strokeWidth="2" fill="none" strokeLinecap="round" />
+        <path d="M363 82 L369 88 L362 91" style={{ stroke: BLUE }} strokeWidth="2" fill="none" strokeLinecap="round" />
+        <text x="351" y="168" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: BLUE }}>
+          &ldquo;too slow now&rdquo;
+        </text>
+      </g>
+      <text className="nb-reg__sum" x="260" y="206" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="18" style={{ fill: RED }}>
+        fix one thing, break another
+      </text>
+    </svg>
+    <figcaption>
+      the pattern I kept finding in the revision trajectories: feedback gets obeyed, but progress
+      isn't monotone — scores stall not because models won't listen, but because they can't hold
+      their ground while listening
+    </figcaption>
+  </figure>
+);
+
+/* the memory harness itself: beliefs pinned to evidence, gaps turned into questions */
+const CurveFigure = () => (
+  <figure className="nb-article__figure nb-anifig tilt2">
+    <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
+    <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
+    <svg
+      className="nb-ani"
+      viewBox="0 0 520 174"
+      role="img"
+      aria-label="The agent's preference ledger filling over episodes: each belief carries its evidence, and the unresolved row becomes the question the agent asks next"
+    >
+      <text x="16" y="24" fontFamily="Caveat, cursive" fontSize="18" style={{ fill: INK }}>
+        the agent's ledger
+      </text>
+      <rect x="14" y="36" width="350" height="124" rx="6" style={{ stroke: INK }} strokeWidth="2" fill="none" />
+      {/* row one: a belief with a receipt */}
+      <g className="nb-led__r1">
+        <text x="26" y="63" fontFamily="Caveat, cursive" fontSize="17" style={{ fill: INK }}>hates wool</text>
+        <text x="150" y="63" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>said so — ep 1</text>
+        <path d="M332 57 L338 63 L350 47" style={{ stroke: GREEN }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
+      </g>
+      <path d="M20 76 H358" style={{ stroke: MUTED }} strokeWidth="1" strokeDasharray="3 5" opacity="0.5" />
+      {/* row two: inferred from behavior, not words */}
+      <g className="nb-led__r2">
+        <text x="26" y="96" fontFamily="Caveat, cursive" fontSize="17" style={{ fill: INK }}>likes navy</text>
+        <text x="150" y="96" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>browsing — ep 2</text>
+        <path d="M332 90 L338 96 L350 80" style={{ stroke: GREEN }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
+      </g>
+      <path d="M20 109 H358" style={{ stroke: MUTED }} strokeWidth="1" strokeDasharray="3 5" opacity="0.5" />
+      {/* row three: a hole in the ledger */}
+      <g className="nb-led__r3">
+        <text x="26" y="129" fontFamily="Caveat, cursive" fontSize="17" style={{ fill: INK }}>budget</text>
+        <text className="nb-led__q" x="336" y="132" fontFamily="Caveat, cursive" fontSize="22" style={{ fill: RED }}>?</text>
+      </g>
+      {/* the gap becomes the next question */}
+      <g className="nb-led__ask">
+        <path d="M352 118 C 362 112, 368 108, 376 100" style={{ stroke: RED }} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeDasharray="4 4" />
+        <path d="M369 100 L377 99 L373 107" style={{ stroke: RED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+        <rect x="382" y="48" width="126" height="54" rx="10" style={{ stroke: BLUE }} strokeWidth="2" fill="none" />
+        <path d="M398 102 C 392 110, 388 114, 380 118" style={{ stroke: BLUE }} strokeWidth="2" fill="none" strokeLinecap="round" />
+        <text x="445" y="71" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: BLUE }}>&ldquo;what's your</text>
+        <text x="445" y="91" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: BLUE }}>budget?&rdquo;</text>
+      </g>
+      {/* and the answer gets filed, with its receipt */}
+      <g className="nb-led__res">
+        <text x="150" y="129" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: GREEN }}>&ldquo;under $120&rdquo; — ep 3</text>
+        <path d="M332 143 L338 149 L350 133" style={{ stroke: GREEN }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
+      </g>
+    </svg>
+    <figcaption>
+      the memory harness, which is what finally bent the learning curve: beliefs the agent can't
+      source get dropped, and the unresolved rows decide what it asks next episode
+    </figcaption>
+  </figure>
+);
+
+/* the isolating experiment: hand over the playbook vs. make them read the game tape */
+const CycleFigure = () => (
   <figure className="nb-article__figure nb-anifig tilt1">
     <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
     <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
@@ -88,236 +227,115 @@ const SeqFigure = () => (
       className="nb-ani"
       viewBox="0 0 520 200"
       role="img"
-      aria-label="Pass@K shown as independent attempts that mostly fail, versus Seq@K as a chain of attempts with feedback between them ending in success"
+      aria-label="Two conditions against the same rival: told the rival's strategy, the agent counters it and its win rate climbs; shown only the rival's moves, it fails to infer the strategy and the win rate stays flat"
     >
-      {/* ——— left: pass@k, independent rolls ——— */}
-      <text x="125" y="26" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="18" style={{ fill: INK }}>
-        pass@k: roll again
-      </text>
-      {[22, 76, 130, 184].map((x, i) => (
-        <g key={i} className="nb-seq__roll" style={{ animationDelay: `${i * 0.9}s` }}>
-          <rect x={x} y="70" width="40" height="40" rx="6" style={{ stroke: INK }} strokeWidth="2" fill="none" />
-          {i === 2 ? (
-            <path d={`M${x + 9} 90 L${x + 17} 99 L${x + 32} 79`} style={{ stroke: GREEN }} strokeWidth="2.6" fill="none" strokeLinecap="round" />
-          ) : (
-            <path d={`M${x + 11} 81 L${x + 29} 99 M${x + 29} 81 L${x + 11} 99`} style={{ stroke: RED }} strokeWidth="2.4" strokeLinecap="round" />
-          )}
-        </g>
-      ))}
-      <text x="125" y="140" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>
-        no attempt hears about the others
-      </text>
-      <text x="125" y="184" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: MUTED }}>
-        success = luck
-      </text>
+      <path d="M258 22 C 262 86, 258 140, 262 196" style={{ stroke: MUTED }} strokeWidth="1.4" fill="none" strokeDasharray="3 6" opacity="0.6" />
 
-      {/* divider */}
-      <path d="M258 36 C 262 80, 258 130, 262 172" style={{ stroke: MUTED }} strokeWidth="1.4" fill="none" strokeDasharray="3 6" opacity="0.6" />
-
-      {/* ——— right: seq@k, a chain with feedback ——— */}
-      <text x="395" y="26" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="18" style={{ fill: INK }}>
-        seq@k: try, learn, try again
-      </text>
-      <g className="nb-seq__s1">
-        <rect x="292" y="70" width="40" height="40" rx="6" style={{ stroke: INK }} strokeWidth="2" fill="none" />
-        <path d="M303 81 L321 99 M321 81 L303 99" style={{ stroke: RED }} strokeWidth="2.4" strokeLinecap="round" />
+      {/* ——— condition one: the playbook is handed over ——— */}
+      <g className="nb-rvi__setup">
+        <text x="130" y="28" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="18" style={{ fill: INK }}>
+          told the rival's plan
+        </text>
+        <rect x="40" y="44" width="180" height="40" rx="6" style={{ stroke: INK }} strokeWidth="2" fill="none" />
+        <path d="M206 44 L220 58 L206 58 Z" style={{ stroke: INK, fill: 'var(--nb-scrap)' }} strokeWidth="1.6" strokeLinejoin="round" />
+        <text x="130" y="70" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: INK }}>&ldquo;hoard cash, snipe late&rdquo;</text>
       </g>
-      <g className="nb-seq__a1">
-        <path d="M336 84 C 344 76, 354 76, 362 84" style={{ stroke: BLUE }} strokeWidth="2" fill="none" strokeLinecap="round" />
-        <path d="M357 79 L362 84 L356 87" style={{ stroke: BLUE }} strokeWidth="2" fill="none" strokeLinecap="round" />
-        <text x="349" y="132" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: BLUE }}>
-          &ldquo;wrong spot&rdquo;
+      <text className="nb-rvi__planL" x="130" y="112" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: BLUE }}>
+        &ldquo;then I'll bid early&rdquo;
+      </text>
+      <text x="30" y="136" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: MUTED }}>win rate</text>
+      <rect x="30" y="142" width="200" height="16" rx="3" style={{ stroke: INK }} strokeWidth="1.8" fill="none" />
+      <rect className="nb-rvi__barL" x="32" y="144" width="158" height="12" rx="2" style={{ fill: GREEN }} opacity="0.75" />
+      <text className="nb-rvi__vL" x="130" y="186" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="17" style={{ fill: GREEN }}>
+        beats it
+      </text>
+
+      {/* ——— condition two: only the game tape ——— */}
+      <g className="nb-rvi__setup">
+        <text x="390" y="28" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="18" style={{ fill: INK }}>
+          shown only its moves
+        </text>
+        <text x="390" y="68" textAnchor="middle" fontFamily="ui-monospace, 'SF Mono', Menlo, monospace" fontSize="14" style={{ fill: INK }}>
+          pass · pass · $3 · $61
         </text>
       </g>
-      <g className="nb-seq__s2">
-        <rect x="366" y="70" width="40" height="40" rx="6" style={{ stroke: INK }} strokeWidth="2" fill="none" />
-        <path d="M377 81 L395 99 M395 81 L377 99" style={{ stroke: RED }} strokeWidth="2.4" strokeLinecap="round" />
-      </g>
-      <g className="nb-seq__a2">
-        <path d="M410 84 C 418 76, 428 76, 436 84" style={{ stroke: BLUE }} strokeWidth="2" fill="none" strokeLinecap="round" />
-        <path d="M431 79 L436 84 L430 87" style={{ stroke: BLUE }} strokeWidth="2" fill="none" strokeLinecap="round" />
-        <text x="423" y="132" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: BLUE }}>
-          &ldquo;closer!&rdquo;
-        </text>
-      </g>
-      <g className="nb-seq__s3">
-        <rect x="440" y="70" width="40" height="40" rx="6" style={{ stroke: INK }} strokeWidth="2" fill="none" />
-        <path d="M449 90 L457 99 L472 79" style={{ stroke: GREEN }} strokeWidth="2.6" fill="none" strokeLinecap="round" />
-      </g>
-      <text x="395" y="184" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: MUTED }}>
-        success = learning
+      <text className="nb-rvi__planR" x="390" y="112" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: BLUE }}>
+        &ldquo;&hellip;random?&rdquo;
+      </text>
+      <rect x="310" y="142" width="200" height="16" rx="3" style={{ stroke: INK }} strokeWidth="1.8" fill="none" />
+      <rect className="nb-rvi__barR" x="312" y="144" width="46" height="12" rx="2" style={{ fill: RED }} opacity="0.75" />
+      <text className="nb-rvi__vR" x="390" y="186" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="17" style={{ fill: RED }}>
+        can't use it
       </text>
     </svg>
     <figcaption>
-      the whole argument: resampling measures how often you get lucky; sequential attempts with
-      feedback measure whether you improve
+      the experiment that isolates the bottleneck: same rival, same game, and the only difference
+      is whether the agent gets the strategy or has to read it off the game tape
     </figcaption>
   </figure>
 );
 
-/* the BELA fight, as a chart: the flat line vs. the line we bent */
-const CurveFigure = () => (
-  <figure className="nb-article__figure nb-anifig tilt2">
-    <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
-    <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
-    <svg
-      className="nb-ani"
-      viewBox="0 0 520 216"
-      role="img"
-      aria-label="A hand-drawn chart of recommendation quality over episodes: a flat line for agents without memory, a rising curve with the memory harness"
-    >
-      {/* axes */}
-      <path d="M60 164 C 190 162, 330 166, 482 163" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
-      <path d="M61 164 C 59 120, 62 72, 60 30" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
-      <path d="M54 38 L60 28 L66 38" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
-      <path d="M472 157 L482 163 L472 169" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
-      <text x="482" y="206" textAnchor="end" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: MUTED }}>
-        episodes with the same customer →
-      </text>
-      <text x="30" y="100" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: MUTED }} transform="rotate(-90 30 100)" textAnchor="middle">
-        rec quality
-      </text>
-      {/* episode ticks */}
-      {[120, 200, 280, 360, 440].map((x, i) => (
-        <g key={i}>
-          <path d={`M${x} 160 V168`} style={{ stroke: MUTED }} strokeWidth="1.6" strokeLinecap="round" />
-          <text x={x} y="184" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: MUTED }}>
-            ep{i + 1}
-          </text>
-        </g>
-      ))}
-      {/* flat line: frontier models, no memory */}
-      <path
-        className="nb-curve__flat"
-        pathLength="1"
-        d="M84 122 C 150 117, 230 126, 310 120 S 430 124, 462 120"
-        style={{ stroke: RED }} strokeWidth="2.4" fill="none" strokeLinecap="round"
-      />
-      <text className="nb-curve__flatlabel" x="438" y="108" textAnchor="end" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: RED }}>
-        no memory: episode 10 ≈ episode 1
-      </text>
-      {/* the bent line: with the memory harness */}
-      <path
-        className="nb-curve__rise"
-        pathLength="1"
-        d="M84 124 C 150 122, 200 110, 258 92 S 380 56, 462 44"
-        style={{ stroke: BLUE }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
-      <text className="nb-curve__riselabel" x="250" y="52" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: BLUE }}>
-        with the memory harness
-      </text>
-    </svg>
-    <figcaption>
-      months of work, one picture: the red line is where every frontier model started. the blue
-      one is the point.
-    </figcaption>
-  </figure>
-);
-
-/* no best strategy — spend beats save beats snipe beats spend */
-const CycleFigure = () => (
-  <figure className="nb-article__figure nb-anifig tilt1">
-    <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
-    <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
-    <svg
-      className="nb-ani"
-      viewBox="0 0 520 208"
-      role="img"
-      aria-label="Three fantasy-draft strategies arranged in a circle, each beating the next: spend beats save, save beats snipe, snipe beats spend"
-    >
-      {/* the three strategies */}
-      <circle cx="260" cy="48" r="30" style={{ stroke: INK }} strokeWidth="2" fill="none" />
-      <text x="260" y="54" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="18" style={{ fill: INK }}>spend</text>
-      <circle cx="150" cy="156" r="30" style={{ stroke: INK }} strokeWidth="2" fill="none" />
-      <text x="150" y="162" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="18" style={{ fill: INK }}>save</text>
-      <circle cx="370" cy="156" r="30" style={{ stroke: INK }} strokeWidth="2" fill="none" />
-      <text x="370" y="162" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="18" style={{ fill: INK }}>snipe</text>
-      {/* the cycle: each arrow takes its turn glowing */}
-      <g className="nb-cycle__arrow" style={{ animationDelay: '0s' }}>
-        <path d="M232 66 C 204 90, 182 112, 166 132" style={{ stroke: RED }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
-        <path d="M166 120 L164 134 L177 130" style={{ stroke: RED }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
-        <text x="178" y="92" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: RED }}>beats</text>
-      </g>
-      <g className="nb-cycle__arrow" style={{ animationDelay: '2s' }}>
-        <path d="M184 166 C 240 184, 290 184, 336 166" style={{ stroke: RED }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
-        <path d="M324 163 L338 165 L330 176" style={{ stroke: RED }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
-        <text x="244" y="200" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: RED }}>beats</text>
-      </g>
-      <g className="nb-cycle__arrow" style={{ animationDelay: '4s' }}>
-        <path d="M354 132 C 338 112, 316 90, 288 66" style={{ stroke: RED }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
-        <path d="M300 66 L286 64 L292 77" style={{ stroke: RED }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
-        <text x="324" y="92" textAnchor="start" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: RED }}>beats</text>
-      </g>
-      <text x="260" y="130" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: MUTED }}>
-        no best strategy —
-      </text>
-      <text x="260" y="150" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: MUTED }}>
-        only best responses
-      </text>
-    </svg>
-    <figcaption>
-      rock–paper–scissors, but with salary caps: win rates chase each other in a circle, so you
-      have to read the rival in front of you
-    </figcaption>
-  </figure>
-);
-
-/* a sentence of code squeezed into one concept — and what leaks out */
+/* the fidelity cliff: round-trips survive at statement length and die at program length */
 const LcmFigure = () => (
   <figure className="nb-article__figure nb-anifig tilt2">
     <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
     <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
     <svg
       className="nb-ani"
-      viewBox="0 0 520 170"
+      viewBox="0 30 520 210"
       role="img"
-      aria-label="A line of code is compressed into a single concept embedding and decoded back, losing the colon that makes it run"
+      aria-label="Three pieces of code of increasing length are encoded into one vector each and decoded back: the short one survives, the medium one loses its colon, the long one comes back with multiple errors"
     >
-      {/* the source */}
-      <text x="16" y="66" fontFamily="ui-monospace, 'SF Mono', Menlo, monospace" fontSize="15" style={{ fill: INK }}>
-        for i in range(n):
-      </text>
-      <text x="80" y="96" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>
-        one sentence of code
-      </text>
-      {/* squeeze lines */}
-      <path
-        className="nb-lcm__squeeze"
-        d="M172 48 C 186 52, 196 56, 204 60 M172 62 C 184 62, 194 62, 202 62 M172 76 C 186 72, 196 68, 204 64"
-        style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeDasharray="3 4"
-      />
-      {/* the concept */}
-      <circle className="nb-lcm__concept" cx="238" cy="62" r="24" style={{ stroke: RED }} strokeWidth="2.2" fill="none" />
-      <text x="238" y="67" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: RED }}>
-        1 vector
-      </text>
-      {/* decode arrow */}
-      <g className="nb-lcm__decode">
-        <path d="M268 62 C 280 62, 290 62, 300 62" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
-        <path d="M294 56 L301 62 L294 68" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
-        {/* the decoded text, colon missing */}
-        <text x="312" y="66" fontFamily="ui-monospace, 'SF Mono', Menlo, monospace" fontSize="15" style={{ fill: INK }}>
-          for i in range(n)
-        </text>
-        <text x="390" y="96" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>
-          decoded back
-        </text>
+      {/* row one: a statement survives */}
+      <text x="16" y="62" fontFamily="ui-monospace, 'SF Mono', Menlo, monospace" fontSize="14" style={{ fill: INK }}>x += 1</text>
+      <path d="M160 58 H 182" style={{ stroke: MUTED }} strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="204" cy="58" r="15" style={{ stroke: RED }} strokeWidth="2" fill="none" />
+      <text x="204" y="63" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: RED }}>vec</text>
+      <path d="M222 58 H 248 M242 52 L249 58 L242 64" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+      <g className="nb-lcm2__r1">
+        <text x="260" y="62" fontFamily="ui-monospace, 'SF Mono', Menlo, monospace" fontSize="14" style={{ fill: INK }}>x += 1</text>
+        <path d="M424 56 L430 62 L442 46" style={{ stroke: GREEN }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
+        <text x="450" y="62" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: GREEN }}>runs</text>
       </g>
-      {/* the leak */}
-      <g className="nb-lcm__leak">
-        <ellipse cx="470" cy="60" rx="15" ry="18" style={{ stroke: RED }} strokeWidth="2" fill="none" transform="rotate(-8 470 60)" />
-        <path d="M466 112 C 468 102, 468 92, 468 80" style={{ stroke: RED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
-        <path d="M463 90 L468 79 L473 90" style={{ stroke: RED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
-        <text x="462" y="132" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: RED }}>
-          the colon! it ate
-        </text>
-        <text x="462" y="150" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: RED }}>
-          the colon!
-        </text>
+
+      {/* row two: a sentence loses its colon */}
+      <text x="16" y="112" fontFamily="ui-monospace, 'SF Mono', Menlo, monospace" fontSize="14" style={{ fill: INK }}>for i in range(n):</text>
+      <path d="M160 108 H 182" style={{ stroke: MUTED }} strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="204" cy="108" r="15" style={{ stroke: RED }} strokeWidth="2" fill="none" />
+      <text x="204" y="113" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: RED }}>vec</text>
+      <path d="M222 108 H 248 M242 102 L249 108 L242 114" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+      <g className="nb-lcm2__r2">
+        <text x="260" y="112" fontFamily="ui-monospace, 'SF Mono', Menlo, monospace" fontSize="14" style={{ fill: INK }}>for i in range(n)</text>
+        <path d="M424 102 L438 116 M438 102 L424 116" style={{ stroke: RED }} strokeWidth="2.2" strokeLinecap="round" />
+        <text x="450" y="112" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: RED }}>breaks</text>
+      </g>
+      <g className="nb-lcm2__m2">
+        <text x="396" y="130" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: RED }}>^ colon gone</text>
+        <text x="260" y="148" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: GREEN }}>decoder fine-tune fixes this</text>
+      </g>
+
+      {/* row three: a program comes back wrong twice over */}
+      <text x="16" y="192" fontFamily="ui-monospace, 'SF Mono', Menlo, monospace" fontSize="12" style={{ fill: INK }}>def f(xs):</text>
+      <text x="16" y="208" fontFamily="ui-monospace, 'SF Mono', Menlo, monospace" fontSize="12" style={{ fill: INK }}>&nbsp;&nbsp;return sum(xs)</text>
+      <path d="M160 198 H 182" style={{ stroke: MUTED }} strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="204" cy="198" r="15" style={{ stroke: RED }} strokeWidth="2" fill="none" />
+      <text x="204" y="203" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: RED }}>vec</text>
+      <path d="M222 198 H 248 M242 192 L249 198 L242 204" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+      <g className="nb-lcm2__r3">
+        <text x="260" y="192" fontFamily="ui-monospace, 'SF Mono', Menlo, monospace" fontSize="12" style={{ fill: INK }}>def f(xs)</text>
+        <text x="260" y="208" fontFamily="ui-monospace, 'SF Mono', Menlo, monospace" fontSize="12" style={{ fill: INK }}>&nbsp;&nbsp;return sum(x)</text>
+        <path d="M424 192 L438 206 M438 192 L424 206" style={{ stroke: RED }} strokeWidth="2.2" strokeLinecap="round" />
+        <text x="450" y="196" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: RED }}>still</text>
+        <text x="450" y="212" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: RED }}>breaks</text>
+      </g>
+      <g className="nb-lcm2__m3">
+        <text x="260" y="228" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: RED }}>colon gone · xs &rarr; x</text>
       </g>
     </svg>
     <figcaption>
-      eighteen characters in, seventeen out — and the missing one is the one python refuses to
-      live without
+      the fidelity cliff, measured: abstraction holds at statement length and leaks at program
+      length, and decoder-only fine-tuning moved the cliff without flattening it — hence the
+      current experiment, tuning encoder and decoder together
     </figcaption>
   </figure>
 );
@@ -325,78 +343,201 @@ const LcmFigure = () => (
 /* ————————————————— chapter two's sketch ————————————————— */
 
 const SEQUENCE = 'ATGCGATTACGCATGA'.split('');
-/* which of the 14 dictionary features fire, and when in the loop */
-const FIRING = { 2: '0s', 5: '-2.2s', 9: '-4.1s', 12: '-5.7s' };
+/* which features carry meaning, which are just echoes */
+const DICT = [
+  {}, {}, { cls: 'nb-sae__fx', label: 'exon!' }, { cls: 'nb-sae__twin' }, { cls: 'nb-sae__twin' },
+  {}, { cls: 'nb-sae__fi', label: 'intron!' }, {}, {}, { cls: 'nb-sae__fs', label: 'splice!' }, {}, {},
+];
 
-/* the whole idea, animated: a window slides along the genome,
-   and a few features in the dictionary wake up */
+/* the dream and the fight, on one napkin: features that mean biology — and the twins that don't */
 const SaeFigure = () => (
   <figure className="nb-article__figure nb-saefig tilt1">
     <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
     <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
     <svg
       className="nb-sae"
-      viewBox="0 0 440 150"
+      viewBox="0 0 440 198"
       role="img"
-      aria-label="A window scans along a DNA sequence while a few of many dictionary features light up"
+      aria-label="A window scans a DNA sequence annotated with exon and intron segments; dictionary features named exon, intron and splice fire as the window crosses each region, while two collapsed features fire identically"
     >
-      {/* the feature dictionary */}
-      <text x="12" y="20" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: MUTED }}>
+      <text x="12" y="16" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: MUTED }}>
         the feature dictionary
       </text>
-      <text x="428" y="20" textAnchor="end" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>
-        (thousands of these)
+      <text x="428" y="16" textAnchor="end" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: MUTED }}>
+        (thousands)
       </text>
-      {Array.from({ length: 14 }, (_, i) => {
-        const x = 30 + i * 28;
-        const delay = FIRING[i];
+      {DICT.map((f, i) => {
+        const x = 30 + i * 32;
         return (
           <g key={i}>
             <circle
-              cx={x} cy="42" r="7"
-              style={{ stroke: delay ? RED : MUTED }}
-              strokeWidth="1.8" fill="none" opacity={delay ? 1 : 0.45}
+              cx={x} cy="44" r="7"
+              style={{ stroke: f.cls ? RED : MUTED }}
+              strokeWidth="1.8" fill="none" opacity={f.cls ? 1 : 0.4}
             />
-            {delay && (
-              <circle
-                className="nb-sae__fire" cx={x} cy="42" r="5.2"
-                style={{ fill: RED, animationDelay: delay }}
-              />
+            {f.cls && <circle className={f.cls} cx={x} cy="44" r="5.2" style={{ fill: RED }} />}
+            {f.label && (
+              <text className={f.cls} x={x} y="26" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: RED }}>
+                {f.label}
+              </text>
             )}
           </g>
         );
       })}
-      {/* faint wires from sequence to dictionary */}
-      <path
-        d="M86 100 C 86 80, 86 64, 86 52 M170 100 C 220 78, 262 64, 282 52 M310 100 C 326 82, 342 66, 366 52"
-        style={{ stroke: BLUE }} strokeWidth="1.4" fill="none" strokeDasharray="2 5" opacity="0.4"
-      />
-      {/* the genome itself */}
+      {/* the collapse: two features that learned the same thing */}
+      <ellipse cx="142" cy="44" rx="42" ry="15" style={{ stroke: RED }} strokeWidth="1.6" fill="none" strokeDasharray="4 4" opacity="0.8" />
+      <text x="142" y="74" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: RED }}>
+        twins — collapsed
+      </text>
+      {/* the genome, with its anatomy pencilled underneath */}
       {SEQUENCE.map((base, i) => (
         <text
-          key={i} x={22 + i * 26} y="122" textAnchor="middle"
+          key={i} x={22 + i * 26} y="140" textAnchor="middle"
           fontFamily="ui-monospace, 'SF Mono', Menlo, monospace" fontSize="17"
           style={{ fill: INK }} opacity="0.8"
         >
           {base}
         </text>
       ))}
+      <path d="M16 156 C 60 154, 110 154, 154 156" style={{ stroke: BLUE }} strokeWidth="2" fill="none" strokeLinecap="round" />
+      <path d="M168 156 C 206 154, 248 154, 288 156" style={{ stroke: MUTED }} strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="5 4" />
+      <path d="M300 156 C 340 154, 380 154, 420 156" style={{ stroke: BLUE }} strokeWidth="2" fill="none" strokeLinecap="round" />
+      <text x="85" y="174" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: BLUE }}>exon</text>
+      <text x="228" y="174" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: MUTED }}>intron</text>
+      <text x="360" y="174" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: BLUE }}>exon</text>
       {/* the model's reading window, sliding along */}
       <rect
         className="nb-sae__win"
-        x="8" y="102" width="78" height="28" rx="6"
+        x="8" y="120" width="78" height="28" rx="6"
         style={{ stroke: BLUE, fill: BLUE }}
         strokeWidth="1.8" fillOpacity="0.08" strokeDasharray="6 4"
       />
-      <text x="12" y="146" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>
+      <text x="12" y="192" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: MUTED }}>
         the model, reading
       </text>
     </svg>
     <figcaption>
-      the whole pitch on one napkin: as the model reads, most features stay dark and a few
-      light up — the &ldquo;sparse&rdquo; is the point
+      the dream and the fight on one napkin: as the window crosses exon, splice junction, intron,
+      a different <em>nameable</em> feature should fire — and the circled twins are the failure
+      mode we fought, two dictionary entries that collapsed into the same concept
     </figcaption>
   </figure>
+);
+
+/* ————————————————— chapter one's sketch ————————————————— */
+
+/* why UWB: GPS can't tell curb from crosswalk; four anchors and least-squares can */
+const UwbFigure = () => (
+  <figure className="nb-article__figure nb-anifig tilt2">
+    <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
+    <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
+    <svg
+      className="nb-ani"
+      viewBox="0 0 520 224"
+      role="img"
+      aria-label="GPS places a pedestrian inside a five-meter blob that covers both sidewalk and road; UWB arcs from four anchors intersect at the pedestrian's exact position"
+    >
+      <defs>
+        <clipPath id="uwbclip">
+          <rect x="268" y="32" width="248" height="166" />
+        </clipPath>
+      </defs>
+      <path d="M258 24 C 262 94, 258 160, 262 208" style={{ stroke: MUTED }} strokeWidth="1.4" fill="none" strokeDasharray="3 6" opacity="0.6" />
+
+      {/* ——— gps: a shrug the size of a lane ——— */}
+      <text x="130" y="26" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="17" style={{ fill: INK }}>
+        gps: &plusmn;5 meters
+      </text>
+      <path d="M20 170 H126 M126 170 V176 M126 176 H240" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
+      <text x="70" y="192" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: MUTED }}>sidewalk</text>
+      <text x="185" y="196" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: MUTED }}>road</text>
+      <circle cx="118" cy="128" r="6" style={{ stroke: INK }} strokeWidth="2" fill="none" />
+      <path d="M118 134 V156 M118 156 L112 170 M118 156 L124 170 M118 140 L110 148 M118 140 L126 148" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
+      <ellipse className="nb-uwb__blob" cx="130" cy="136" rx="88" ry="46" style={{ stroke: RED }} strokeWidth="2" fill="none" strokeDasharray="7 6" />
+      <text x="130" y="56" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: RED }}>
+        &ldquo;you're somewhere in here, probably&rdquo;
+      </text>
+
+      {/* ——— uwb: four anchors, one answer ——— */}
+      <text x="390" y="26" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="17" style={{ fill: INK }}>
+        uwb: &plusmn;10 centimeters
+      </text>
+      <path d="M280 170 H396 M396 170 V176 M396 176 H500" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
+      <text x="340" y="192" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: MUTED }}>sidewalk</text>
+      <text x="455" y="196" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: MUTED }}>road</text>
+      <circle cx="388" cy="128" r="6" style={{ stroke: INK }} strokeWidth="2" fill="none" />
+      <path d="M388 134 V156 M388 156 L382 170 M388 156 L394 170 M388 140 L380 148 M388 140 L396 148" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
+      {[[297, 67], [483, 67], [297, 155], [483, 155]].map(([ax, ay], i) => (
+        <rect key={i} x={ax - 5} y={ay - 5} width="10" height="10" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" transform={`rotate(${i % 2 ? -6 : 7} ${ax} ${ay})`} />
+      ))}
+      <g clipPath="url(#uwbclip)">
+        {[[297, 67, 110], [483, 67, 113], [297, 155, 95], [483, 155, 99]].map(([ax, ay, r], i) => (
+          <circle
+            key={i} className={`nb-uwb__arc nb-uwb__arc--${i + 1}`}
+            cx={ax} cy={ay} r={r}
+            style={{ stroke: BLUE }} strokeWidth="1.6" fill="none" strokeDasharray="5 6"
+          />
+        ))}
+      </g>
+      <circle className="nb-uwb__dot" cx="388" cy="128" r="4" style={{ fill: RED }} />
+      <circle className="nb-uwb__ping" cx="388" cy="128" r="7" style={{ stroke: RED }} strokeWidth="1.8" fill="none" />
+      <text className="nb-uwb__say" x="388" y="48" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: BLUE }}>
+        &ldquo;right there.&rdquo;
+      </text>
+
+      <text x="260" y="218" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>
+        a warning that can't tell curb from crosswalk isn't a warning
+      </text>
+    </svg>
+    <figcaption>
+      the whole case for UWB in one sketch: the danger zone is meters wide, so a &plusmn;5m fix
+      answers the only question that matters — which side of the curb? — with a shrug; four
+      anchors and least-squares answer it to a hand's width
+    </figcaption>
+  </figure>
+);
+
+/* ————————————————— the page that isn't ready ————————————————— */
+
+export const WetInk = ({ num }) => (
+  <section className="nb-chapter nb-wet">
+    <div className="nb-chapter__head">
+      <span className="nb-chapter__num">{num}</span>
+      <h2 className="nb-chapter__title">careful — this page is still wet</h2>
+    </div>
+    <svg className="nb-wet__art" viewBox="0 0 520 200" aria-hidden="true">
+      <defs>
+        <filter id="wetblur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.6" />
+        </filter>
+      </defs>
+      {/* puddles of ink that never set */}
+      <path
+        className="nb-wet__blob"
+        d="M62 78 C 88 44, 152 48, 174 78 C 196 108, 164 136, 120 134 C 78 132, 40 108, 62 78 Z"
+        style={{ fill: INK }} opacity="0.75"
+      />
+      <ellipse className="nb-wet__sheen" cx="104" cy="82" rx="26" ry="10" style={{ fill: 'var(--nb-paper)' }} opacity="0.25" transform="rotate(-14 104 82)" />
+      <path
+        className="nb-wet__blob nb-wet__blob--2"
+        d="M330 110 C 346 86, 386 88, 398 110 C 410 132, 382 148, 354 142 C 330 137, 318 126, 330 110 Z"
+        style={{ fill: INK }} opacity="0.6"
+      />
+      <path className="nb-wet__blob nb-wet__blob--3" d="M438 64 C 448 52, 468 54, 472 66 C 476 78, 462 86, 450 82 C 438 78, 432 72, 438 64 Z" style={{ fill: INK }} opacity="0.5" />
+      {/* what was going to be written here, already smudging */}
+      <text x="258" y="66" fontFamily="Caveat, cursive" fontSize="26" style={{ fill: INK }} opacity="0.55" filter="url(#wetblur)" transform="rotate(-2 258 66)">
+        it was going to say&hellip;
+      </text>
+      {/* drips */}
+      <path d="M150 134 C 152 150, 150 162, 152 172" style={{ stroke: INK }} strokeWidth="2.4" fill="none" strokeLinecap="round" opacity="0.6" />
+      <circle className="nb-wet__drip" cx="152" cy="178" r="4" style={{ fill: INK }} opacity="0.6" />
+      <path d="M382 146 C 383 158, 382 164, 383 170" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.5" />
+      <circle className="nb-wet__drip nb-wet__drip--2" cx="383" cy="176" r="3.2" style={{ fill: INK }} opacity="0.5" />
+    </svg>
+    <p className="nb-wet__msg script">
+      the ink hasn't dried yet. touch it now and it'll smudge — come back later!
+    </p>
+  </section>
 );
 
 /* ————————————————— the notebook itself ————————————————— */
@@ -406,6 +547,7 @@ const BOOKMARKS = [
   { id: 'crosswalks', label: 'crosswalks', color: 'var(--nb-green)' },
   { id: 'genomes', label: 'genomes', color: 'var(--nb-blue)' },
   { id: 'agents', label: 'agents', color: 'var(--nb-red)' },
+  { id: 'next', label: 'ch. 4', color: 'var(--nb-muted)', wet: true },
 ];
 
 export function Notebook() {
@@ -435,7 +577,7 @@ export function Notebook() {
               type="button"
               role="tab"
               aria-selected={chapter === b.id}
-              className={`nb-bmk${chapter === b.id ? ' nb-bmk--on' : ''}`}
+              className={`nb-bmk${chapter === b.id ? ' nb-bmk--on' : ''}${b.wet ? ' nb-bmk--wet' : ''}`}
               style={{ '--bmk': b.color }}
               onClick={() => setChapter(b.id)}
             >
@@ -445,6 +587,7 @@ export function Notebook() {
         </div>
 
         <div className="nb-book__page" key={chapter}>
+          {chapter === 'next' && <WetInk num="chapter four · not yet" />}
           {chapter === 'agents' && (
             <section className="nb-chapter">
               <div className="nb-chapter__head">
@@ -719,6 +862,8 @@ export function Notebook() {
                   triangulated each pedestrian's exact position with a least-squares algorithm.
                 </li>
               </ul>
+
+              <UwbFigure />
 
               <div className="nb-article__footnote">
                 <p id="footnote1">

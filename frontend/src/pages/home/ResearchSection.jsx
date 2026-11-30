@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BrowserDoodle, SeqDoodle, LcmDoodle, BookDoodle } from '../../components/doodles/Doodles';
+import { BrowserDoodle, SeqDoodle, LcmDoodle, PaddlePeakDoodle } from '../../components/doodles/Doodles';
 
 /* not a mirror of the research page — the two freshest papers,
    plus the other things currently eating my evenings */
@@ -36,13 +36,13 @@ const entries = [
     boxClass: 'hand tilt2',
   },
   {
-    tag: 'passion project',
-    title: 'Black and White: re-editing my high-school novel',
+    tag: 'irl',
+    title: 'Senior year at Columbia',
     description:
-      'Teenage me wrote a novel about an underground town where innovation is banned. Present me is typesetting it into this site and re-editing it chapter by chapter, as a long-overdue apology to him.',
-    to: '/novel',
-    linkLabel: '→ start reading',
-    doodle: <BookDoodle />,
+      'The last lap of the degree — coursework, research, and PhD applications — chased with a healthy rotation of table tennis, pickleball, and hiking. The rallies and the ridgelines are load-bearing.',
+    to: '/travels',
+    linkLabel: '→ where the wandering goes',
+    doodle: <PaddlePeakDoodle />,
     boxClass: 'hand2 tilt1',
   },
 ];

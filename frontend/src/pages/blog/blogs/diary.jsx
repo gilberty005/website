@@ -10,6 +10,7 @@ import pokemon5 from "./../../../assets/pokemon5.png";
 import pokemon6 from "./../../../assets/pokemon6.png";
 import "./carousel.css";
 import "../../projects/project_details/notebook.css";
+import { WetInk } from "../../projects/project_details/notebook.jsx";
 
 const slides = [
   { img: pokemon3, alt: "SSP Craze", caption: "At SSP, Kenna somehow pulled the alt art out of his first ETB, July 2022" },
@@ -22,6 +23,7 @@ const slides = [
 
 const BOOKMARKS = [
   { id: 'pokemon', label: 'pokémon', color: 'var(--nb-red)' },
+  { id: 'next', label: 'entry 2', color: 'var(--nb-muted)', wet: true },
 ];
 
 export function Diary() {
@@ -50,7 +52,7 @@ export function Diary() {
               type="button"
               role="tab"
               aria-selected={chapter === b.id}
-              className={`nb-bmk${chapter === b.id ? ' nb-bmk--on' : ''}`}
+              className={`nb-bmk${chapter === b.id ? ' nb-bmk--on' : ''}${b.wet ? ' nb-bmk--wet' : ''}`}
               style={{ '--bmk': b.color }}
               onClick={() => setChapter(b.id)}
             >
@@ -60,6 +62,7 @@ export function Diary() {
         </div>
 
         <div className="nb-book__page" key={chapter}>
+          {chapter === 'next' && <WetInk num="entry two · not yet" />}
           {chapter === 'pokemon' && (
             <section className="nb-chapter">
               <div className="nb-chapter__head">
@@ -70,9 +73,7 @@ export function Diary() {
                 </span>
               </div>
 
-              <div className="nb-carousel hand tilt1">
-                <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
-                <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
+              <div className="nb-carousel">
                 <Carousel showThumbs={false} autoPlay infiniteLoop showStatus={false}>
                   {slides.map((slide) => (
                     <div key={slide.alt}>

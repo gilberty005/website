@@ -99,14 +99,31 @@ const SpaceStage = ({ stage }) => {
       {stage === 1 && (
         <>
           <circle cx="500" cy="260" r="185" fill="none" stroke={ink} strokeWidth="3" />
-          <path d="M 420 160 C 460 140, 500 150, 505 180 C 510 205, 470 215, 445 205 C 415 195, 400 175, 420 160 Z" fill="none" stroke={ink} strokeWidth="2" />
-          <path d="M 520 230 C 560 215, 600 235, 590 275 C 580 310, 540 320, 520 295 C 505 275, 500 245, 520 230 Z" fill="none" stroke={ink} strokeWidth="2" />
-          <path d="M 430 290 C 455 280, 475 295, 465 330 C 458 355, 430 360, 420 335 C 412 315, 415 298, 430 290 Z" fill="none" stroke={ink} strokeWidth="2" />
-          <path d="M 330 230 C 390 200, 610 200, 670 230" fill="none" stroke={blue} strokeWidth="1.5" strokeDasharray="5 6" opacity="0.6" />
-          <path d="M 330 300 C 390 330, 610 330, 670 300" fill="none" stroke={blue} strokeWidth="1.5" strokeDasharray="5 6" opacity="0.6" />
-          <circle cx="545" cy="252" r="4" fill={red} />
-          <text x="600" y="150" style={label}>my pins (all of them)</text>
-          <path d="M 598 158 C 575 180, 560 215, 550 243" fill="none" stroke={muted} strokeWidth="1.5" strokeDasharray="3 4" />
+          {/* a hint of sphere: two meridians and a lazy equator */}
+          <path d="M 500 76 C 428 134, 428 386, 500 444 M 500 76 C 572 134, 572 386, 500 444"
+            fill="none" stroke={blue} strokeWidth="1.3" strokeDasharray="5 7" opacity="0.45" />
+          <path d="M 318 278 C 400 296, 600 296, 682 278" fill="none" stroke={blue} strokeWidth="1.3" strokeDasharray="5 7" opacity="0.45" />
+          {/* the atlantic side of home: north america… */}
+          <path d="M 378 152 C 398 128, 442 118, 468 130 C 488 120, 510 126, 506 142 C 522 150, 518 166, 502 172 C 508 186, 498 206, 483 212 C 474 227, 458 233, 452 220 C 432 227, 415 216, 410 200 C 395 190, 378 172, 378 152 Z"
+            fill="none" stroke={ink} strokeWidth="2.2" strokeLinejoin="round" />
+          {/* …south america tapering away… */}
+          <path d="M 468 246 C 490 238, 512 248, 506 274 C 500 304, 486 334, 470 348 C 459 334, 451 302, 455 276 C 458 258, 461 250, 468 246 Z"
+            fill="none" stroke={ink} strokeWidth="2.2" strokeLinejoin="round" />
+          {/* …greenland, iceland-adjacent… */}
+          <path d="M 494 100 C 510 90, 530 95, 527 110 C 524 122, 506 127, 495 119 C 489 112, 489 106, 494 100 Z"
+            fill="none" stroke={ink} strokeWidth="2" strokeLinejoin="round" />
+          {/* …europe squeezed on the horizon… */}
+          <path d="M 560 142 C 574 130, 596 132, 602 146 C 596 157, 580 164, 566 159 C 558 152, 556 148, 560 142 Z"
+            fill="none" stroke={ink} strokeWidth="2" strokeLinejoin="round" />
+          {/* …and africa with the proper bulge */}
+          <path d="M 558 182 C 584 170, 616 176, 632 196 C 646 216, 642 240, 626 256 C 620 282, 606 312, 590 322 C 577 306, 569 280, 572 256 C 560 240, 549 216, 552 200 C 554 190, 555 186, 558 182 Z"
+            fill="none" stroke={ink} strokeWidth="2.2" strokeLinejoin="round" />
+          {/* antarctica, peeking */}
+          <path d="M 424 422 C 462 434, 538 434, 576 422" fill="none" stroke={ink} strokeWidth="1.8" opacity="0.5" strokeLinecap="round" />
+          {/* the pin, holding down new york */}
+          <circle cx="486" cy="196" r="4.5" fill={red} />
+          <text x="596" y="128" style={label}>my pins (all of them)</text>
+          <path d="M 596 136 C 556 152, 516 176, 494 192" fill="none" stroke={muted} strokeWidth="1.5" strokeDasharray="3 4" />
         </>
       )}
       {stage === 2 && (

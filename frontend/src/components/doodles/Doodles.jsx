@@ -35,26 +35,29 @@ export const DnaDoodle = () => (
 );
 
 export const LoopDoodle = () => (
-  <svg width="120" height="86" viewBox="0 0 120 86" aria-hidden="true">
-    <ellipse cx="30" cy="43" rx="22" ry="16" style={{ stroke: INK }} strokeWidth="2" fill="none" />
-    <ellipse cx="90" cy="43" rx="22" ry="16" style={{ stroke: INK }} strokeWidth="2" fill="none" />
-    <path d="M50 30 C 60 18, 72 18, 70 28" style={{ stroke: RED }} strokeWidth="2" fill="none" strokeLinecap="round" />
-    <path d="M66 20 L71 28 L62 29" style={{ stroke: RED }} strokeWidth="2" fill="none" strokeLinecap="round" />
-    <path d="M70 58 C 60 70, 48 70, 50 58" style={{ stroke: RED }} strokeWidth="2" fill="none" strokeLinecap="round" />
-    <path d="M54 66 L49 57 L58 57" style={{ stroke: RED }} strokeWidth="2" fill="none" strokeLinecap="round" />
-    <text x="30" y="47" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="17" style={{ fill: INK }}>agent</text>
-    <text x="90" y="47" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="17" style={{ fill: INK }}>world</text>
-    <text x="60" y="12" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>try</text>
-    <text x="60" y="84" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>learn</text>
+  <svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true">
+    {/* two blobs drawn in one shaky pass each */}
+    <path d="M10 44 C 9 32, 20 25, 32 25 C 45 25, 54 32, 53 44 C 52 55, 43 62, 31 62 C 19 62, 11 55, 10 44 Z" style={{ stroke: INK }} strokeWidth="2.2" fill="none" transform="rotate(-2 31 44)" />
+    <path d="M67 44 C 66 32, 77 25, 89 25 C 102 25, 111 32, 110 44 C 109 55, 100 62, 88 62 C 76 62, 68 55, 67 44 Z" style={{ stroke: INK }} strokeWidth="2.2" fill="none" transform="rotate(2 88 44)" />
+    <text x="31" y="49" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: INK }}>agent</text>
+    <text x="88" y="49" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: INK }}>world</text>
+    <path d="M46 24 C 54 12, 68 12, 75 22" style={{ stroke: RED }} strokeWidth="2.2" fill="none" strokeLinecap="round" />
+    <path d="M70 15 L76 22 L68 25" style={{ stroke: RED }} strokeWidth="2.2" fill="none" strokeLinecap="round" />
+    <path d="M74 64 C 66 76, 52 76, 45 66" style={{ stroke: RED }} strokeWidth="2.2" fill="none" strokeLinecap="round" />
+    <path d="M50 73 L44 66 L52 63" style={{ stroke: RED }} strokeWidth="2.2" fill="none" strokeLinecap="round" />
+    <text x="60" y="88" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: MUTED }}>live it, learn it</text>
   </svg>
 );
 
 export const HockeyDoodle = () => (
-  <svg width="100" height="90" viewBox="0 0 100 90" aria-hidden="true">
-    <path d="M22 8 C 26 40, 30 58, 44 70 L 70 78 C 78 80, 80 72, 73 69 L 50 62" style={{ stroke: INK }} strokeWidth="2.2" fill="none" strokeLinecap="round" />
-    <circle cx="84" cy="62" r="5" style={{ stroke: RED }} strokeWidth="2" fill="none" />
-    <path d="M60 24 C 70 18, 78 22, 76 32" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" strokeDasharray="3 4" />
-    <text x="58" y="14" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>?</text>
+  <svg width="110" height="92" viewBox="0 0 110 92" aria-hidden="true">
+    {/* two sticks squaring off over one puck */}
+    <path d="M18 10 C 24 32, 31 50, 42 63 C 46 68, 52 71, 58 71" style={{ stroke: INK }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
+    <path d="M90 12 C 85 33, 80 51, 69 63 C 65 68, 60 71, 54 71" style={{ stroke: INK }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
+    <path d="M48 79 C 52 77, 60 77, 64 79 C 64 82, 60 84, 56 84 C 52 84, 48 82, 48 79 Z" style={{ stroke: RED }} strokeWidth="2.2" fill="none" strokeLinejoin="round" />
+    {/* what's the other one planning? */}
+    <text x="97" y="42" fontFamily="Caveat, cursive" fontSize="21" style={{ fill: RED }}>?</text>
+    <text x="54" y="16" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: MUTED }}>read the rival</text>
   </svg>
 );
 
@@ -132,32 +135,35 @@ export const SunIcon = () => (
 );
 
 export const SeqDoodle = () => (
-  <svg width="128" height="78" viewBox="0 0 128 78" aria-hidden="true">
-    <rect x="6" y="22" width="28" height="28" rx="6" style={{ stroke: INK }} strokeWidth="2" fill="none" />
-    <rect x="50" y="22" width="28" height="28" rx="6" style={{ stroke: INK }} strokeWidth="2" fill="none" />
-    <rect x="94" y="22" width="28" height="28" rx="6" style={{ stroke: INK }} strokeWidth="2" fill="none" />
-    <path d="M14 30 L26 42 M26 30 L14 42" style={{ stroke: RED }} strokeWidth="2.2" strokeLinecap="round" />
-    <path d="M58 30 L70 42 M70 30 L58 42" style={{ stroke: RED }} strokeWidth="2.2" strokeLinecap="round" />
-    <path d="M100 37 L105 43 L116 28" style={{ stroke: GREEN }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
-    <path d="M36 32 C 40 28, 44 28, 48 32" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
-    <path d="M44 28 L48 32 L43 34" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
-    <path d="M80 32 C 84 28, 88 28, 92 32" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
-    <path d="M88 28 L92 32 L87 34" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
-    <text x="64" y="70" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: MUTED }}>k tries, feedback between</text>
+  <svg width="128" height="84" viewBox="0 0 128 84" aria-hidden="true">
+    {/* three tries, each box a little crooked */}
+    <path d="M8 26 C 18 24, 30 24, 38 26 C 40 36, 40 46, 38 56 C 28 58, 17 58, 8 56 C 6 46, 6 35, 8 26 Z" style={{ stroke: INK }} strokeWidth="2.2" fill="none" strokeLinejoin="round" transform="rotate(-2 23 41)" />
+    <path d="M48 26 C 58 24, 70 24, 78 26 C 80 36, 80 46, 78 56 C 68 58, 57 58, 48 56 C 46 46, 46 35, 48 26 Z" style={{ stroke: INK }} strokeWidth="2.2" fill="none" strokeLinejoin="round" transform="rotate(1.5 63 41)" />
+    <path d="M88 26 C 98 24, 110 24, 118 26 C 120 36, 120 46, 118 56 C 108 58, 97 58, 88 56 C 86 46, 86 35, 88 26 Z" style={{ stroke: INK }} strokeWidth="2.2" fill="none" strokeLinejoin="round" transform="rotate(-1 103 41)" />
+    {/* x, x, then finally */}
+    <path d="M15 33 C 19 38, 25 44, 30 49 M30 34 C 25 39, 20 44, 16 49" style={{ stroke: RED }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
+    <path d="M55 33 C 59 38, 65 44, 70 49 M70 34 C 65 39, 60 44, 56 49" style={{ stroke: RED }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
+    <path d="M94 42 C 98 46, 100 48, 102 51 C 106 44, 110 36, 115 31" style={{ stroke: GREEN }} strokeWidth="2.6" fill="none" strokeLinecap="round" />
+    {/* the feedback threading them together */}
+    <path d="M14 64 C 36 74, 90 74, 112 62" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeDasharray="4 4" />
+    <path d="M106 60 L113 62 L108 68" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <text x="64" y="14" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>third time's the charm?</text>
   </svg>
 );
 
 export const BrowserDoodle = () => (
-  <svg width="116" height="88" viewBox="0 0 116 88" aria-hidden="true">
-    <rect x="6" y="8" width="96" height="68" rx="6" style={{ stroke: INK }} strokeWidth="2" fill="none" />
-    <path d="M6 24 H102" style={{ stroke: INK }} strokeWidth="2" />
-    <circle cx="16" cy="16" r="2.4" style={{ fill: RED }} />
-    <circle cx="25" cy="16" r="2.4" style={{ stroke: INK, fill: 'none' }} strokeWidth="1.6" />
-    <circle cx="34" cy="16" r="2.4" style={{ stroke: INK, fill: 'none' }} strokeWidth="1.6" />
-    <rect x="16" y="34" width="34" height="22" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" rx="3" />
-    <path d="M58 38 H92 M58 46 H88 M58 54 H84" style={{ stroke: MUTED }} strokeWidth="1.8" strokeLinecap="round" />
-    <path d="M70 60 L78 76 L81 68 L89 71 Z" style={{ stroke: INK }} strokeWidth="1.8" fill="none" strokeLinejoin="round" />
-    <text x="12" y="70" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>click!</text>
+  <svg width="116" height="90" viewBox="0 0 116 90" aria-hidden="true">
+    {/* a browser, drawn in one shaky pass */}
+    <path d="M10 14 C 40 11, 78 11, 106 14 C 108 34, 108 56, 106 74 C 76 77, 40 77, 10 74 C 8 54, 8 34, 10 14 Z" style={{ stroke: INK }} strokeWidth="2.2" fill="none" strokeLinejoin="round" />
+    <path d="M10 26 C 42 24, 76 24, 106 26" style={{ stroke: INK }} strokeWidth="1.8" fill="none" />
+    <circle cx="18" cy="20" r="2.2" style={{ fill: RED }} />
+    <circle cx="27" cy="20" r="2.2" style={{ stroke: INK, fill: 'none' }} strokeWidth="1.4" />
+    {/* the jacket it keeps hovering over */}
+    <path d="M22 38 C 32 36, 42 36, 50 38 C 51 46, 51 54, 50 62 C 41 64, 31 64, 22 62 C 21 54, 21 46, 22 38 Z" style={{ stroke: BLUE }} strokeWidth="2" fill="none" transform="rotate(-1.5 36 50)" />
+    <path d="M58 50 L66 66 L69 59 L77 62 Z" style={{ stroke: INK }} strokeWidth="1.8" fill="none" strokeLinejoin="round" />
+    {/* the agent takes the hint */}
+    <path d="M90 42 C 87 38, 82 39, 82 44 C 82 48, 87 51, 90 54 C 93 51, 98 48, 98 44 C 98 39, 93 38, 90 42 Z" style={{ stroke: RED }} strokeWidth="2" fill="none" />
+    <text x="90" y="70" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: MUTED }}>noted!</text>
   </svg>
 );
 
@@ -243,35 +249,49 @@ export const ArrowDoodle = () => (
 export const LcmDoodle = () => (
   <svg width="128" height="86" viewBox="0 0 128 86" aria-hidden="true">
     {/* three scribbled sentences */}
-    <path d="M8 16 C 16 14, 28 14, 38 16 M8 22 C 14 20, 24 20, 32 22" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
-    <path d="M8 40 C 16 38, 28 38, 40 40 M8 46 C 14 44, 22 44, 28 46" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
-    <path d="M8 64 C 16 62, 28 62, 36 64 M8 70 C 14 68, 24 68, 34 70" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
-    {/* funnel into the concept */}
-    <path d="M44 19 C 54 24, 60 32, 64 40 M46 43 C 52 43, 58 43, 62 43 M44 67 C 54 62, 60 54, 64 46" style={{ stroke: BLUE }} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeDasharray="3 4" />
-    {/* the concept */}
-    <circle cx="80" cy="43" r="13" style={{ stroke: RED }} strokeWidth="2.2" fill="none" />
-    <text x="80" y="48" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: RED }}>idea</text>
-    {/* onward */}
-    <path d="M96 43 C 104 43, 110 43, 116 43" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
-    <path d="M111 38 L117 43 L111 48" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
-    <text x="64" y="12" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: MUTED }}>sentences → ideas</text>
+    <path d="M8 20 C 18 18, 32 18, 42 20 M8 27 C 16 25, 26 25, 33 27" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <path d="M8 42 C 18 40, 32 40, 44 42 M8 49 C 15 47, 23 47, 30 49" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <path d="M8 64 C 18 62, 30 62, 40 64 M8 71 C 16 69, 26 69, 36 71" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    {/* gathered into one thought */}
+    <path d="M48 22 C 58 30, 62 38, 64 44 M50 46 C 56 46, 60 45, 63 45 M48 68 C 58 60, 62 52, 64 47" style={{ stroke: BLUE }} strokeWidth="1.6" fill="none" strokeLinecap="round" strokeDasharray="3 4" />
+    {/* one solid idea */}
+    <path d="M70 45 C 70 38, 77 33, 84 33 C 92 33, 98 39, 98 46 C 98 53, 91 58, 84 58 C 77 58, 70 53, 70 45 Z" style={{ stroke: RED, fill: RED }} strokeWidth="2" fillOpacity="0.15" />
+    {/* carried forward */}
+    <path d="M102 45 C 108 45, 113 45, 118 45 M113 40 L119 45 L113 50" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
+    <text x="66" y="13" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>ideas, not tokens</text>
   </svg>
 );
 
 /* an agent lapping its loop, jotting down the lesson this time */
 export const MemoryDoodle = () => (
-  <svg width="130" height="92" viewBox="0 0 130 92" aria-hidden="true">
-    {/* the orbit, with an arrowhead */}
-    <ellipse cx="56" cy="48" rx="44" ry="34" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeDasharray="5 5" />
-    <path d="M94 28 L101 33 L92 38" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
-    {/* notebook at the center of the loop */}
-    <rect x="36" y="32" width="40" height="32" rx="3" style={{ stroke: INK }} strokeWidth="2" fill="var(--nb-scrap)" />
-    <path d="M44 40 H68 M44 47 H66 M44 54 H60" style={{ stroke: INK }} strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
-    {/* the latest lesson, in red */}
-    <path d="M44 54 H60" style={{ stroke: RED }} strokeWidth="1.8" strokeLinecap="round" />
-    {/* the agent dot on the loop */}
-    <circle cx="56" cy="14" r="5" style={{ stroke: INK }} strokeWidth="2" fill="none" />
-    <text x="100" y="72" fontFamily="Caveat, cursive" fontSize="16" style={{ fill: MUTED }}>aha!</text>
+  <svg width="130" height="94" viewBox="0 0 130 94" aria-hidden="true">
+    {/* the lap */}
+    <path d="M22 44 C 20 26, 38 14, 60 14 C 84 14, 102 26, 100 44 C 98 62, 82 74, 60 74 C 38 74, 24 62, 22 44 Z" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeDasharray="5 6" transform="rotate(-2 61 44)" />
+    <path d="M95 24 L103 28 L95 34" style={{ stroke: MUTED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    {/* the notebook in the middle */}
+    <path d="M42 30 C 54 28, 68 28, 80 30 C 81 39, 81 49, 80 58 C 68 60, 54 60, 42 58 C 41 49, 41 39, 42 30 Z" style={{ stroke: INK, fill: 'var(--nb-scrap)' }} strokeWidth="2.2" strokeLinejoin="round" transform="rotate(1.5 61 44)" />
+    <path d="M49 38 C 56 37, 66 37, 73 38 M49 45 C 55 44, 63 44, 70 45" style={{ stroke: INK }} strokeWidth="1.6" fill="none" strokeLinecap="round" opacity="0.55" />
+    <path d="M49 52 C 55 51, 62 51, 68 52" style={{ stroke: RED }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <text x="64" y="92" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: MUTED }}>every lap writes a line</text>
+  </svg>
+);
+
+/* the degree, and the breaks that make it survivable */
+export const PaddlePeakDoodle = () => (
+  <svg width="140" height="92" viewBox="0 0 140 92" aria-hidden="true">
+    {/* the mountain, one wavering stroke, flag on top */}
+    <path d="M58 80 C 70 58, 82 40, 94 26 C 104 40, 116 60, 128 80" style={{ stroke: INK }} strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M86 38 C 90 42, 96 42, 100 37" style={{ stroke: INK }} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <path d="M94 26 C 94 21, 94 17, 94 13 M94 13 C 100 14, 104 16, 106 18 C 102 20, 98 21, 94 22" style={{ stroke: RED }} strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    {/* paddle leaning at the base, pickleball beside it */}
+    <path d="M22 36 C 15 42, 13 52, 19 59 C 25 66, 36 65, 42 58 C 47 51, 45 41, 38 35 C 33 31, 27 31, 22 36 Z" style={{ stroke: RED }} strokeWidth="2.2" fill="none" />
+    <path d="M38 62 C 42 68, 45 74, 48 80" style={{ stroke: INK }} strokeWidth="3" fill="none" strokeLinecap="round" />
+    <path d="M54 70 C 58 66, 64 67, 66 72 C 68 77, 64 81, 59 80 C 55 79, 52 75, 54 70 Z" style={{ stroke: BLUE }} strokeWidth="2" fill="none" />
+    <circle cx="58" cy="73" r="1.1" style={{ fill: BLUE }} />
+    <circle cx="62" cy="75" r="1.1" style={{ fill: BLUE }} />
+    {/* ground */}
+    <path d="M12 80 C 50 78, 94 78, 132 80" style={{ stroke: MUTED }} strokeWidth="1.6" fill="none" strokeLinecap="round" strokeDasharray="1 6" />
+    <text x="16" y="18" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>breathe</text>
   </svg>
 );
 

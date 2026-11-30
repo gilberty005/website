@@ -1,0 +1,283 @@
+/* ——— the margin games: faint sketches that unfold into playable scraps ——— */
+
+/* the games layer floats above content, but only the sketches catch clicks */
+.nb-scatter--games {
+    z-index: 5;
+}
+
+.nb-scatter__game {
+    position: absolute;
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    pointer-events: auto;
+    opacity: var(--mg-op, 0.22);
+    transition: opacity 0.25s ease;
+}
+
+.nb-scatter__game:hover,
+.nb-scatter__game:focus-visible {
+    opacity: 0.9;
+}
+
+/* on small screens the margins vanish, so the sketches shouldn't catch taps */
+@media (max-width: 950px) {
+    .nb-scatter--games { display: none; }
+}
+
+/* ——— the unfolded scrap ——— */
+.nb-margingame__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(12, 10, 8, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.nb-margingame {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    background: var(--nb-paper);
+    border: 1px solid var(--nb-pedge);
+    box-shadow: 8px 10px 0 var(--nb-shadow);
+    padding: 24px 26px 22px;
+    text-align: center;
+    transform: rotate(-0.8deg);
+    animation: nb-margingame-in 0.22s ease;
+}
+
+@keyframes nb-margingame-in {
+    from { opacity: 0; transform: rotate(-0.8deg) translateY(14px) scale(0.96); }
+    to { opacity: 1; transform: rotate(-0.8deg) translateY(0) scale(1); }
+}
+
+.nb-margingame h3 {
+    margin: 4px 0 0;
+    font-size: 30px;
+    color: var(--nb-ink);
+}
+
+.nb-margingame__sub {
+    display: block;
+    font-size: 18px;
+    color: var(--nb-muted);
+    margin-bottom: 14px;
+}
+
+.nb-margingame__close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 18px;
+    color: var(--nb-blue);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.nb-margingame__close:hover { color: var(--nb-red); }
+
+.nb-margingame__again {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 21px;
+    color: var(--nb-blue);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.nb-margingame__again:hover { color: var(--nb-red); }
+
+/* ——— the rage toss: the entire page, crumpled ——— */
+
+/* the real page scrunches into nothing… */
+body.nb-crumpled #root {
+    animation: nb-page-crunch 0.75s cubic-bezier(0.5, -0.1, 0.72, 1.1) forwards;
+    transform-origin: 50% 42%;
+    pointer-events: none;
+}
+
+@keyframes nb-page-crunch {
+    0% { transform: none; opacity: 1; }
+    55% { transform: scale(0.3) rotate(-7deg); opacity: 1; }
+    100% { transform: scale(0.02) rotate(16deg); opacity: 0; }
+}
+
+/* …and smooths back out, wrinkles implied */
+body.nb-uncrumpling #root {
+    animation: nb-page-smooth 0.6s ease forwards;
+    transform-origin: 50% 42%;
+}
+
+@keyframes nb-page-smooth {
+    0% { transform: scale(0.02) rotate(16deg); opacity: 0; }
+    70% { transform: scale(1.02) rotate(-1deg); opacity: 1; }
+    100% { transform: none; opacity: 1; }
+}
+
+.nb-toss {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    overflow: hidden;
+    touch-action: none;
+}
+
+.nb-toss__rant {
+    position: absolute;
+    top: 7vh;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.2deg);
+    width: min(560px, 90vw);
+    text-align: center;
+    font-size: 30px;
+    color: var(--nb-red);
+    margin: 0;
+}
+
+.nb-toss__hint {
+    position: absolute;
+    top: calc(7vh + 52px);
+    left: 50%;
+    transform: translateX(-50%) rotate(0.6deg);
+    font-size: 19px;
+    color: var(--nb-muted);
+}
+
+.nb-toss__close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 19px;
+    color: var(--nb-blue);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.nb-toss__close:hover { color: var(--nb-red); }
+
+.nb-toss__can {
+    position: absolute;
+    pointer-events: none;
+}
+
+.nb-toss__ball {
+    position: absolute;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: grab;
+    touch-action: none;
+    filter: drop-shadow(3px 4px 0 var(--nb-shadow));
+}
+
+.nb-toss__ball:active { cursor: grabbing; }
+
+.nb-toss__ball svg { display: block; animation: nb-toss-tumble 6s linear infinite; }
+
+@keyframes nb-toss-tumble {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.nb-toss__ball--in { pointer-events: none; }
+.nb-toss__ball--in svg { animation: none; transform: rotate(24deg) scale(0.82); }
+
+.nb-toss__again {
+    position: absolute;
+    bottom: 7vh;
+    left: 50%;
+    transform: translateX(-50%) rotate(-0.8deg);
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 23px;
+    color: var(--nb-blue);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.nb-toss__again:hover { color: var(--nb-red); }
+
+@media (prefers-reduced-motion: reduce) {
+    body.nb-crumpled #root { animation: none; opacity: 0; }
+    body.nb-uncrumpling #root { animation: none; opacity: 1; transform: none; }
+    .nb-toss__ball svg { animation: none; }
+}
+
+/* tic-tac-toe */
+.nb-ttt__board {
+    display: block;
+    width: min(240px, 72vw);
+    height: auto;
+    margin: 0 auto;
+}
+
+.nb-ttt__status {
+    margin: 10px 0 6px;
+    font-size: 21px;
+    color: var(--nb-muted);
+}
+
+/* rock, paper, pencil */
+.nb-rps__hands {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.nb-rps__pick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    background: none;
+    border: 1.5px dashed var(--nb-ring);
+    border-radius: 10px;
+    padding: 10px 12px 6px;
+    cursor: pointer;
+    color: var(--nb-muted);
+    font-size: 17px;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.nb-rps__pick:hover {
+    border-color: var(--nb-red);
+    transform: translateY(-2px) rotate(-1deg);
+}
+
+.nb-rps__verdict {
+    margin: 14px 0 2px;
+    font-size: 21px;
+    color: var(--nb-ink);
+}
+
+.nb-rps__score {
+    margin: 0;
+    font-size: 18px;
+    color: var(--nb-muted);
+}

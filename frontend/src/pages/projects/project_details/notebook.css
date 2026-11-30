@@ -175,6 +175,76 @@
 
 .nb-chapter > ul > li:nth-child(even)::before { transform: rotate(4deg); }
 
+/* the bookmark for the page that doesn't exist yet: inkstained, droopy */
+.nb-bmk--wet {
+    opacity: 0.55;
+    color: var(--nb-paper);
+    font-style: italic;
+}
+
+/* ——— the still-wet page ——— */
+.nb-wet { text-align: center; }
+
+.nb-wet .nb-chapter__head { text-align: left; }
+
+.nb-wet__art {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    margin: 10px auto 0;
+}
+
+.nb-wet__blob {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nb-wet-wobble 4.5s ease-in-out infinite alternate;
+}
+
+.nb-wet__blob--2 { animation-duration: 3.6s; animation-delay: -1.2s; }
+.nb-wet__blob--3 { animation-duration: 5.2s; animation-delay: -2.1s; }
+
+@keyframes nb-wet-wobble {
+    from { transform: scale(1) rotate(0deg); }
+    to { transform: scale(1.05) rotate(1.6deg); }
+}
+
+/* the glisten that says "do not touch" */
+.nb-wet__sheen {
+    animation: nb-wet-sheen 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes nb-wet-sheen {
+    from { opacity: 0.12; }
+    to { opacity: 0.35; }
+}
+
+.nb-wet__drip {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nb-wet-drip 2.8s ease-in infinite;
+}
+
+.nb-wet__drip--2 { animation-duration: 3.7s; animation-delay: -1.6s; }
+
+@keyframes nb-wet-drip {
+    0% { transform: translateY(0); opacity: 0.6; }
+    70% { transform: translateY(16px); opacity: 0.5; }
+    100% { transform: translateY(26px); opacity: 0; }
+}
+
+.nb-wet__msg {
+    margin: 18px auto 8px;
+    max-width: 420px;
+    font-size: 24px;
+    color: var(--nb-muted);
+    transform: rotate(-1deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nb-wet__blob, .nb-wet__sheen, .nb-wet__drip { animation: none; }
+}
+
 /* an in-text jump to another chapter, dressed as a link */
 .nb-notebook__jump {
     background: none;

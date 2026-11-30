@@ -1,9 +1,9 @@
-/* the photo reel, taped into the notebook */
+/* the photo reel: just the photos, one soft shadow, no scaffolding */
 .nb-carousel {
     position: relative;
-    background: var(--nb-card);
-    padding: 12px;
     margin: 0 0 30px;
+    border-radius: 6px;
+    overflow: hidden;
     box-shadow: 4px 6px 0 var(--nb-shadow);
 }
 

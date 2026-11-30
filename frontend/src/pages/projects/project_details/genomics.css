@@ -1,4 +1,4 @@
-/* ——— the SAE napkin sketch, animated ——— */
+/* ——— the SAE napkin sketch: nameable features firing in sync with the anatomy ——— */
 
 .nb-saefig { padding: 16px 14px 12px; }
 
@@ -10,28 +10,58 @@
     margin: 0 auto;
 }
 
-/* the model's reading window drifts along the sequence */
+/* the model reads left to right, over exon → splice → intron → splice → exon */
 .nb-sae__win {
-    animation: nb-sae-scan 7s ease-in-out infinite alternate;
+    animation: nb-sae-scan 10s linear infinite;
 }
 
 @keyframes nb-sae-scan {
-    from { transform: translateX(0); }
-    to { transform: translateX(346px); }
+    0% { transform: translateX(0); }
+    96% { transform: translateX(346px); }
+    100% { transform: translateX(346px); }
 }
 
-/* a sparse few features blink awake, each on its own beat */
-.nb-sae__fire {
-    fill-opacity: 0;
-    animation: nb-sae-fire 7s ease-in-out infinite;
+/* each labelled feature fires only over its own stretch of genome */
+.nb-sae__fx, .nb-sae__fi, .nb-sae__fs, .nb-sae__twin { opacity: 0; }
+
+.nb-sae__fx { animation: nb-sae-exon 10s linear infinite; }
+.nb-sae__twin { animation: nb-sae-twin 10s linear infinite; }
+.nb-sae__fi { animation: nb-sae-intron 10s linear infinite; }
+.nb-sae__fs { animation: nb-sae-splice 10s linear infinite; }
+
+@keyframes nb-sae-exon {
+    0%, 1% { opacity: 0; }
+    3%, 26% { opacity: 0.9; }
+    31%, 70% { opacity: 0; }
+    75%, 94% { opacity: 0.9; }
+    98%, 100% { opacity: 0; }
 }
 
-@keyframes nb-sae-fire {
-    0%, 58%, 100% { fill-opacity: 0; }
-    70%, 86% { fill-opacity: 0.85; }
+/* the twins fire whenever the exon feature does — that's the problem */
+@keyframes nb-sae-twin {
+    0%, 1% { opacity: 0; }
+    3%, 26% { opacity: 0.45; }
+    31%, 70% { opacity: 0; }
+    75%, 94% { opacity: 0.45; }
+    98%, 100% { opacity: 0; }
+}
+
+@keyframes nb-sae-intron {
+    0%, 36% { opacity: 0; }
+    40%, 62% { opacity: 0.9; }
+    66%, 100% { opacity: 0; }
+}
+
+@keyframes nb-sae-splice {
+    0%, 26% { opacity: 0; }
+    29%, 36% { opacity: 0.9; }
+    40%, 64% { opacity: 0; }
+    67%, 74% { opacity: 0.9; }
+    78%, 100% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .nb-sae__win { animation: none; transform: translateX(170px); }
-    .nb-sae__fire { animation: none; fill-opacity: 0.7; }
+    .nb-sae__win { animation: none; transform: translateX(20px); }
+    .nb-sae__fx, .nb-sae__fi, .nb-sae__fs { animation: none; opacity: 0.85; }
+    .nb-sae__twin { animation: none; opacity: 0.45; }
 }

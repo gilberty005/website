@@ -1,5 +1,6 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { TicTacToeSketch, RpsSketch, TossSketch, MarginGame } from './MarginGames';
 
 /*
  * Stray pen scratches in the page margins: part idle scribbles, part the
@@ -75,15 +76,6 @@ const Plane = () => (
   <svg width="64" height="40" viewBox="0 0 64 40">
     <path d="M4 34 C 16 28, 30 22, 40 16" stroke={INK} strokeWidth="1.5" fill="none" strokeDasharray="3 5" strokeLinecap="round" />
     <path d="M42 15 L60 5 L50 20 L46 17 Z M60 5 L47 13" stroke={INK} strokeWidth="1.6" fill="none" strokeLinejoin="round" />
-  </svg>
-);
-
-const TicTacToe = () => (
-  <svg width="52" height="52" viewBox="0 0 52 52">
-    <path d="M19 4 L17 48 M35 5 L34 47 M4 19 L48 17 M5 35 L47 34" stroke={INK} strokeWidth="1.5" fill="none" strokeLinecap="round" />
-    <circle cx="10" cy="10" r="5" stroke={INK} strokeWidth="1.5" fill="none" />
-    <path d="M22 22 L30 30 M30 22 L22 30" stroke={INK} strokeWidth="1.5" strokeLinecap="round" />
-    <circle cx="42" cy="26" r="5" stroke={INK} strokeWidth="1.5" fill="none" />
   </svg>
 );
 
@@ -170,7 +162,7 @@ const EqSum = () => (
 /* -------------------------------------------------------------------- */
 
 const POOL = [
-  Spiral, Asterisk, Star, Scribble, CrossHatch, Question, CurlArrow, TicTacToe,
+  Spiral, Asterisk, Star, Scribble, CrossHatch, Question, CurlArrow,
   LossCurve, ScatterTrend, BarSketch, TinyNet, AttnMatrix, BoxPlot,
   EqEpsilon, EqArgmax, EqSum, CoffeeRing,
 ];
@@ -180,10 +172,30 @@ const FLAVOR = {
   '/': LossCurve,
   '/research': Question,
   '/portfolio': CurlArrow,
-  '/scratchpad': TicTacToe,
+  '/scratchpad': Spiral,
   '/travels': Plane,
   '/contact': Plane,
 };
+
+/* the games hiding among the scribbles — click one and it unfolds */
+const GAMES = [
+  { id: 'ttt', D: TicTacToeSketch, label: 'play tic-tac-toe in the margin' },
+  { id: 'rps', D: RpsSketch, label: 'play rock paper scissors against the pencil' },
+  { id: 'toss', D: TossSketch, label: 'crumple the page and toss it at the bin' },
+];
+
+/* like any other margin scribble, a game only sometimes got doodled here */
+const dealGames = () =>
+  GAMES.filter(() => Math.random() < 0.38).map((g, i) => ({
+    ...g,
+    key: `${g.id}-${Math.random().toString(36).slice(2, 7)}`,
+    style: {
+      top: `${(10 + Math.random() * 74).toFixed(1)}%`,
+      [i % 2 === 0 ? 'left' : 'right']: `${(0.8 + Math.random() * 3.4).toFixed(1)}%`,
+      transform: `rotate(${(Math.random() * 30 - 15).toFixed(0)}deg)`,
+      '--mg-op': (0.2 + Math.random() * 0.08).toFixed(2),
+    },
+  }));
 
 const dealDoodles = (pathname) => {
   const count = 6 + Math.floor(Math.random() * 4);   // 6–9
@@ -234,15 +246,35 @@ const dealDoodles = (pathname) => {
 const ScatterDoodles = () => {
   const { pathname } = useLocation();
   const spots = useMemo(() => dealDoodles(pathname), [pathname]);
+  const games = useMemo(() => dealGames(), [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [game, setGame] = useState(null);
 
   return (
-    <div className="nb-scatter" aria-hidden="true">
-      {spots.map((s) => (
-        <span key={s.key} style={s.style}>
-          <s.D />
-        </span>
-      ))}
-    </div>
+    <>
+      <div className="nb-scatter" aria-hidden="true">
+        {spots.map((s) => (
+          <span key={s.key} style={s.style}>
+            <s.D />
+          </span>
+        ))}
+      </div>
+      <div className="nb-scatter nb-scatter--games">
+        {games.map((g) => (
+          <button
+            key={g.key}
+            type="button"
+            className="nb-scatter__game"
+            style={g.style}
+            onClick={() => setGame(g.id)}
+            aria-label={g.label}
+            title="psst — this one plays"
+          >
+            <g.D />
+          </button>
+        ))}
+      </div>
+      <MarginGame game={game} onClose={() => setGame(null)} />
+    </>
   );
 };
 
