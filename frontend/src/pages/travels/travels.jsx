@@ -294,6 +294,7 @@ export function Travels() {
     narrate(SPACE_NOTES[next]);
     if (next === 4) {
       setTimeout(() => {
+        if (stageRef.current !== 4) return;   // they climbed back out on their own
         setStage(0);
         setView(BASE);
         setMinusTaped(true);
@@ -301,6 +302,25 @@ export function Travels() {
         setTimeout(() => setSpaceNote(null), 5000);
       }, 3400);
     }
+  };
+
+  /* zooming back in climbs down through the stages */
+  const stepBackIn = () => {
+    const now = performance.now();
+    if (now - lastOut.current < 700) return;
+    lastOut.current = now;
+    const next = Math.max(stageRef.current - 1, 0);
+    setStage(next);
+    if (next === 0) {
+      setView(BASE);
+      narrate("there. back where things make sense.");
+    }
+  };
+
+  const exitSpace = () => {
+    setStage(0);
+    setView(BASE);
+    narrate("thank you.");
   };
 
   const clampView = (v) => {
@@ -315,7 +335,7 @@ export function Travels() {
   const zoomAt = (clientX, clientY, factor) => {
     if (soakRef.current) return;
     if (stageRef.current > 0) {
-      if (factor < 1) attemptZoomOut();
+      if (factor < 1) attemptZoomOut(); else stepBackIn();
       return;
     }
     if (factor < 1 && viewRef.current.w >= 999.5) {
@@ -446,7 +466,7 @@ export function Travels() {
 
   const zoomCenter = (factor) => {
     if (stageRef.current > 0) {
-      if (factor < 1) attemptZoomOut();
+      if (factor < 1) attemptZoomOut(); else stepBackIn();
       return;
     }
     if (factor < 1 && viewRef.current.w >= 999.5) {
@@ -484,7 +504,7 @@ export function Travels() {
               </span>
             )}
           </span>
-          <button type="button" className="hand2" onClick={() => setView(BASE)} aria-label="Reset zoom">reset</button>
+          <button type="button" className="hand2" onClick={() => (stageRef.current > 0 ? exitSpace() : setView(BASE))} aria-label="Reset zoom">reset</button>
         </div>
         <svg
           key={sheetKey}
