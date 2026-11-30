@@ -18,7 +18,7 @@ const TOTAL_PUCKS = 5;
 /* goalie as a vertical capsule so the puck can't phase through him */
 const GOALIE_TOP = BOARD_Y + 8;
 const GOALIE_BOT = BOARD_Y + 52;
-const GOALIE_R = 18;
+const GOALIE_R = 20;
 
 const GOAL_LINES = ["top shelf!!", "bar down!!", "five-hole. filthy.", "GOAL!!"];
 
@@ -412,16 +412,71 @@ function DrawShotGame() {
 
         const drawGoalie = () => {
             const gx = goalieX();
+            const T = GOALIE_TOP;
+
+            /* masked helmet */
             c.strokeStyle = col.ink;
-            c.lineWidth = 2.5;
-            c.beginPath(); c.arc(gx, GOALIE_TOP + 6, 9, 0, Math.PI * 2); c.stroke();   // head
-            wobblyLine(gx, GOALIE_TOP + 15, gx, GOALIE_BOT - 16);                      // body
-            wobblyLine(gx, GOALIE_TOP + 20, gx - 16, GOALIE_TOP + 32);                 // arms
-            wobblyLine(gx, GOALIE_TOP + 20, gx + 16, GOALIE_TOP + 32);
+            c.lineWidth = 2.2;
+            c.beginPath(); c.arc(gx, T + 5, 7.5, 0, Math.PI * 2); c.stroke();
+            c.lineWidth = 1.2;
+            wobblyLine(gx - 4, T + 3, gx + 4, T + 3);                                // mask bars
+            wobblyLine(gx - 5, T + 7, gx + 5, T + 7);
+            wobblyLine(gx, T, gx, T + 10);
+
+            /* bulky chest and shoulders */
+            c.lineWidth = 2.2;
+            c.beginPath();
+            c.moveTo(gx - 15, T + 16);
+            c.quadraticCurveTo(gx - 17, T + 12, gx - 9, T + 12);
+            c.lineTo(gx + 9, T + 12);
+            c.quadraticCurveTo(gx + 17, T + 12, gx + 15, T + 16);
+            c.lineTo(gx + 11, T + 31);
+            c.lineTo(gx - 11, T + 31);
+            c.closePath();
+            c.stroke();
+            c.lineWidth = 1;
+            c.globalAlpha = 0.5;
+            wobblyLine(gx - 11, T + 20, gx + 11, T + 20);                            // chest seam
+            c.globalAlpha = 1;
+
+            /* catching glove (their left, our left) */
+            c.lineWidth = 2;
+            c.beginPath(); c.arc(gx - 19, T + 21, 5.5, 0, Math.PI * 2); c.stroke();
+            c.beginPath(); c.arc(gx - 19, T + 21, 2.5, -0.6, 2.2); c.stroke();       // pocket
+
+            /* blocker + stick */
+            c.beginPath();
+            c.rect(gx + 15, T + 17, 7, 9);
+            c.stroke();
+            wobblyLine(gx + 19, T + 26, gx + 24, T + 48);                            // stick shaft
+            c.lineWidth = 3.5;
+            wobblyLine(gx + 24, T + 48, gx + 31, T + 50);                            // blade
+
+            /* big leg pads, slightly splayed */
             c.strokeStyle = col.red;
-            c.lineWidth = 4.5;
-            wobblyLine(gx - 9, GOALIE_BOT - 16, gx - 9, GOALIE_BOT + 2);               // pads
-            wobblyLine(gx + 9, GOALIE_BOT - 16, gx + 9, GOALIE_BOT + 2);
+            c.lineWidth = 2.2;
+            for (const s of [-1, 1]) {
+                const px = gx + s * 8;
+                c.beginPath();
+                c.moveTo(px - 4.5, T + 31);
+                c.lineTo(px - 5.5 + s * 1.5, T + 48);
+                c.quadraticCurveTo(px + s * 1.5, T + 52, px + 5.5 + s * 1.5, T + 48);
+                c.lineTo(px + 4.5, T + 31);
+                c.closePath();
+                c.stroke();
+                c.lineWidth = 1;
+                c.globalAlpha = 0.55;
+                wobblyLine(px - 4.5, T + 37, px + 5, T + 37);                        // pad segments
+                wobblyLine(px - 5, T + 43, px + 5.5, T + 43);
+                c.globalAlpha = 1;
+                c.lineWidth = 2.2;
+            }
+
+            /* skates */
+            c.strokeStyle = col.ink;
+            c.lineWidth = 2;
+            wobblyLine(gx - 14, T + 53, gx - 4, T + 53);
+            wobblyLine(gx + 4, T + 53, gx + 14, T + 53);
         };
 
         const drawStick = (pts, ox, oy, alpha) => {
