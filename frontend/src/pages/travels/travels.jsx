@@ -8,24 +8,24 @@ import pokemon3 from "../../assets/pokemon3.png";
  * Add a place: { name, x, y, img (optional), caption }.
  */
 const places = [
-  { name: "calgary", x: 183, y: 113, img: "/travels/calgary.jpg", caption: "home. the prairie winter does this to a face." },
+  { name: "calgary", x: 183, y: 113, img: "/travels/calgary.jpg", caption: "home. the executive in charge of naps." },
   { name: "boulder", x: 208, y: 145, img: pokemon3, caption: "SSP summer. we chased an asteroid from here." },
-  { name: "new york", x: 294, y: 142, img: "/travels/newyork.jpg", caption: "current coordinates. the city put me in a box of balloons." },
-  { name: "tokyo", x: 888, y: 157, img: "/travels/tokyo.jpg", caption: "teamlab. poked the infinity; it rippled." },
-  { name: "vancouver", x: 158, y: 118, img: "/travels/vancouver.jpg", caption: "found a rock with a view. stayed a while." },
+  { name: "new york", x: 294, y: 142, img: "/travels/newyork.jpg", caption: "current coordinates. a very large room, mid-concert." },
+  { name: "tokyo", x: 888, y: 157, img: "/travels/tokyo.jpg", caption: "teamlab. the ceiling went on forever." },
+  { name: "vancouver", x: 158, y: 118, img: "/travels/vancouver.jpg", caption: "deep cove. the view that made me late." },
   { name: "seattle", x: 160, y: 123, img: "/travels/seattle.jpg", caption: "the amazon spheres. corporate, but make it jungle." },
-  { name: "san francisco", x: 160, y: 151, img: "/travels/sanfrancisco.jpg", caption: "palace of fine arts. very fine. (I checked.)" },
+  { name: "san francisco", x: 160, y: 151, img: "/travels/sanfrancisco.jpg", caption: "the bridge, doing its one job: being photogenic." },
   { name: "toronto", x: 279, y: 134, img: "/travels/toronto.jpg", caption: "the CN tower's real attraction: the dessert." },
   { name: "boston", x: 303, y: 138, img: "/travels/boston.jpg", caption: "allegedly a city. I mostly saw concerts." },
   { name: "bahamas", x: 285, y: 188, img: "/travels/bahamas.jpg", caption: "the water is not photoshopped. promise." },
   { name: "puerto rico", x: 315, y: 207, img: "/travels/puertorico.jpg", caption: "old san juan, before breakfast." },
-  { name: "paris", x: 507, y: 119, img: "/travels/paris.jpg", caption: "golden hour at the arc. traffic honked approvingly." },
+  { name: "paris", x: 507, y: 119, img: "/travels/paris.jpg", caption: "sacré-cœur before the crowds woke up." },
   { name: "amsterdam", x: 514, y: 109, img: "/travels/amsterdam.jpg", caption: "a museum made entirely of orange. fitting." },
-  { name: "brussels", x: 512, y: 113, img: "/travels/brussels.jpg", caption: "grand place, with the expedition crew." },
-  { name: "venice", x: 534, y: 129, img: "/travels/venice.jpg", caption: "st mark's. the pigeon photobombed on cue." },
+  { name: "brussels", x: 512, y: 113, img: "/travels/brussels.jpg", caption: "a quiet courtyard off the grand place." },
+  { name: "venice", x: 534, y: 129, img: "/travels/venice.jpg", caption: "canal rush hour: two ducks, one gondola." },
   { name: "beijing", x: 823, y: 145, img: "/travels/beijing.jpg", caption: "10,500 km from calgary. found tim hortons anyway." },
   { name: "zhengzhou", x: 816, y: 160, img: "/travels/zhengzhou.jpg", caption: "family turf. dinner is serious business here." },
-  { name: "shanghai", x: 838, y: 170, img: "/travels/shanghai.jpg", caption: "the pearl tower. I'm told I'm blocking it." },
+  { name: "shanghai", x: 838, y: 170, img: "/travels/shanghai.jpg", caption: "the pearl tower, dressed for the evening." },
 ];
 
 /*
