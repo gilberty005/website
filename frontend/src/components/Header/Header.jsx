@@ -19,8 +19,6 @@ const Header = () => (
       <div className="nb-hero__actions">
         <Link to="/contact" className="nb-btn hand2">say hi →</Link>
         <span className="nb-hero__links script">
-          <a href="https://github.com/gilberty005" target="_blank" rel="noopener noreferrer">github</a>
-          {' · '}
           <a href="https://www.linkedin.com/in/gilbert-y-b3b901114/" target="_blank" rel="noopener noreferrer">linkedin</a>
           {' · '}
           <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">cv</a>
