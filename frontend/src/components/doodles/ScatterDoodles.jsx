@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { TicTacToeSketch, RpsSketch, TossSketch, MarginGame } from './MarginGames';
+import {
+  TicTacToeSketch, RpsSketch, TossSketch, QuickMathSketch, CorrSketch, MarginGame,
+} from './MarginGames';
 
 /*
  * Stray pen scratches in the page margins: part idle scribbles, part the
@@ -182,6 +184,8 @@ const GAMES = [
   { id: 'ttt', D: TicTacToeSketch, label: 'play tic-tac-toe in the margin' },
   { id: 'rps', D: RpsSketch, label: 'play rock paper scissors against the pencil' },
   { id: 'toss', D: TossSketch, label: 'crumple the page and toss it at the bin' },
+  { id: 'math', D: QuickMathSketch, label: 'play the margin arithmetic speedrun' },
+  { id: 'corr', D: CorrSketch, label: 'play guess the correlation' },
 ];
 
 /* like any other margin scribble, a game only sometimes got doodled here */

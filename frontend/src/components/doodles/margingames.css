@@ -104,17 +104,24 @@
 
 /* ——— the rage toss: the entire page, crumpled ——— */
 
-/* the real page scrunches into nothing… */
+/* the real page scrunches into nothing — fistful by fistful, not smoothly */
 body.nb-crumpled #root {
-    animation: nb-page-crunch 0.75s cubic-bezier(0.5, -0.1, 0.72, 1.1) forwards;
+    animation: nb-page-crunch 1.05s linear forwards;
     transform-origin: 50% 42%;
     pointer-events: none;
 }
 
 @keyframes nb-page-crunch {
     0% { transform: none; opacity: 1; }
-    55% { transform: scale(0.3) rotate(-7deg); opacity: 1; }
-    100% { transform: scale(0.02) rotate(16deg); opacity: 0; }
+    12% { transform: scale(0.94) rotate(-1.5deg) skew(-2deg, 1.5deg); }
+    15% { transform: scale(0.9) rotate(1deg) skew(2.5deg, -1.5deg) translateY(4px); }
+    30% { transform: scale(0.76) rotate(3deg) skew(5deg, -4deg); }
+    33% { transform: scale(0.72) rotate(-2.5deg) skew(-6deg, 4deg) translateY(-6px); }
+    50% { transform: scale(0.52) rotate(-6deg) skew(8deg, -6deg); }
+    53% { transform: scale(0.47) rotate(5deg) skew(-9deg, 6deg) translateY(8px); }
+    70% { transform: scale(0.27) rotate(11deg) skew(-11deg, 9deg); opacity: 1; }
+    73% { transform: scale(0.22) rotate(-8deg) skew(12deg, -9deg); }
+    100% { transform: scale(0.02) rotate(24deg); opacity: 0; }
 }
 
 /* …and smooths back out, wrinkles implied */
@@ -179,6 +186,26 @@ body.nb-uncrumpling #root {
 .nb-toss__can {
     position: absolute;
     pointer-events: none;
+    z-index: 1;
+}
+
+/* the clang: the bin takes rim shots personally */
+.nb-toss__can--clang {
+    animation: nb-toss-clang 0.32s ease;
+}
+
+@keyframes nb-toss-clang {
+    0% { transform: rotate(0deg); }
+    30% { transform: rotate(-3.5deg) translateX(-2px); }
+    60% { transform: rotate(2.5deg) translateX(2px); }
+    100% { transform: rotate(0deg); }
+}
+
+/* the bin's front wall, painted over a made shot so the ball sinks inside */
+.nb-toss__canfront {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
 }
 
 .nb-toss__ball {
@@ -189,19 +216,21 @@ body.nb-uncrumpling #root {
     cursor: grab;
     touch-action: none;
     filter: drop-shadow(3px 4px 0 var(--nb-shadow));
+    z-index: 2;
 }
 
 .nb-toss__ball:active { cursor: grabbing; }
 
-.nb-toss__ball svg { display: block; animation: nb-toss-tumble 6s linear infinite; }
-
-@keyframes nb-toss-tumble {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
+.nb-toss__ball svg { display: block; }
 
 .nb-toss__ball--in { pointer-events: none; }
-.nb-toss__ball--in svg { animation: none; transform: rotate(24deg) scale(0.82); }
+
+/* settling into the bin */
+.nb-toss__ball--sunk {
+    transition: top 0.4s ease-in, left 0.2s ease;
+}
+
+.nb-toss__ball--sunk svg { transform: rotate(24deg) scale(0.8) !important; }
 
 .nb-toss__again {
     position: absolute;
@@ -225,7 +254,110 @@ body.nb-uncrumpling #root {
 @media (prefers-reduced-motion: reduce) {
     body.nb-crumpled #root { animation: none; opacity: 0; }
     body.nb-uncrumpling #root { animation: none; opacity: 1; transform: none; }
-    .nb-toss__ball svg { animation: none; }
+    .nb-toss__can--clang { animation: none; }
+}
+
+/* ——— quick maths ——— */
+.nb-qmath__pitch {
+    margin: 8px auto 14px;
+    max-width: 290px;
+    font-size: 20px;
+    color: var(--nb-muted);
+}
+
+.nb-qmath__meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    color: var(--nb-muted);
+    margin: 4px 10px 10px;
+}
+
+.nb-qmath__q {
+    margin: 6px 0 12px;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 34px;
+    color: var(--nb-ink);
+}
+
+.nb-qmath__in {
+    width: 130px;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 26px;
+    text-align: center;
+    color: var(--nb-ink);
+    background: none;
+    border: none;
+    border-bottom: 2px solid var(--nb-ring);
+    outline: none;
+    padding: 2px 6px;
+}
+
+.nb-qmath__in:focus { border-bottom-color: var(--nb-red); }
+
+.nb-qmath__nag {
+    margin: 12px 0 2px;
+    font-size: 18px;
+    color: var(--nb-red);
+    min-height: 1.2em;
+}
+
+.nb-qmath__final {
+    margin: 10px 0 2px;
+    font-size: 26px;
+    color: var(--nb-ink);
+}
+
+.nb-qmath__verdict {
+    margin: 0 0 12px;
+    font-size: 20px;
+    color: var(--nb-red);
+}
+
+/* ——— guess the correlation ——— */
+.nb-corr__plot {
+    display: block;
+    width: min(230px, 66vw);
+    height: auto;
+    margin: 2px auto 8px;
+}
+
+.nb-corr__dial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.nb-corr__dial input[type='range'] {
+    width: 170px;
+    accent-color: var(--nb-red);
+}
+
+.nb-corr__val {
+    font-size: 20px;
+    color: var(--nb-ink);
+    min-width: 86px;
+    text-align: left;
+}
+
+.nb-corr__truth {
+    margin: 10px 0 2px;
+    font-size: 20px;
+    color: var(--nb-ink);
+}
+
+.nb-corr__verdict {
+    margin: 0 0 10px;
+    font-size: 20px;
+    color: var(--nb-red);
+}
+
+.nb-corr__score {
+    margin: 10px 0 0;
+    font-size: 17px;
+    color: var(--nb-muted);
 }
 
 /* tic-tac-toe */
