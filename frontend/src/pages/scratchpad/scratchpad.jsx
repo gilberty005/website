@@ -50,15 +50,13 @@ const ScrapCard = ({ scrap, index }) => {
 
   return (
     <article className={`nb-scrap ${look}`}>
-      {scrap.image ? (
-        <div className="nb-scrap__photo">
-          <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
-          <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
-          <img src={scrap.image} alt={scrap.name} />
-        </div>
-      ) : (
-        <div className="nb-scrap__doodle">{scrap.doodle}</div>
-      )}
+      <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
+      <span className="nb-tape nb-tape--right" aria-hidden="true"></span>
+      <div className="nb-scrap__media">
+        {scrap.image
+          ? <img src={scrap.image} alt={scrap.name} />
+          : <div className="nb-scrap__sketch">{scrap.doodle}</div>}
+      </div>
       <div className="nb-scrap__body">
         <h3>{scrap.name}</h3>
         <p>{scrap.description}</p>

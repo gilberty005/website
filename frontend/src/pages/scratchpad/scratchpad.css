@@ -6,7 +6,10 @@
     padding-bottom: 10px;
 }
 
+/* every scrap is the same taped-on note: tape at the top corners,
+   a framed media panel (photo or sketch), then the writing */
 .nb-scrap {
+    position: relative;
     background: var(--nb-card);
     padding: 18px 18px 20px;
     display: flex;
@@ -20,19 +23,29 @@
     box-shadow: 5px 7px 0 var(--nb-shadow);
 }
 
-.nb-scrap__photo {
-    position: relative;
+.nb-scrap__media {
     margin: 4px 6px 0;
     border: 1px solid var(--nb-pedge);
     background: var(--nb-photo);
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: background-color 0.4s ease, border-color 0.4s ease;
 }
 
-.nb-scrap__photo img {
+.nb-scrap__media img {
     display: block;
     width: 100%;
-    height: 200px;
+    height: 100%;
     object-fit: cover;
     filter: saturate(0.92);
+}
+
+.nb-scrap__sketch {
+    transform: scale(1.6);
+    display: flex;
 }
 
 .nb-tape--left {
@@ -108,14 +121,3 @@
     white-space: nowrap;
 }
 
-.nb-scrap__doodle {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 160px;
-    padding-top: 10px;
-}
-
-.nb-scrap__doodle svg {
-    transform: scale(1.5);
-}
