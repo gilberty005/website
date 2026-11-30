@@ -29,7 +29,7 @@ const scraps = [
       "A stretch in the AlQuraishi Lab teaching DNA language models to explain themselves, one sparse feature at a time. Never became a paper, but the notes were good.",
     tags: [{ name: "research" }],
     doodle: <DnaDoodle />,
-    source_code_link: "https://systemsbiology.columbia.edu/faculty/mohammed-alquraishi",
+    source_code_link: "https://www.aqlab.io/",
     linkLabel: "→ the lab",
   },
   ...projects,

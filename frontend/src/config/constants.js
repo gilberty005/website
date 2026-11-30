@@ -50,7 +50,7 @@
       icon: bio,
       iconBg: "#383E56",
       date: "November 2024 - 2025",
-      url: "https://systemsbiology.columbia.edu/faculty/mohammed-alquraishi",
+      url: "https://www.aqlab.io/",
       points: [
         "trained sparse autoencoders to pull DNA language models out of superposition",
         "steered what they generate, one feature at a time",

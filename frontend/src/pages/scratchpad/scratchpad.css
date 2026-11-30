@@ -70,15 +70,15 @@
 
 .nb-scrap__body h3 {
     margin: 0;
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 700;
     color: var(--nb-ink);
 }
 
 .nb-scrap__body p {
     margin: 0;
-    font-size: 14.5px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.65;
     color: var(--nb-desc);
     flex: 1;
 }

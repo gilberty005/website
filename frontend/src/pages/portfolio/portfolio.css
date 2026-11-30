@@ -75,7 +75,7 @@
 }
 
 .nb-tl__org {
-    font-size: 20px;
+    font-size: 19px;
     color: var(--nb-blue);
 }
 
@@ -93,7 +93,7 @@
 .nb-tl__more {
     margin-top: 10px;
     align-self: flex-start;
-    font-size: 20px;
+    font-size: 19px;
     text-decoration: underline;
     text-decoration-style: wavy;
     text-decoration-thickness: 1px;
@@ -116,8 +116,8 @@
 .nb-tl__card ul li {
     position: relative;
     padding-left: 22px;
-    font-size: 14.5px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.65;
     color: var(--nb-desc);
 }
 

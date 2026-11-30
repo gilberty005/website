@@ -148,4 +148,12 @@
 
 @media screen and (max-width: 650px) {
     .nb-travels__label { font-size: 26px; }
+
+    /* on phones the floating zoom buttons would cover half the map */
+    .nb-travels__map { display: flex; flex-direction: column; gap: 8px; }
+    .nb-travels__zoom {
+        position: static;
+        justify-content: flex-end;
+    }
+    .nb-travels__zoom button { font-size: 16px; padding: 3px 9px; }
 }

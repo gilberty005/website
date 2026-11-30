@@ -66,14 +66,14 @@
 
 .nb-paper__body h2 {
     margin: 0;
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 700;
     color: var(--nb-ink);
 }
 
 .nb-paper__body p {
     margin: 0;
-    font-size: 15.5px;
+    font-size: 15px;
     line-height: 1.65;
     color: var(--nb-desc);
 }
@@ -114,35 +114,6 @@
 
 .nb-paper__doodle {
     flex: 0 0 auto;
-}
-
-.nb-respage__note {
-    display: inline-block;
-    margin: 34px 0 10px auto;
-    background: var(--nb-hl);
-    color: #22201C;
-    border-color: #22201C;
-    padding: 12px 22px;
-    font-size: 22px;
-    box-shadow: 4px 6px 0 var(--nb-shadow);
-}
-
-.nb-respage__note a {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-style: wavy;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-}
-
-.nb-respage__note a:hover {
-    color: var(--nb-red);
-}
-
-:root[data-theme='night'] .nb-respage__note {
-    background: #3a3421;
-    color: var(--nb-ink);
-    border-color: var(--nb-ink);
 }
 
 .nb-respage {

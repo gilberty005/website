@@ -556,27 +556,44 @@ function DrawShotGame() {
 
 /* ------------------------------------------------------------------ */
 /* The ripped page that insists there is no game behind it.            */
+/* Three acts: pull the page, break the word, crack the lock.          */
 /* ------------------------------------------------------------------ */
 
-const NOTES = [
+const PULL_NOTES = [
     "nothing under there.",
-    "no, really — the page is just gone. 404.",
-    "you're still pulling? there's NOTHING to reveal.",
-    "careful!! you'll tear the binding.",
-    "there is no game here. who told you there was a game?",
-    "fine. ONE more pull and you'll regret it. probably.",
+    "really. the page is just gone. 404.",
+    "stop pulling. you'll tear the binding and then we'll BOTH be sorry.",
+];
+const PULLS_TO_TEAR = 4;
+
+const WORD = 'NOTHING'.split('');
+
+const WRONG_CODE_NOTES = [
+    "nope. (it's also not your birthday.)",
+    "wrong. I'm honestly relieved.",
+    "not it. maybe the answer was somewhere on this page all along. who knows.",
 ];
 
-const REVEAL_AT = NOTES.length + 1; // the seventh pull does it
-
 export function Notfound() {
-    const [phase, setPhase] = useState('page'); // page → tearing → game
+    // page → tearing → nothing → lock → game
+    const [phase, setPhase] = useState('page');
     const [attempts, setAttempts] = useState(0);
     const [note, setNote] = useState(null);
+    const [noteKey, setNoteKey] = useState(0);
     const [pull, setPull] = useState(0);
     const [dragging, setDragging] = useState(false);
+    const [fallen, setFallen] = useState([]);
+    const [combo, setCombo] = useState('');
+    const [comboShake, setComboShake] = useState(false);
+    const [wrongCount, setWrongCount] = useState(0);
     const startY = useRef(null);
 
+    const say = (text) => {
+        setNote(text);
+        setNoteKey((k) => k + 1);
+    };
+
+    /* act one: the pull ------------------------------------------------ */
     const onPointerDown = (e) => {
         if (phase !== 'page') return;
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -587,7 +604,6 @@ export function Notfound() {
     const onPointerMove = (e) => {
         if (!dragging || startY.current === null) return;
         const delta = Math.max(0, e.clientY - startY.current);
-        // rubber band: the page resists, capping out around 110px
         setPull(110 * (1 - Math.exp(-delta / 150)));
     };
 
@@ -600,12 +616,46 @@ export function Notfound() {
         const n = attempts + 1;
         setAttempts(n);
 
-        if (n >= REVEAL_AT) {
-            setNote("...okay. okay! there WAS a game. happy?");
+        if (n >= PULLS_TO_TEAR) {
+            say("THERE. see? I told you there was nothing. look at all this nothing.");
             setPhase('tearing');
-            setTimeout(() => setPhase('game'), 950);
+            setTimeout(() => setPhase('nothing'), 950);
         } else {
-            setNote(NOTES[Math.min(n - 1, NOTES.length - 1)]);
+            say(PULL_NOTES[Math.min(n - 1, PULL_NOTES.length - 1)]);
+        }
+    };
+
+    /* act two: the word ------------------------------------------------ */
+    const dropLetter = (i) => {
+        if (phase !== 'nothing' || fallen.includes(i)) return;
+        const next = [...fallen, i];
+        setFallen(next);
+        if (next.length === 1) say("hey. HEY. stop poking my words.");
+        else if (next.length === 3) say("do you know how long it took to typeset that?");
+        else if (next.length === WORD.length) {
+            say("...fine, the word's gone. there's still no ga— wait. was that always back there?");
+            setTimeout(() => setPhase('lock'), 1400);
+        }
+    };
+
+    /* act three: the lock ---------------------------------------------- */
+    const pressDigit = (d) => {
+        if (phase !== 'lock' || combo.length >= 3) return;
+        const next = combo + d;
+        setCombo(next);
+        if (next.length === 3) {
+            if (next === '404') {
+                say("WHO PUTS THE ANSWER IN THE QUESTION?! ...ugh. fine. FINE.");
+                setTimeout(() => setPhase('game'), 1200);
+            } else {
+                setComboShake(true);
+                say(WRONG_CODE_NOTES[Math.min(wrongCount, WRONG_CODE_NOTES.length - 1)]);
+                setWrongCount((w) => w + 1);
+                setTimeout(() => {
+                    setCombo('');
+                    setComboShake(false);
+                }, 650);
+            }
         }
     };
 
@@ -613,7 +663,7 @@ export function Notfound() {
         return (
             <div className="nf nf--game">
                 <h1 className="script">...okay. there WAS a game. shootout practice, pen edition.</h1>
-                <p className="nf-controls script">draw a hockey stick (handle → blade) · it swings at the puck · the net keeps moving</p>
+                <p className="nf-controls script">draw a hockey stick (handle → blade)</p>
                 <DrawShotGame />
                 <Link to="/" className="nb-btn hand2 nf-home">tape the page back → home</Link>
             </div>
@@ -625,29 +675,82 @@ export function Notfound() {
             <div className="nf-scene">
                 <div className="nf-binding" aria-hidden="true"></div>
 
-                <div
-                    className={`nf-page ${phase === 'tearing' ? 'nf-page--torn' : ''} ${dragging ? 'nf-page--held' : ''}`}
-                    style={phase === 'page' ? { transform: `translateY(${pull}px) rotate(${pull / 55}deg)` } : undefined}
-                    onPointerDown={onPointerDown}
-                    onPointerMove={onPointerMove}
-                    onPointerUp={onPointerUp}
-                    onPointerCancel={onPointerUp}
-                >
-                    <span className="nf-404 script">404</span>
-                    <p className="nf-line">this page has been ripped out of the notebook.</p>
-                    <p className="nf-line nf-line--muted">whatever was here, it's gone now. sorry.</p>
-                    <span className="nf-hint script">
-                        {attempts === 0
-                            ? "(hm. the page feels loose. try pulling it down?)"
-                            : `(pull attempt no. ${attempts + 1})`}
-                    </span>
-                    <Link to="/" className="nb-btn hand nf-home" onPointerDown={(e) => e.stopPropagation()}>
-                        go back home
-                    </Link>
-                </div>
+                {(phase === 'page' || phase === 'tearing') && (
+                    <div
+                        className={`nf-page ${phase === 'tearing' ? 'nf-page--torn' : ''} ${dragging ? 'nf-page--held' : ''}`}
+                        style={phase === 'page' ? { transform: `translateY(${pull}px) rotate(${pull / 55}deg)` } : undefined}
+                        onPointerDown={onPointerDown}
+                        onPointerMove={onPointerMove}
+                        onPointerUp={onPointerUp}
+                        onPointerCancel={onPointerUp}
+                    >
+                        <span className="nf-404 script">404</span>
+                        <p className="nf-line">this page has been ripped out of the notebook.</p>
+                        <p className="nf-line nf-line--muted">whatever was here, it's gone now. sorry.</p>
+                        <span className="nf-hint script">
+                            {attempts === 0
+                                ? "(hm. the page feels loose. try pulling it down?)"
+                                : `(pull attempt no. ${attempts + 1})`}
+                        </span>
+                        <Link to="/" className="nb-btn hand nf-home" onPointerDown={(e) => e.stopPropagation()}>
+                            go back home
+                        </Link>
+                    </div>
+                )}
+
+                {phase === 'nothing' && (
+                    <div className="nf-page nf-page--static">
+                        <h2 className="nf-nothing script">
+                            there is{' '}
+                            <span className="nf-word">
+                                {WORD.map((ch, i) => (
+                                    <button
+                                        key={i}
+                                        type="button"
+                                        className={`nf-letter script ${fallen.includes(i) ? 'nf-letter--fall' : ''}`}
+                                        onClick={() => dropLetter(i)}
+                                        aria-label={`letter ${ch}`}
+                                    >
+                                        {ch}
+                                    </button>
+                                ))}
+                            </span>{' '}
+                            here.
+                        </h2>
+                        <p className="nf-line nf-line--muted">told you. a certified, inspected absence of game.</p>
+                        <span className="nf-hint script">(...although the letters do look a bit loose.)</span>
+                        <Link to="/" className="nb-btn hand nf-home">go back home</Link>
+                    </div>
+                )}
+
+                {phase === 'lock' && (
+                    <div className="nf-page nf-page--static">
+                        <p className="nf-line">a little hatch. behind the word. of course.</p>
+                        <div className={`nf-combo script ${comboShake ? 'nf-combo--shake' : ''}`}>
+                            {[0, 1, 2].map((i) => (
+                                <span key={i} className="nf-combo__slot hand2">{combo[i] || '·'}</span>
+                            ))}
+                        </div>
+                        <div className="nf-keypad">
+                            {['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map((d, i) => (
+                                <button
+                                    key={d}
+                                    type="button"
+                                    className={`nf-key script ${i % 2 ? 'hand2' : 'hand'}`}
+                                    onClick={() => pressDigit(d)}
+                                >
+                                    {d}
+                                </button>
+                            ))}
+                        </div>
+                        <aside className="nf-combohint nb-scrapnote script tilt2">
+                            whatever you do, do NOT enter 4-0-4. there is DEFINITELY no game behind 4-0-4.
+                        </aside>
+                    </div>
+                )}
 
                 {note && (
-                    <div key={attempts} className="nf-note nb-scrapnote script" role="status">
+                    <div key={noteKey} className="nf-note nb-scrapnote script" role="status">
                         {note}
                     </div>
                 )}
