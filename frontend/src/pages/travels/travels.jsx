@@ -186,10 +186,18 @@ export function Travels() {
       setSheetKey((k) => k + 1);
       setView(BASE);
       setStage(0);
-      setMinusTaped(false);
       setActive(null);
       narrate("you WET the paper. I redrew the WHOLE THING from memory. do not touch the water again.");
     }, 1500);
+  };
+
+  /* the tape is waterproof to clicks, not to carried ocean */
+  const wetStart = useRef(false);
+  const tapeClicks = useRef(0);
+
+  const onTapeClick = () => {
+    tapeClicks.current += 1;
+    narrate(tapeClicks.current === 1 ? 'no.' : "it's TAPE. it's not coming off dry.");
   };
 
   /* the photo overlays the map, taped on; tearing it off dismisses it */
@@ -343,6 +351,8 @@ export function Travels() {
     el.setPointerCapture(e.pointerId);
     ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     didPan.current = false;
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    wetStart.current = !!(under && under.classList && under.classList.contains('nb-travels__ocean'));
     const pts = [...ptrs.current.values()];
     if (pts.length === 1) {
       gesture.current = { type: 'pan', sx: e.clientX, sy: e.clientY, v: viewRef.current };
@@ -389,6 +399,16 @@ export function Travels() {
   };
 
   const onPointerUp = (e) => {
+    /* a wet finger dragged from the ocean onto the tape dissolves it */
+    if (wetStart.current && minusTaped) {
+      const over = document.elementFromPoint(e.clientX, e.clientY);
+      if (over && over.classList && over.classList.contains('nb-travels__minustape')) {
+        setMinusTaped(false);
+        wetStart.current = false;
+        setTimeout(() => narrate('...you carried OCEAN to my tape. it dissolved. fine. take the button.'), 60);
+      }
+    }
+
     /* pointer capture retargets click events to the svg, so pins are
        hit-tested by hand on release instead; clicking a pin while a
        photo is up simply swaps to that place */
@@ -457,7 +477,7 @@ export function Travels() {
             {minusTaped && (
               <span
                 className="nb-travels__minustape nb-scrapnote script"
-                onClick={() => narrate('no.')}
+                onClick={onTapeClick}
                 role="presentation"
               >
                 no.
