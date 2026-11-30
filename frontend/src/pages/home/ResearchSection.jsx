@@ -30,8 +30,8 @@ const entries = [
     title: 'Large Concept Models: thinking in sentences, not tokens',
     description:
       'Training autoregressive models over sentence embeddings to see what abstraction buys — and what it costs. So far: decoded code loses the syntax that makes it run, so I\'m fine-tuning the encoder and decoder together.',
-    to: '/now',
-    linkLabel: '→ the lab notebook',
+    to: '/notebook',
+    linkLabel: '→ the research notebook',
     doodle: <LcmDoodle />,
     boxClass: 'hand tilt2',
   },

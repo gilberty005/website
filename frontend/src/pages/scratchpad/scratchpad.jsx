@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./scratchpad.css";
-import { DnaDoodle, CrossingDoodle, PokeballDoodle, BookDoodle, MemoryDoodle } from "../../components/doodles/Doodles";
+import { PokeballDoodle, BookDoodle, MemoryDoodle } from "../../components/doodles/Doodles";
 import { CONTINENTS, places } from "../travels/travels";
 
 /* a tiny live rendering of the actual travel map, pins and all */
@@ -28,40 +28,22 @@ const scraps = [
     linkLabel: "→ open the map",
   },
   {
-    name: "Agents that learn, not just remember",
+    name: "The Research Notebook",
     description:
-      "The live notebook of my current research: why agents with million-token memories still repeat their mistakes, and what I'm building to stop it — benchmarks, memory harnesses, and models that think in sentences.",
+      "Every research project in one spiral binding, a bookmark per chapter: the agents I'm teaching to learn from experience, the genome model I tried to crack open, and the crosswalk that warns your phone before a car finds you.",
     tags: ["research"],
     doodle: <MemoryDoodle />,
-    to: "/now",
+    to: "/notebook",
     linkLabel: "→ open the notebook",
   },
   {
-    name: "Sparse autoencoders for genomic language models",
+    name: "The Diary",
     description:
-      "A stretch in the AlQuraishi Lab teaching DNA language models to explain themselves, one sparse feature at a time. Never became a paper, but the notes were good.",
-    tags: ["research"],
-    doodle: <DnaDoodle />,
-    to: "/genomics",
-    linkLabel: "→ read the story",
-  },
-  {
-    name: "Pedestrian Safety System",
-    description:
-      "An app that watches an intersection, runs Kalman filters, and warns your phone before a car finds you. UWB localization, because GPS's ±5 meters could never (we got ±10 cm).",
-    tags: ["research"],
-    doodle: <CrossingDoodle />,
-    to: "/pedestrian",
-    linkLabel: "→ have a look",
-  },
-  {
-    name: "Pokemon: The Game of Life",
-    description:
-      "A decade of collecting little cardboard rectangles, and the memories taped to each one. Scroll the showcase :)",
+      "The non-research notebook: hobbies, stories, and whatever else sticks. Right now it holds a decade of Pokémon cards and the memories taped to each one; more entries as life happens.",
     tags: ["lifestyle"],
     doodle: <PokeballDoodle />,
-    to: "/pokemon",
-    linkLabel: "→ have a look",
+    to: "/diary",
+    linkLabel: "→ open the diary",
   },
   {
     name: "Black and White",

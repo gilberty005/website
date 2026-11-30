@@ -9,10 +9,8 @@ import { Home } from './pages/home/home.jsx';
 import { Research } from './pages/research/research.jsx';
 import { Notfound } from './pages/notfound/notfound.jsx';
 import Footer from './components/Footer/Footer';
-import { Pedestrian } from './pages/projects/project_details/pedestrian.jsx';
-import { Genomics } from './pages/projects/project_details/genomics.jsx';
-import { Now } from './pages/projects/project_details/now.jsx';
-import { Pokemon } from './pages/blog/blogs/pokemon.jsx';
+import { Notebook } from './pages/projects/project_details/notebook.jsx';
+import { Diary } from './pages/blog/blogs/diary.jsx';
 import { Novel } from './pages/novel/novel.jsx';
 import Navbar from './components/navbar/Navbar';
 import ScatterDoodles from './components/doodles/ScatterDoodles';
@@ -56,10 +54,12 @@ const RouteWrapper = () => {
             <Route path={routes.projects} element={<Navigate to={routes.scratchpad} replace />} />
             <Route path={routes.blog} element={<Navigate to={routes.scratchpad} replace />} />
             <Route path={routes.contact} element={<Contact />} />
-            <Route path={routes.pedestrian} element={<Pedestrian />} />
-            <Route path={routes.genomics} element={<Genomics />} />
-            <Route path={routes.now} element={<Now />} />
-            <Route path={routes.pokemon} element={<Pokemon />} />
+            <Route path={routes.notebook} element={<Notebook />} />
+            <Route path={routes.diary} element={<Diary />} />
+            <Route path={routes.pedestrian} element={<Navigate to={routes.notebook} replace />} />
+            <Route path={routes.genomics} element={<Navigate to={routes.notebook} replace />} />
+            <Route path={routes.now} element={<Navigate to={routes.notebook} replace />} />
+            <Route path={routes.pokemon} element={<Navigate to={routes.diary} replace />} />
             <Route path={routes.novel} element={<Novel />} />
             <Route path={routes.notFound} element={<Notfound />} />
           </Routes>

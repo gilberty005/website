@@ -89,6 +89,145 @@
     .nb-loop__note { opacity: 1; }
 }
 
+/* ——— shared frame for the per-thread sketches ——— */
+.nb-anifig { padding: 16px 14px 12px; }
+
+.nb-ani {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* ——— seq@k: independent rolls flicker, the chain builds ——— */
+.nb-seq__roll {
+    opacity: 0;
+    animation: nb-seq-blink 7s ease-in-out infinite;
+}
+
+@keyframes nb-seq-blink {
+    0%, 8% { opacity: 0; }
+    14%, 78% { opacity: 1; }
+    88%, 100% { opacity: 0; }
+}
+
+.nb-seq__s1,
+.nb-seq__a1,
+.nb-seq__s2,
+.nb-seq__a2,
+.nb-seq__s3 { opacity: 0; }
+
+.nb-seq__s1 { animation: nb-seq-s1 7s linear infinite; }
+.nb-seq__a1 { animation: nb-seq-a1 7s linear infinite; }
+.nb-seq__s2 { animation: nb-seq-s2 7s linear infinite; }
+.nb-seq__a2 { animation: nb-seq-a2 7s linear infinite; }
+.nb-seq__s3 { animation: nb-seq-s3 7s linear infinite; }
+
+@keyframes nb-seq-s1 { 0%, 6% { opacity: 0; } 11%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes nb-seq-a1 { 0%, 20% { opacity: 0; } 25%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes nb-seq-s2 { 0%, 34% { opacity: 0; } 39%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes nb-seq-a2 { 0%, 48% { opacity: 0; } 53%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes nb-seq-s3 { 0%, 62% { opacity: 0; } 67%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+
+/* ——— bela: the chart draws itself, flat line first ——— */
+.nb-curve__flat {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    animation: nb-curve-flat 8s ease-in-out infinite;
+}
+
+@keyframes nb-curve-flat {
+    0%, 4% { stroke-dashoffset: 1; opacity: 1; }
+    30%, 90% { stroke-dashoffset: 0; opacity: 1; }
+    97%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.nb-curve__rise {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    animation: nb-curve-rise 8s ease-in-out infinite;
+}
+
+@keyframes nb-curve-rise {
+    0%, 34% { stroke-dashoffset: 1; opacity: 1; }
+    64%, 90% { stroke-dashoffset: 0; opacity: 1; }
+    97%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.nb-curve__flatlabel { opacity: 0; animation: nb-curve-flatlabel 8s linear infinite; }
+.nb-curve__riselabel { opacity: 0; animation: nb-curve-riselabel 8s linear infinite; }
+
+@keyframes nb-curve-flatlabel { 0%, 28% { opacity: 0; } 34%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes nb-curve-riselabel { 0%, 62% { opacity: 0; } 68%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
+
+/* ——— fantasyclash: the beats-arrows chase each other around ——— */
+.nb-cycle__arrow {
+    opacity: 0.25;
+    animation: nb-cycle-pulse 6s linear infinite;
+}
+
+@keyframes nb-cycle-pulse {
+    0%, 28% { opacity: 1; }
+    36%, 92% { opacity: 0.25; }
+    100% { opacity: 1; }
+}
+
+/* ——— lcm: squeeze, decode, discover the leak ——— */
+.nb-lcm__squeeze {
+    animation: nb-lcm-squeeze 8s ease-in-out infinite;
+}
+
+@keyframes nb-lcm-squeeze {
+    0%, 100% { opacity: 0.35; }
+    12%, 24% { opacity: 1; }
+    36% { opacity: 0.35; }
+}
+
+.nb-lcm__concept {
+    animation: nb-lcm-concept 8s ease-in-out infinite;
+    transform-origin: 238px 62px;
+}
+
+@keyframes nb-lcm-concept {
+    0%, 14%, 40%, 100% { transform: scale(1); }
+    24% { transform: scale(1.14); }
+}
+
+.nb-lcm__decode { opacity: 0; animation: nb-lcm-decode 8s linear infinite; }
+
+@keyframes nb-lcm-decode {
+    0%, 36% { opacity: 0; }
+    44%, 92% { opacity: 1; }
+    98%, 100% { opacity: 0; }
+}
+
+.nb-lcm__leak { opacity: 0; animation: nb-lcm-leak 8s linear infinite; }
+
+@keyframes nb-lcm-leak {
+    0%, 56% { opacity: 0; }
+    62%, 92% { opacity: 1; }
+    98%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nb-seq__roll,
+    .nb-seq__s1, .nb-seq__a1, .nb-seq__s2, .nb-seq__a2, .nb-seq__s3,
+    .nb-curve__flat, .nb-curve__rise,
+    .nb-curve__flatlabel, .nb-curve__riselabel,
+    .nb-cycle__arrow,
+    .nb-lcm__squeeze, .nb-lcm__concept,
+    .nb-lcm__decode, .nb-lcm__leak { animation: none; }
+
+    .nb-seq__roll,
+    .nb-seq__s1, .nb-seq__a1, .nb-seq__s2, .nb-seq__a2, .nb-seq__s3,
+    .nb-curve__flatlabel, .nb-curve__riselabel,
+    .nb-lcm__decode, .nb-lcm__leak { opacity: 1; }
+
+    .nb-curve__flat, .nb-curve__rise { stroke-dashoffset: 0; }
+    .nb-cycle__arrow { opacity: 0.8; }
+}
+
 /* the sign-off, scribbled */
 .nb-now__closer {
     margin-top: 26px;

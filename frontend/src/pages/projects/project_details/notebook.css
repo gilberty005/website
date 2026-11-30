@@ -1,0 +1,224 @@
+/* ——— a bound notebook with ribbon bookmarks; one chapter open at a time ——— */
+
+/* the book: an actual spiral notebook — coils, ruled lines, margin rule */
+.nb-book {
+    position: relative;
+    margin-top: 34px;
+    margin-left: 14px; /* room for the coils to poke out */
+    background-color: var(--nb-card);
+    /* ruled paper */
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 30px,
+        var(--nb-grid) 30px,
+        var(--nb-grid) 31.5px
+    );
+    border: 1px solid var(--nb-pedge);
+    border-radius: 2px 10px 10px 2px;
+    box-shadow:
+        3px 3px 0 var(--nb-card), 3.5px 3.5px 0 var(--nb-pedge),
+        7px 7px 0 var(--nb-card), 7.5px 7.5px 0 var(--nb-pedge),
+        11px 13px 0 var(--nb-shadow);
+    padding: 74px clamp(20px, 5vw, 50px) 40px clamp(58px, 9vw, 86px);
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+/* the spiral binding, coiled through the left edge */
+.nb-book::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    bottom: 16px;
+    left: -13px;
+    width: 26px;
+    background-image: radial-gradient(
+        circle at 13px 18px,
+        transparent 4.5px,
+        var(--nb-ring) 5px,
+        var(--nb-ring) 7px,
+        transparent 7.5px
+    );
+    background-size: 26px 36px;
+    background-repeat: repeat-y;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* the red margin rule */
+.nb-book::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: clamp(40px, 6.5vw, 60px);
+    width: 1.5px;
+    background: var(--nb-red);
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* ribbon bookmarks hanging over the top edge */
+.nb-book__marks {
+    position: absolute;
+    top: -8px;
+    right: clamp(16px, 5vw, 44px);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    z-index: 3;
+}
+
+.nb-bmk {
+    font-family: var(--font-script);
+    font-size: 17px;
+    line-height: 1;
+    color: var(--nb-paper);
+    background: var(--bmk, var(--nb-red));
+    border: none;
+    padding: 18px 13px 20px;
+    cursor: pointer;
+    /* the forked ribbon tail */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 10px), 0 100%);
+    filter: drop-shadow(2px 3px 0 var(--nb-shadow));
+    opacity: 0.78;
+    transform: translateY(0) rotate(0.6deg);
+    transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.nb-bmk:nth-child(2) { transform: rotate(-0.8deg); }
+.nb-bmk:nth-child(3) { transform: rotate(0.9deg); }
+
+.nb-bmk:hover { opacity: 1; transform: translateY(4px); }
+
+/* the pulled bookmark: hangs lower, fully saturated */
+.nb-bmk--on,
+.nb-bmk--on:hover {
+    opacity: 1;
+    transform: translateY(12px);
+    cursor: default;
+}
+
+/* each flip of a bookmark lays down a fresh page */
+.nb-book__page {
+    animation: nb-book-turn 0.32s ease;
+}
+
+@keyframes nb-book-turn {
+    from { opacity: 0; transform: translateY(10px) rotate(0.3deg); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nb-book__page { animation: none; }
+}
+
+/* ——— chapter furniture ——— */
+.nb-chapter__head { margin-bottom: 22px; }
+
+.nb-chapter__num {
+    display: block;
+    font-family: var(--font-script);
+    font-size: 19px;
+    color: var(--nb-red);
+}
+
+/* it's an h2, but it's the chapter's title: ink, not pencil-blue */
+.nb-article .nb-chapter__title {
+    margin: 2px 0 6px;
+    font-size: 33px;
+    color: var(--nb-ink);
+}
+
+.nb-chapter__meta {
+    display: block;
+    font-family: var(--font-script);
+    font-size: 18px;
+    color: var(--nb-muted);
+}
+
+/* section headings inside a chapter */
+.nb-notebook h3 {
+    margin: 28px 0 10px;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--nb-blue);
+    font-family: var(--font-script);
+}
+
+/* chapters aren't direct children of .nb-article, so re-pencil the bullets */
+.nb-chapter > ul {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nb-chapter > ul > li {
+    position: relative;
+    padding-left: 24px;
+}
+
+.nb-chapter > ul > li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 13px;
+    height: 2px;
+    background: var(--nb-red);
+    border-radius: 2px;
+    transform: rotate(-4deg);
+}
+
+.nb-chapter > ul > li:nth-child(even)::before { transform: rotate(4deg); }
+
+/* an in-text jump to another chapter, dressed as a link */
+.nb-notebook__jump {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: var(--nb-blue);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.nb-notebook__jump:hover { color: var(--nb-red); }
+
+@media (max-width: 700px) {
+    .nb-book {
+        margin-left: 10px;
+        padding: 66px 16px 32px 44px;
+    }
+
+    .nb-book::before {
+        left: -10px;
+        width: 20px;
+        background-image: radial-gradient(
+            circle at 10px 15px,
+            transparent 3.5px,
+            var(--nb-ring) 4px,
+            var(--nb-ring) 5.5px,
+            transparent 6px
+        );
+        background-size: 20px 30px;
+    }
+
+    .nb-book::after { left: 32px; }
+
+    .nb-bmk {
+        font-size: 15px;
+        padding: 14px 10px 16px;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 8px), 0 100%);
+    }
+
+    .nb-book__marks { gap: 8px; }
+
+    .nb-article .nb-chapter__title { font-size: 28px; }
+}

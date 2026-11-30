@@ -5,15 +5,17 @@ export const routes = {
   portfolio: '/portfolio',
   scratchpad: '/scratchpad',
   travels: '/travels',
-  genomics: '/genomics',
-  now: '/now',
-  // legacy paths, redirected to the scratchpad
+  notebook: '/notebook',
+  diary: '/diary',
+  novel: '/novel',
+  // legacy paths, redirected to their new homes
   projects: '/projects',
   blog: '/blog',
   contact: '/contact',
   pedestrian: '/pedestrian',
+  genomics: '/genomics',
+  now: '/now',
   pokemon: '/pokemon',
-  novel: '/novel',
   notFound: '*',
 };
 
