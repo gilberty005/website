@@ -2,7 +2,14 @@
  * API client utility for backend communication
  */
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
+/**
+ * Production: same-origin Cloudflare Pages Functions (/api/*), regardless of
+ * any stale REACT_APP_API_URL still set in the Pages dashboard.
+ * Development: the local Express backend (backend/), unless overridden.
+ */
+const API_BASE_URL = process.env.NODE_ENV === 'development'
+  ? (process.env.REACT_APP_API_URL || 'http://localhost:3001')
+  : '';
 
 /**
  * Send contact form submission

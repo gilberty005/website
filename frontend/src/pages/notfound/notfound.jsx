@@ -25,7 +25,10 @@ const GOAL_LINES = ["top shelf!!", "bar down!!", "five-hole. filthy.", "GOAL!!"]
 const verdict = (goals) => {
     if (goals >= 5) return ["flawless. someone call the scouts.", "(and maybe a physicist.)"];
     if (goals >= 3) return ["sniper tendencies detected.", "(the goalie wants a word.)"];
-    if (goals >= 1) return ["a goal is a goal is a goal.", "(the other four were warmups.)"];
+    if (goals >= 1) {
+        const missed = TOTAL_PUCKS - goals;
+        return ["a goal is a goal is a goal.", `(the other ${missed === 1 ? 'one' : missed === 2 ? 'two' : missed === 3 ? 'three' : 'four'} ${missed === 1 ? 'was a warmup' : 'were warmups'}.)`];
+    }
     return ["the net kept moving.", "(that's my story for the benchmarks too.)"];
 };
 
