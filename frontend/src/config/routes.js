@@ -9,16 +9,11 @@ export const routes = {
   projects: '/projects',
   blog: '/blog',
   contact: '/contact',
-  lithum: '/lithum',
-  frosci: '/frosci',
   pedestrian: '/pedestrian',
   pokemon: '/pokemon',
   notFound: '*',
 };
 
 // Routes that should hide navbar and footer
-export const hideNavbarFooterRoutes = [
-  routes.lithum,
-  routes.frosci,
-];
+export const hideNavbarFooterRoutes = [];
 

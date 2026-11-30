@@ -89,7 +89,6 @@
       tags: [
         {
           name: "research",
-          color: "orange-text-gradient",
         },
       ],
       image: uwb,
@@ -105,11 +104,9 @@
       tags: [
         {
           name: "pokemon",
-          color: "blue-text-gradient",
         },
         {
           name: "lifestyle",
-          color: "green-text-gradient",
         },
       ],
       image: pokemon1,

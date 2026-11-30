@@ -6,8 +6,6 @@ import { Scratchpad } from './pages/scratchpad/scratchpad.jsx';
 import { Travels } from './pages/travels/travels.jsx';
 import { Home } from './pages/home/home.jsx';
 import { Research } from './pages/research/research.jsx';
-import { Lithum } from './pages/lithum/lithum.jsx';
-import { Frosci } from './pages/frosci/frosci.jsx';
 import { Notfound } from './pages/notfound/notfound.jsx';
 import Footer from './components/Footer/Footer';
 import { Pedestrian } from './pages/projects/project_details/pedestrian.jsx';
@@ -33,8 +31,6 @@ const RouteWrapper = () => {
         <Route path={routes.projects} element={<Navigate to={routes.scratchpad} replace />} />
         <Route path={routes.blog} element={<Navigate to={routes.scratchpad} replace />} />
         <Route path={routes.contact} element={<Contact />} />
-        <Route path={routes.lithum} element={<Lithum />} />
-        <Route path={routes.frosci} element={<Frosci />} />
         <Route path={routes.pedestrian} element={<Pedestrian />} />
         <Route path={routes.pokemon} element={<Pokemon />} />
         <Route path={routes.notFound} element={<Notfound />} />

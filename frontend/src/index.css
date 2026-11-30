@@ -299,12 +299,6 @@ textarea,
   z-index: 2;
 }
 
-.hash-span {
-  margin-top: -100px;
-  padding-bottom: 100px;
-  display: block;
-}
-
 /* a scrap ripped off a notepad — the surface every pop-up message lands on */
 .nb-scrapnote {
   background-color: var(--nb-card);
@@ -339,42 +333,6 @@ textarea,
   from { transform: translateX(-50%) translateY(-6px) rotate(-3deg) scale(0.75); opacity: 0; }
   to { transform: translateX(-50%) translateY(0) rotate(-3deg) scale(1); opacity: 1; }
 }
-
-/* ------------------------------------------------------------------ */
-/* Transitional shims: re-skin pages that still use the old utility   */
-/* classes. Remove these as each page gets its own notebook pass.     */
-/* ------------------------------------------------------------------ */
-
-.gradient__text {
-  background: none;
-  -webkit-text-fill-color: currentColor;
-  color: var(--nb-ink);
-  font-family: var(--font-script);
-  font-weight: 700;
-}
-
-.text-white, .text-white-100 { color: var(--nb-ink) !important; }
-.text-secondary, .text-gray-300 { color: var(--nb-desc) !important; }
-
-.bg-tertiary {
-  background: var(--nb-card) !important;
-  border: 2px solid var(--nb-ink);
-  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px !important;
-}
-
-.black-gradient {
-  background: var(--nb-ink) !important;
-  color: var(--nb-paper);
-}
-
-.orange-text-gradient, .pink-text-gradient { color: var(--nb-red); font-weight: 600; }
-.green-text-gradient { color: var(--nb-green); font-weight: 600; }
-.blue-text-gradient, .purple-text-gradient { color: var(--nb-blue); font-weight: 600; }
-
-/* react-vertical-timeline on paper */
-.vertical-timeline::before { background: var(--nb-ink) !important; }
-.vertical-timeline-element-date { color: var(--nb-desc) !important; opacity: 1 !important; }
-.vertical-timeline-element-content { box-shadow: 4px 6px 0 var(--nb-shadow) !important; }
 
 @media screen and (max-width: 700px) {
   .section__padding { padding: 4rem; }
