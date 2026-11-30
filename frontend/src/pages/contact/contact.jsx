@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./contact.css";
 import { submitContactForm } from "../../utils/api";
-import { StampDoodle, PlaneDoodle } from "../../components/doodles/Doodles";
+import { StampDoodle, PlaneDoodle, OwlDoodle, EnvelopeDoodle } from "../../components/doodles/Doodles";
 import EasterEgg from "../../components/EasterEgg/EasterEgg";
 
 export function Contact() {
@@ -40,14 +40,12 @@ export function Contact() {
 
    try {
      await submitContactForm(formData);
-     setStatus('sent');
-     setFormData({
-       name: "",
-       email: "",
-       subject: "",
-       message: "",
-     });
+     /* fold it, hand it to the owl, then confirm */
+     setFormData({ name: "", email: "", subject: "", message: "" });
      setCharCount(0);
+     setStatus('folding');
+     setTimeout(() => setStatus('flying'), 950);
+     setTimeout(() => setStatus('sent'), 2450);
    } catch (error) {
      console.error('Error sending message:', error);
      setStatus('fail');
@@ -89,7 +87,18 @@ export function Contact() {
      </div>
 
      <div className="content-container">
-      <div className="form-container hand tilt1">
+      {status === 'flying' && (
+        <div className="nb-letterfly" aria-hidden="true">
+          <OwlDoodle />
+          <EnvelopeDoodle />
+        </div>
+      )}
+      <div className={`form-container hand tilt1 ${
+        status === 'folding' ? 'form-container--folding'
+        : status === 'flying' ? 'form-container--hidden'
+        : status === 'sent' ? 'form-container--return'
+        : ''
+      }`}>
         <div className="nb-contact__stamp">
           <EasterEgg message="postage due: one good message.">
             <StampDoodle />

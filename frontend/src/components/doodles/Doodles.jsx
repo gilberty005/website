@@ -71,6 +71,15 @@ export const OwlDoodle = () => (
   </svg>
 );
 
+export const EnvelopeDoodle = () => (
+  <svg width="74" height="50" viewBox="0 0 74 50" aria-hidden="true">
+    <path d="M6 8 C 25 6, 50 6, 68 8 C 70 20, 70 32, 68 43 C 48 45, 26 45, 6 43 C 4 31, 4 19, 6 8 Z"
+      style={{ stroke: INK, fill: 'var(--nb-scrap)' }} strokeWidth="2.2" strokeLinejoin="round" />
+    <path d="M7 9 L37 28 L67 9" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinejoin="round" />
+    <path d="M50 18 C 54 14, 60 14, 62 18" style={{ stroke: RED }} strokeWidth="1.6" fill="none" strokeLinecap="round" />
+  </svg>
+);
+
 export const MoonIcon = () => (
   <svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true">
     <path d="M13.5 10.5 A6 6 0 1 1 7 2.2 A5 5 0 0 0 13.5 10.5 Z" style={{ stroke: INK }} strokeWidth="1.8" fill="none" strokeLinecap="round" />

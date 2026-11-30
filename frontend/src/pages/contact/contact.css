@@ -1,8 +1,56 @@
 .content-container {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
     margin: 36px 0 10px;
+}
+
+/* the send: postcard folds up, the owl carries it off */
+.form-container--folding {
+    animation: nb-fold 0.95s ease-in forwards;
+    transform-origin: 50% 25%;
+    pointer-events: none;
+}
+
+@keyframes nb-fold {
+    0% { transform: none; }
+    40% { transform: scaleY(0.52); }
+    70% { transform: scale(0.42, 0.26) rotate(-2deg); }
+    100% { transform: scale(0.15, 0.1) rotate(-4deg); opacity: 0; }
+}
+
+.form-container--hidden {
+    visibility: hidden;
+}
+
+.form-container--return {
+    animation: nb-card-return 0.5s ease;
+}
+
+@keyframes nb-card-return {
+    from { transform: translateY(14px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.nb-letterfly {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    pointer-events: none;
+    animation: nb-flyaway 1.55s ease-in forwards;
+}
+
+@keyframes nb-flyaway {
+    0% { transform: translate(-50%, -50%) rotate(0deg); opacity: 0; }
+    12% { transform: translate(-50%, -52%) rotate(-2deg); opacity: 1; }
+    35% { transform: translate(calc(-50% + 40px), calc(-50% - 50px)) rotate(4deg); opacity: 1; }
+    100% { transform: translate(calc(-50% + 480px), calc(-50% - 360px)) rotate(14deg); opacity: 0; }
 }
 
 .form-container {
