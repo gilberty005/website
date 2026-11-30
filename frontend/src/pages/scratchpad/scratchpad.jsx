@@ -2,7 +2,20 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "./scratchpad.css";
 import { projects, blogs } from "../../config/constants";
-import { DnaDoodle, PlaneDoodle } from "../../components/doodles/Doodles";
+import { DnaDoodle } from "../../components/doodles/Doodles";
+import { CONTINENTS, places } from "../travels/travels";
+
+/* a tiny live rendering of the actual travel map, pins and all */
+const MiniMap = () => (
+  <svg width="185" height="96" viewBox="0 0 1000 520" aria-hidden="true">
+    {CONTINENTS.map((d, i) => (
+      <path key={i} d={d} fill="none" stroke="var(--nb-ink)" strokeWidth="8" strokeLinejoin="round" />
+    ))}
+    {places.map((p) => (
+      <circle key={p.name} cx={p.x} cy={p.y} r="10" fill="var(--nb-red)" />
+    ))}
+  </svg>
+);
 
 // Old data stores absolute production URLs; route the internal ones through
 // the router so they work locally and don't full-reload the app.
@@ -19,7 +32,7 @@ const scraps = [
     description:
       "A hand-drawn map of everywhere the passport has dragged me. Click a pin, get a photo.",
     tags: [{ name: "travel" }],
-    doodle: <PlaneDoodle />,
+    doodle: <MiniMap />,
     source_code_link: "https://gilbertworld.com/#/travels",
     linkLabel: "→ open the map",
   },

@@ -133,6 +133,55 @@
     line-height: 1.3;
 }
 
+/* the zoom-out easter egg: each stage falls into view from very far away */
+.nb-space {
+    animation: nb-space-in 0.6s ease-out;
+    transform-box: view-box;
+}
+
+@keyframes nb-space-in {
+    from { transform: scale(2.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.nb-travels__spacenote {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    z-index: 5;
+    font-size: 23px;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: nb-pop-in 0.3s ease;
+}
+
+.nb-travels__minuswrap {
+    position: relative;
+    display: inline-flex;
+}
+
+/* the narrator's tape over the minus button */
+.nb-travels__minustape {
+    position: absolute;
+    top: -8px;
+    left: -9px;
+    right: -9px;
+    bottom: -8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transform: rotate(6deg);
+    cursor: not-allowed;
+    animation: nb-tape-fade 0.4s ease;
+}
+
+@keyframes nb-tape-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
 /* step arrows on the taped photo */
 .nb-travels__step {
     position: absolute;

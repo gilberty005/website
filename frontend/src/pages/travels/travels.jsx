@@ -7,7 +7,7 @@ import pokemon3 from "../../assets/pokemon3.png";
  * x = (lon+180)/360*1000, y = (90-lat)/180*520).
  * Add a place: { name, x, y, img (optional), caption }.
  */
-const places = [
+export const places = [
   { name: "calgary", x: 183, y: 113, img: "/travels/calgary.jpg", caption: "home. the executive in charge." },
   { name: "boulder", x: 208, y: 145, img: pokemon3, caption: "SSP summer. we chased an asteroid from here." },
   { name: "new york", x: 294, y: 142, img: "/travels/newyork.jpg", caption: "current coordinates. a very large room, mid-concert." },
@@ -34,7 +34,7 @@ const places = [
  * Coastlines sketched over the same projection, messy on purpose.
  * Vertices were plotted from real coordinates, then left wobbly.
  */
-const CONTINENTS = [
+export const CONTINENTS = [
   // north america: alaska, arctic, hudson bay, east coast, gulf, baja
   "M 39 75 L 64 55 L 111 58 L 153 58 L 194 61 L 236 64 L 267 76 L 258 95 L 264 108 L 286 98 L 319 84 L 331 92 L 342 104 L 351 120 L 334 124 L 322 118 L 325 131 L 314 131 L 303 138 L 294 143 L 290 158 L 275 169 L 278 182 L 276 188 L 269 176 L 250 176 L 231 179 L 233 204 L 247 205 L 258 198 L 261 214 L 272 225 L 279 234 L 264 228 L 247 221 L 233 214 L 208 202 L 197 182 L 195 194 L 181 176 L 175 166 L 160 151 L 156 144 L 156 123 L 144 110 L 111 90 L 78 92 L 83 84 L 39 75 Z",
   // south america
@@ -79,17 +79,106 @@ const BASE = { x: 0, y: 0, w: 1000 };
 const MIN_W = 110;
 const vh = (w) => w * 0.52;
 
+/* zooming out past the map leaves the map. the narrator objects. */
+const SPACE_NOTES = {
+  1: "huh. that's the planet now. all of it.",
+  2: "I think you're going too far.",
+  3: "this is a NOTEBOOK. about MY TRAVELS.",
+  4: "...and now everything is a dot. hope that was worth it.",
+};
+
+const SpaceStage = ({ stage }) => {
+  const ink = 'var(--nb-ink)';
+  const red = 'var(--nb-red)';
+  const blue = 'var(--nb-blue)';
+  const muted = 'var(--nb-muted)';
+  const label = { fontFamily: 'Caveat, cursive', fontSize: 24, fill: muted };
+
+  return (
+    <g key={stage} className="nb-space" style={{ transformOrigin: '500px 260px' }}>
+      {stage === 1 && (
+        <>
+          <circle cx="500" cy="260" r="185" fill="none" stroke={ink} strokeWidth="3" />
+          <path d="M 420 160 C 460 140, 500 150, 505 180 C 510 205, 470 215, 445 205 C 415 195, 400 175, 420 160 Z" fill="none" stroke={ink} strokeWidth="2" />
+          <path d="M 520 230 C 560 215, 600 235, 590 275 C 580 310, 540 320, 520 295 C 505 275, 500 245, 520 230 Z" fill="none" stroke={ink} strokeWidth="2" />
+          <path d="M 430 290 C 455 280, 475 295, 465 330 C 458 355, 430 360, 420 335 C 412 315, 415 298, 430 290 Z" fill="none" stroke={ink} strokeWidth="2" />
+          <path d="M 330 230 C 390 200, 610 200, 670 230" fill="none" stroke={blue} strokeWidth="1.5" strokeDasharray="5 6" opacity="0.6" />
+          <path d="M 330 300 C 390 330, 610 330, 670 300" fill="none" stroke={blue} strokeWidth="1.5" strokeDasharray="5 6" opacity="0.6" />
+          <circle cx="545" cy="252" r="4" fill={red} />
+          <text x="600" y="150" style={label}>your pins (all of them)</text>
+          <path d="M 598 158 C 575 180, 560 215, 550 243" fill="none" stroke={muted} strokeWidth="1.5" strokeDasharray="3 4" />
+        </>
+      )}
+      {stage === 2 && (
+        <>
+          <circle cx="240" cy="260" r="55" fill="none" stroke={red} strokeWidth="3" />
+          <path d="M240 180 V155 M240 340 V365 M160 260 H135 M320 260 H345 M185 205 L167 187 M295 205 L313 187 M185 315 L167 333 M295 315 L313 333"
+            stroke={red} strokeWidth="2" fill="none" strokeLinecap="round" />
+          {[110, 190, 290, 400].map((r, i) => (
+            <ellipse key={r} cx="240" cy="260" rx={r} ry={r * 0.45} fill="none" stroke={ink} strokeWidth="1.5" strokeDasharray="6 7" opacity="0.5" />
+          ))}
+          <circle cx="352" cy="245" r="6" fill="none" stroke={ink} strokeWidth="2" />
+          <circle cx="430" cy="235" r="9" fill={blue} />
+          <circle cx="528" cy="300" r="8" fill="none" stroke={ink} strokeWidth="2" />
+          <circle cx="625" cy="195" r="16" fill="none" stroke={ink} strokeWidth="2" />
+          <ellipse cx="625" cy="195" rx="28" ry="7" fill="none" stroke={ink} strokeWidth="1.5" />
+          <text x="465" y="190" style={label}>there. that's the map.</text>
+          <path d="M 470 198 C 455 210, 445 222, 437 230" fill="none" stroke={muted} strokeWidth="1.5" strokeDasharray="3 4" />
+        </>
+      )}
+      {stage === 3 && (
+        <>
+          <path d="M 500 260 C 540 240, 570 260, 560 295 C 545 340, 470 350, 430 310 C 385 265, 410 185, 480 165 C 570 140, 660 200, 665 280"
+            fill="none" stroke={ink} strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M 500 260 C 460 280, 430 260, 440 225 C 455 180, 530 170, 570 210 C 615 255, 590 335, 520 355 C 430 380, 340 320, 335 240"
+            fill="none" stroke={ink} strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="500" cy="260" r="14" fill="none" stroke={red} strokeWidth="2.5" />
+          {[[300, 150], [380, 110], [640, 120], [700, 330], [290, 370], [600, 400], [720, 200], [255, 250]].map(([x, y], i) => (
+            <path key={i} d={`M ${x - 7} ${y} H ${x + 7} M ${x} ${y - 7} V ${y + 7}`} stroke={muted} strokeWidth="1.5" strokeLinecap="round" />
+          ))}
+          <circle cx="585" cy="302" r="3" fill={blue} />
+          <text x="610" y="365" style={label}>you're somewhere in here. statistically.</text>
+          <path d="M 640 352 C 615 335, 600 320, 590 308" fill="none" stroke={muted} strokeWidth="1.5" strokeDasharray="3 4" />
+        </>
+      )}
+      {stage === 4 && (
+        <>
+          <circle cx="500" cy="260" r="3.5" fill={ink} />
+          <text x="530" y="225" style={label}>everything.</text>
+          <path d="M 535 232 C 520 242, 510 250, 505 256" fill="none" stroke={muted} strokeWidth="1.5" strokeDasharray="3 4" />
+        </>
+      )}
+    </g>
+  );
+};
+
 export function Travels() {
   const [active, setActive] = useState(null);
   const [view, setView] = useState(BASE);
   const viewRef = useRef(view);
   viewRef.current = view;
 
+  /* the zoom-out easter egg */
+  const [stage, setStage] = useState(0);          // 0 map · 1 earth · 2 solar · 3 galaxy · 4 dot
+  const [spaceNote, setSpaceNote] = useState(null);
+  const [spaceKey, setSpaceKey] = useState(0);
+  const [minusTaped, setMinusTaped] = useState(false);
+  const lastOut = useRef(0);
+  const stageRef = useRef(0);
+  stageRef.current = stage;
+
   /* the photo overlays the map, taped on; tearing it off dismisses it */
   const [pull, setPull] = useState(null);       // {dx,dy} while held
   const [tearing, setTearing] = useState(null); // fling vector once ripped
   const pullRef = useRef(null);
   const tearStart = useRef(null);
+
+  /* notes fade on their own once we're back on the map */
+  useEffect(() => {
+    if (!spaceNote || stage !== 0) return undefined;
+    const t = setTimeout(() => setSpaceNote(null), 2800);
+    return () => clearTimeout(t);
+  }, [spaceNote, spaceKey, stage]);
 
   /* fresh tape whenever the place changes */
   useEffect(() => {
@@ -156,6 +245,31 @@ export function Travels() {
 
   const current = places.find((p) => p.name === active) || null;
 
+  const narrate = (text) => {
+    setSpaceNote(text);
+    setSpaceKey((k) => k + 1);
+  };
+
+  const attemptZoomOut = () => {
+    const now = performance.now();
+    if (now - lastOut.current < 650) return;
+    lastOut.current = now;
+    const next = Math.min(stageRef.current + 1, 4);
+    if (next === stageRef.current) return;
+    setStage(next);
+    setActive(null);
+    narrate(SPACE_NOTES[next]);
+    if (next === 4) {
+      setTimeout(() => {
+        setStage(0);
+        setView(BASE);
+        setMinusTaped(true);
+        narrate("there. reset. and the minus button is MINE now.");
+        setTimeout(() => setSpaceNote(null), 3200);
+      }, 2200);
+    }
+  };
+
   const clampView = (v) => {
     const w = Math.min(1000, Math.max(MIN_W, v.w));
     return {
@@ -166,6 +280,14 @@ export function Travels() {
   };
 
   const zoomAt = (clientX, clientY, factor) => {
+    if (stageRef.current > 0) {
+      if (factor < 1) attemptZoomOut();
+      return;
+    }
+    if (factor < 1 && viewRef.current.w >= 999.5) {
+      attemptZoomOut();
+      return;
+    }
     const el = svgRef.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
@@ -190,6 +312,7 @@ export function Travels() {
   }, []);
 
   const onPointerDown = (e) => {
+    if (stage > 0) return;
     const el = svgRef.current;
     el.setPointerCapture(e.pointerId);
     ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -228,6 +351,10 @@ export function Travels() {
       const pts = [...ptrs.current.values()];
       const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       const factor = d / (g.d0 || 1);
+      if (factor < 0.97 && g.v.w >= 999.5) {
+        attemptZoomOut();
+        return;
+      }
       const w = Math.min(1000, Math.max(MIN_W, g.v.w / factor));
       const mx = g.v.x + ((g.mid.x - r.left) / r.width) * g.v.w;
       const my = g.v.y + ((g.mid.y - r.top) / r.height) * vh(g.v.w);
@@ -264,6 +391,14 @@ export function Travels() {
   };
 
   const zoomCenter = (factor) => {
+    if (stageRef.current > 0) {
+      if (factor < 1) attemptZoomOut();
+      return;
+    }
+    if (factor < 1 && viewRef.current.w >= 999.5) {
+      attemptZoomOut();
+      return;
+    }
     const v = viewRef.current;
     const cx = v.x + v.w / 2;
     const cy = v.y + vh(v.w) / 2;
@@ -283,7 +418,18 @@ export function Travels() {
       <div className="nb-travels__map hand tilt1">
         <div className="nb-travels__zoom script">
           <button type="button" className="hand2" onClick={() => zoomCenter(1.4)} aria-label="Zoom in">+</button>
-          <button type="button" className="hand" onClick={() => zoomCenter(1 / 1.4)} aria-label="Zoom out">−</button>
+          <span className="nb-travels__minuswrap">
+            <button type="button" className="hand" onClick={() => zoomCenter(1 / 1.4)} aria-label="Zoom out">−</button>
+            {minusTaped && (
+              <span
+                className="nb-travels__minustape nb-scrapnote script"
+                onClick={() => narrate('no.')}
+                role="presentation"
+              >
+                no.
+              </span>
+            )}
+          </span>
           <button type="button" className="hand2" onClick={() => setView(BASE)} aria-label="Reset zoom">reset</button>
         </div>
         <svg
@@ -296,11 +442,12 @@ export function Travels() {
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
         >
-          {CONTINENTS.map((d, i) => (
+          {stage > 0 && <SpaceStage stage={stage} />}
+          {stage === 0 && CONTINENTS.map((d, i) => (
             <path key={i} d={d} className="nb-travels__land" />
           ))}
 
-          {places.map((p) => {
+          {stage === 0 && places.map((p) => {
             const isActive = active === p.name;
             return (
               <g
@@ -323,7 +470,13 @@ export function Travels() {
           })}
         </svg>
 
-        {current && (
+        {spaceNote && (
+          <div key={spaceKey} className="nb-travels__spacenote nb-scrapnote script" role="status">
+            {spaceNote}
+          </div>
+        )}
+
+        {current && stage === 0 && (
           <div
             className="nb-travels__overlay"
             style={overlayStyle}
