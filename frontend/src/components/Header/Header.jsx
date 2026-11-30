@@ -5,11 +5,6 @@ import { Squiggle } from '../doodles/Doodles';
 import EasterEgg from '../EasterEgg/EasterEgg';
 import gilbert from '../../assets/photo.jpeg';
 
-const scrollToResearch = () => {
-  const el = document.getElementById('research');
-  if (el) el.scrollIntoView({ behavior: 'smooth' });
-};
-
 const Header = () => (
   <header className="nb-hero">
     <div className="nb-hero__content">
@@ -22,9 +17,6 @@ const Header = () => (
         on the other side of the world. Hard to say.
       </p>
       <div className="nb-hero__actions">
-        <button type="button" className="nb-btn nb-btn--primary hand" onClick={scrollToResearch}>
-          read the research ↓
-        </button>
         <Link to="/contact" className="nb-btn hand2">say hi →</Link>
         <span className="nb-hero__links script">
           <a href="https://github.com/gilberty005" target="_blank" rel="noopener noreferrer">github</a>
