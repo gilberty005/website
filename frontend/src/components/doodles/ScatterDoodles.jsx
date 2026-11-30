@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
-  TicTacToeSketch, RpsSketch, TossSketch, QuickMathSketch, CorrSketch, MarginGame,
+  TicTacToeSketch, RpsSketch, TossSketch, QuickMathSketch, CorrSketch, PokerSketch, MarginGame,
 } from './MarginGames';
 
 /*
@@ -186,6 +186,7 @@ const GAMES = [
   { id: 'toss', D: TossSketch, label: 'crumple the page and toss it at the bin' },
   { id: 'math', D: QuickMathSketch, label: 'play the margin arithmetic speedrun' },
   { id: 'corr', D: CorrSketch, label: 'play guess the correlation' },
+  { id: 'poker', D: PokerSketch, label: "play one hand of hold'em against the pencil" },
 ];
 
 /* like any other margin scribble, a game only sometimes got doodled here */

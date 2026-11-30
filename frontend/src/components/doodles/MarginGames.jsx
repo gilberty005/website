@@ -478,6 +478,342 @@ const CorrGuess = () => {
   );
 };
 
+/* ———————————————— one hand of hold'em, vs. a pencil that studied ———————————————— */
+
+const SUIT_GLYPH = ['♠', '♥', '♦', '♣'];
+const rankName = (r) => (r <= 10 ? String(r) : { 11: 'J', 12: 'Q', 13: 'K', 14: 'A' }[r]);
+
+const freshDeck = () => {
+  const d = [];
+  for (let r = 2; r <= 14; r++) for (let s = 0; s < 4; s++) d.push({ r, s });
+  for (let i = d.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [d[i], d[j]] = [d[j], d[i]];
+  }
+  return d;
+};
+
+/* all 21 five-card subsets of seven cards */
+const COMBO5 = (() => {
+  const out = [];
+  for (let a = 0; a < 3; a++) for (let b = a + 1; b < 4; b++) for (let c = b + 1; c < 5; c++)
+    for (let d = c + 1; d < 6; d++) for (let e = d + 1; e < 7; e++) out.push([a, b, c, d, e]);
+  return out;
+})();
+
+const evaluate5 = (cards) => {
+  const rs = cards.map((c) => c.r).sort((a, b) => b - a);
+  const flush = cards.every((c) => c.s === cards[0].s);
+  const cnt = {};
+  rs.forEach((r) => { cnt[r] = (cnt[r] || 0) + 1; });
+  const groups = Object.keys(cnt)
+    .map((r) => ({ r: +r, n: cnt[r] }))
+    .sort((a, b) => b.n - a.n || b.r - a.r);
+  let straightHigh = 0;
+  if (groups.length === 5) {
+    if (rs[0] - rs[4] === 4) straightHigh = rs[0];
+    else if (rs[0] === 14 && rs[1] === 5 && rs[1] - rs[4] === 3) straightHigh = 5;
+  }
+  let cat; let tie;
+  if (flush && straightHigh) { cat = 8; tie = [straightHigh]; }
+  else if (groups[0].n === 4) { cat = 7; tie = [groups[0].r, groups[1].r]; }
+  else if (groups[0].n === 3 && groups[1].n === 2) { cat = 6; tie = [groups[0].r, groups[1].r]; }
+  else if (flush) { cat = 5; tie = rs; }
+  else if (straightHigh) { cat = 4; tie = [straightHigh]; }
+  else if (groups[0].n === 3) { cat = 3; tie = [groups[0].r, groups[1].r, groups[2].r]; }
+  else if (groups[0].n === 2 && groups[1].n === 2) { cat = 2; tie = [groups[0].r, groups[1].r, groups[2].r]; }
+  else if (groups[0].n === 2) { cat = 1; tie = [groups[0].r, groups[1].r, groups[2].r, groups[3].r]; }
+  else { cat = 0; tie = rs; }
+  let v = cat;
+  for (let i = 0; i < 5; i++) v = v * 16 + (tie[i] || 0);
+  return v;
+};
+
+const best7 = (cs) => {
+  let best = -1;
+  for (const idx of COMBO5) {
+    const v = evaluate5(idx.map((i) => cs[i]));
+    if (v > best) best = v;
+  }
+  return best;
+};
+
+const HAND_NAMES = [
+  'high card', 'a pair', 'two pair', 'trips', 'a straight',
+  'a flush', 'a full house', 'quads', 'a straight flush',
+];
+const catOf = (v) => Math.floor(v / 16 ** 5);
+
+/* monte-carlo equity: how often these cards win against a random hand */
+const equity = (hole, board, trials) => {
+  const used = new Set([...hole, ...board].map((c) => c.r * 4 + c.s));
+  const rest = [];
+  for (let r = 2; r <= 14; r++) for (let s = 0; s < 4; s++) {
+    if (!used.has(r * 4 + s)) rest.push({ r, s });
+  }
+  const need = 2 + (5 - board.length);
+  let w = 0;
+  for (let t = 0; t < trials; t++) {
+    for (let i = 0; i < need; i++) {
+      const j = i + Math.floor(Math.random() * (rest.length - i));
+      [rest[i], rest[j]] = [rest[j], rest[i]];
+    }
+    const opp = [rest[0], rest[1]];
+    const full = board.concat(rest.slice(2, need));
+    const mine = best7([...hole, ...full]);
+    const theirs = best7([...opp, ...full]);
+    if (mine > theirs) w += 1;
+    else if (mine === theirs) w += 0.5;
+  }
+  return w / trials;
+};
+
+const PCard = ({ c, down }) => {
+  if (down) return <span className="nb-poker__card nb-poker__card--down" aria-label="face-down card" />;
+  if (!c) return <span className="nb-poker__card nb-poker__card--slot" aria-hidden="true" />;
+  const red = c.s === 1 || c.s === 2;
+  return (
+    <span className={`nb-poker__card${red ? ' nb-poker__card--red' : ''}`} aria-label={`${rankName(c.r)} of ${['spades', 'hearts', 'diamonds', 'clubs'][c.s]}`}>
+      <i>{rankName(c.r)}</i>
+      <em>{SUIT_GLYPH[c.s]}</em>
+    </span>
+  );
+};
+
+const POKER_DEAL = [
+  "ante's 3 each. the pencil has memorized every solver chart ever printed.",
+  'one hand, winner talks. the pencil always talks.',
+  'cards are out. the pencil is already counting your tells.',
+];
+const POKER_YOU_FOLD = [
+  "folded. the pencil rakes it in and won't say what it had.",
+  'surrender accepted. the ante sends its regards.',
+];
+const POKER_BOT_FOLD = [
+  "the pencil folds — and wants you to know it was 'balancing its range.'",
+  'the pencil lets it go. it seems genuinely offended.',
+];
+const POKER_BOT_BET = [
+  'the pencil bets. graphite does not blink.',
+  'a bet slides in, insufferably calm.',
+];
+const POKER_BOT_RAISE = [
+  'raised. the pencil smells something — probably weakness.',
+  'the pencil raises, and underlines it.',
+];
+const POKER_BOT_CHECK = [
+  'the pencil checks. almost certainly a trap.',
+  'checked to you. suspiciously polite.',
+];
+
+const BET_UNIT = (street) => (street < 2 ? 6 : 12);
+
+const initPokerHand = () => {
+  const deck = freshDeck();
+  return {
+    you: [deck[0], deck[2]],
+    bot: [deck[1], deck[3]],
+    stock: deck.slice(4),
+    board: [],
+    street: 0,
+    pot: 6,
+    toCall: 0,
+    raises: 0,
+    waitBot: false,
+    over: false,
+    reveal: false,
+  };
+};
+
+const STREET_NAMES = ['', 'the flop', 'the turn', 'the river'];
+
+const Poker = () => {
+  const [h, setH] = useState(initPokerHand);
+  const [msg, setMsg] = useState(() => pick(POKER_DEAL));
+  const [tally, setTally] = useState({ you: 0, pencil: 0 });
+  const timer = useRef(null);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const finish = (nh, winner, line) => {
+    nh.over = true;
+    setTally((t) => ({ ...t, [winner]: t[winner] + 1 }));
+    setMsg(line);
+    setH({ ...nh });
+  };
+
+  const showdown = (nh) => {
+    nh.reveal = true;
+    const yv = best7([...nh.you, ...nh.board]);
+    const bv = best7([...nh.bot, ...nh.board]);
+    const yn = HAND_NAMES[catOf(yv)];
+    const bn = HAND_NAMES[catOf(bv)];
+    if (yv > bv) {
+      finish(nh, 'you', pick([
+        `your ${yn} holds. the pencil demands a floor ruling.`,
+        `${yn} takes the ${nh.pot}. beginner's luck, obviously.`,
+      ]));
+    } else if (bv > yv) {
+      finish(nh, 'pencil', pick([
+        `the pencil tables ${bn}. read 'em and weep.`,
+        `${bn}. the pencil stacks your chips alphabetically.`,
+      ]));
+    } else {
+      finish(nh, 'you', 'a chop. the pencil calls it a moral victory. somehow.');
+    }
+  };
+
+  const nextStreet = (nh) => {
+    if (nh.street === 3) { showdown(nh); return; }
+    const deal = nh.street === 0 ? 3 : 1;
+    nh.board = nh.board.concat(nh.stock.slice(0, deal));
+    nh.stock = nh.stock.slice(deal);
+    nh.street += 1;
+    nh.toCall = 0;
+    nh.raises = 0;
+    setMsg(`${STREET_NAMES[nh.street]}. your move.`);
+    setH({ ...nh });
+  };
+
+  const botMove = (nh, owed) => {
+    nh.waitBot = true;
+    setH({ ...nh });
+    timer.current = setTimeout(() => {
+      const e = equity(nh.bot, nh.board, 320);
+      const u = BET_UNIT(nh.street);
+      nh.waitBot = false;
+      if (owed > 0) {
+        const potOdds = owed / (nh.pot + owed);
+        if (e < potOdds - 0.04 && Math.random() > 0.08) {
+          nh.pot += 0;
+          finish(nh, 'you', pick(POKER_BOT_FOLD));
+          return;
+        }
+        if (e > 0.7 && nh.raises < 2 && Math.random() < 0.75) {
+          nh.pot += owed + u;
+          nh.raises += 1;
+          nh.toCall = u;
+          setMsg(pick(POKER_BOT_RAISE));
+          setH({ ...nh });
+          return;
+        }
+        nh.pot += owed;
+        nextStreet(nh);
+        return;
+      }
+      const bluffing = e < 0.33 && Math.random() < 0.16;
+      if ((e > 0.6 && Math.random() < 0.85) || bluffing) {
+        nh.pot += u;
+        nh.raises += 1;
+        nh.toCall = u;
+        setMsg(pick(POKER_BOT_BET));
+        setH({ ...nh });
+        return;
+      }
+      setMsg(pick(POKER_BOT_CHECK));
+      nextStreet(nh);
+    }, 650);
+  };
+
+  const act = (type) => {
+    if (h.over || h.waitBot) return;
+    const nh = { ...h };
+    if (type === 'fold') {
+      finish(nh, 'pencil', pick(POKER_YOU_FOLD));
+      return;
+    }
+    if (type === 'call') {
+      if (nh.toCall > 0) {
+        nh.pot += nh.toCall;
+        nh.toCall = 0;
+        nextStreet(nh);
+      } else {
+        botMove(nh, 0);
+      }
+      return;
+    }
+    if (type === 'raise') {
+      const u = BET_UNIT(nh.street);
+      nh.pot += nh.toCall + u;
+      nh.toCall = 0;
+      nh.raises += 1;
+      botMove(nh, u);
+    }
+  };
+
+  const redeal = () => {
+    clearTimeout(timer.current);
+    setH(initPokerHand());
+    setMsg(pick(POKER_DEAL));
+  };
+
+  const facing = h.toCall > 0;
+  const canRaise = h.raises < 2;
+
+  return (
+    <div className="nb-poker">
+      <div className="nb-poker__row nb-poker__row--bot">
+        <span className="nb-poker__who script">the pencil</span>
+        <PCard c={h.bot[0]} down={!h.reveal} />
+        <PCard c={h.bot[1]} down={!h.reveal} />
+      </div>
+      <div className="nb-poker__board">
+        {[0, 1, 2, 3, 4].map((i) => <PCard key={i} c={h.board[i]} />)}
+      </div>
+      <div className="nb-poker__row">
+        <span className="nb-poker__who script">you</span>
+        <PCard c={h.you[0]} />
+        <PCard c={h.you[1]} />
+        <span className="nb-poker__pot script">
+          pot {h.pot}{facing ? ` · ${h.toCall} to you` : ''}
+        </span>
+      </div>
+      <p className="nb-poker__msg script" aria-live="polite">
+        {h.waitBot ? 'the pencil is thinking. loudly.' : msg}
+      </p>
+      {!h.over ? (
+        <div className="nb-poker__acts">
+          {facing && (
+            <button type="button" className="nb-poker__act script" onClick={() => act('fold')} disabled={h.waitBot}>
+              fold
+            </button>
+          )}
+          <button type="button" className="nb-poker__act script" onClick={() => act('call')} disabled={h.waitBot}>
+            {facing ? `call ${h.toCall}` : 'check'}
+          </button>
+          {canRaise && (
+            <button type="button" className="nb-poker__act script" onClick={() => act('raise')} disabled={h.waitBot}>
+              {facing ? `raise ${BET_UNIT(h.street)}` : `bet ${BET_UNIT(h.street)}`}
+            </button>
+          )}
+        </div>
+      ) : (
+        <button type="button" className="nb-margingame__again script" onClick={redeal}>
+          → deal the next one
+        </button>
+      )}
+      <p className="nb-poker__tally script">hands: you {tally.you} · {tally.pencil} pencil</p>
+    </div>
+  );
+};
+
+export const PokerSketch = () => (
+  <svg width="62" height="46" viewBox="0 0 62 46" aria-hidden="true">
+    {/* two cards, fanned */}
+    <g transform="rotate(-8 18 26)">
+      <rect x="8" y="8" width="20" height="28" rx="3" stroke={MUTED} strokeWidth="1.4" fill="none" />
+      <text x="12" y="22" fontFamily="Caveat, cursive" fontSize="12" fill={MUTED}>A</text>
+    </g>
+    <g transform="rotate(7 34 26)">
+      <rect x="24" y="7" width="20" height="28" rx="3" stroke={MUTED} strokeWidth="1.4" fill="none" />
+      <text x="28" y="21" fontFamily="Caveat, cursive" fontSize="12" fill={MUTED}>K</text>
+    </g>
+    {/* a chip */}
+    <circle cx="53" cy="34" r="7" stroke={MUTED} strokeWidth="1.4" fill="none" />
+    <circle cx="53" cy="34" r="3.4" stroke={MUTED} strokeWidth="1" fill="none" strokeDasharray="2 2" />
+  </svg>
+);
+
 /* ———————————————— the rage toss: the page is ruined, the bin waits ———————————————— */
 
 const GRUMBLE = [
@@ -696,6 +1032,7 @@ const GAME_META = {
   rps: { title: 'rock, paper, pencil', sub: 'the pencil never telegraphs', C: Rps },
   math: { title: 'quick maths', sub: 'the margin speedrun', C: QuickMath },
   corr: { title: 'guess the correlation', sub: 'statistics, by squinting', C: CorrGuess },
+  poker: { title: "one hand of hold'em", sub: 'heads-up vs. a pencil that studied', C: Poker, wide: true },
 };
 
 export const MarginGame = ({ game, onClose }) => {
@@ -717,7 +1054,7 @@ export const MarginGame = ({ game, onClose }) => {
   return (
     <div className="nb-margingame__backdrop" onClick={onClose} role="presentation">
       <div
-        className="nb-margingame"
+        className={`nb-margingame${meta.wide ? ' nb-margingame--wide' : ''}`}
         role="dialog"
         aria-label={meta.title}
         onClick={(e) => e.stopPropagation()}

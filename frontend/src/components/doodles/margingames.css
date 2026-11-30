@@ -314,6 +314,138 @@ body.nb-uncrumpling #root {
     color: var(--nb-red);
 }
 
+/* ——— one hand of hold'em ——— */
+.nb-margingame--wide { max-width: 460px; }
+
+.nb-poker__row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 6px 0;
+}
+
+.nb-poker__who {
+    font-size: 18px;
+    color: var(--nb-muted);
+    min-width: 76px;
+    text-align: right;
+    margin-right: 4px;
+}
+
+.nb-poker__pot {
+    font-size: 18px;
+    color: var(--nb-red);
+    margin-left: 10px;
+    white-space: nowrap;
+}
+
+.nb-poker__board {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin: 12px 0;
+    padding: 10px 0;
+    border-top: 1px dashed var(--nb-ring);
+    border-bottom: 1px dashed var(--nb-ring);
+}
+
+.nb-poker__card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 58px;
+    background: var(--nb-paper);
+    border: 2px solid var(--nb-ink);
+    border-radius: 8px 10px 7px 9px / 9px 7px 10px 8px;
+    color: var(--nb-ink);
+    box-shadow: 2px 3px 0 var(--nb-shadow);
+}
+
+.nb-poker__card:nth-child(odd) { transform: rotate(-1.4deg); }
+.nb-poker__card:nth-child(even) { transform: rotate(1.1deg); }
+
+.nb-poker__card i {
+    font-style: normal;
+    font-family: var(--font-script);
+    font-size: 19px;
+    line-height: 1;
+}
+
+.nb-poker__card em {
+    font-style: normal;
+    font-size: 15px;
+    line-height: 1.1;
+}
+
+.nb-poker__card--red { color: var(--nb-red); }
+
+.nb-poker__card--down {
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent 0,
+        transparent 4px,
+        var(--nb-ring) 4px,
+        var(--nb-ring) 6px
+    );
+}
+
+.nb-poker__card--slot {
+    background: none;
+    border: 1.5px dashed var(--nb-ring);
+    box-shadow: none;
+}
+
+.nb-poker__msg {
+    margin: 10px auto 8px;
+    max-width: 360px;
+    font-size: 20px;
+    color: var(--nb-ink);
+    min-height: 1.3em;
+}
+
+.nb-poker__acts {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 20px;
+}
+
+.nb-poker__act {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 21px;
+    color: var(--nb-blue);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.nb-poker__act:hover:not(:disabled) { color: var(--nb-red); }
+
+.nb-poker__act:disabled {
+    color: var(--nb-muted);
+    opacity: 0.5;
+    cursor: wait;
+    text-decoration: none;
+}
+
+.nb-poker__tally {
+    margin: 12px 0 0;
+    font-size: 17px;
+    color: var(--nb-muted);
+}
+
+@media (max-width: 480px) {
+    .nb-poker__card { width: 36px; height: 50px; }
+    .nb-poker__who { min-width: 58px; font-size: 16px; }
+}
+
 /* ——— guess the correlation ——— */
 .nb-corr__plot {
     display: block;
