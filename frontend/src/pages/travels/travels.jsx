@@ -8,14 +8,14 @@ import pokemon3 from "../../assets/pokemon3.png";
  * Add a place: { name, x, y, img (optional), caption }.
  */
 const places = [
-  { name: "calgary", x: 183, y: 113, img: "/travels/calgary.jpg", caption: "home. the executive in charge of naps." },
+  { name: "calgary", x: 183, y: 113, img: "/travels/calgary.jpg", caption: "home. the executive in charge." },
   { name: "boulder", x: 208, y: 145, img: pokemon3, caption: "SSP summer. we chased an asteroid from here." },
   { name: "new york", x: 294, y: 142, img: "/travels/newyork.jpg", caption: "current coordinates. a very large room, mid-concert." },
   { name: "tokyo", x: 888, y: 157, img: "/travels/tokyo.jpg", caption: "teamlab. the ceiling went on forever." },
   { name: "vancouver", x: 158, y: 118, img: "/travels/vancouver.jpg", caption: "deep cove. the view that made me late." },
   { name: "seattle", x: 160, y: 123, img: "/travels/seattle.jpg", caption: "cherry blossom season clocked in." },
   { name: "austin", x: 229, y: 173, img: "/travels/austin.jpg", caption: "brisket studies, summer term." },
-  { name: "san francisco", x: 160, y: 151, img: "/travels/sanfrancisco.jpg", caption: "startup this, startup that. I just want to stand under a tree." },
+  { name: "san francisco", x: 160, y: 151, img: "/travels/sanfrancisco.jpg", caption: "startup this, startup that. I just want to hug a tree." },
   { name: "toronto", x: 279, y: 134, img: "/travels/toronto.jpg", caption: "unfortunately, the night the blue jays lost game 7. still crying." },
   { name: "boston", x: 303, y: 138, img: "/travels/boston.jpg", caption: "allegedly a city. I mostly saw concerts." },
   { name: "bahamas", x: 285, y: 188, img: "/travels/bahamas.jpg", caption: "the water is not photoshopped. promise." },
@@ -24,7 +24,7 @@ const places = [
   { name: "amsterdam", x: 514, y: 109, img: "/travels/amsterdam.jpg", caption: "canals at golden hour, exactly as advertised." },
   { name: "brussels", x: 512, y: 113, img: "/travels/brussels.jpg", caption: "the waffle situation is serious here." },
   { name: "bruges", x: 509, y: 112, img: "/travels/bruges.jpg", caption: "gothic to an unreasonable degree." },
-  { name: "venice", x: 534, y: 129, img: "/travels/venice.jpg", caption: "burano. the houses could not agree on a color." },
+  { name: "venice", x: 534, y: 129, img: "/travels/venice.jpg", caption: "canal-side seating. the boats are double-parked." },
   { name: "beijing", x: 823, y: 145, img: "/travels/beijing.jpg", caption: "10,500 km from calgary. found tim hortons anyway." },
   { name: "zhengzhou", x: 816, y: 160, img: "/travels/zhengzhou.jpg", caption: "family turf. lotus season on the canal." },
   { name: "shanghai", x: 838, y: 170, img: "/travels/shanghai.jpg", caption: "the pearl tower, dressed for the evening." },
