@@ -24,9 +24,9 @@ const places = [
   { name: "amsterdam", x: 514, y: 109, img: "/travels/amsterdam.jpg", caption: "canals at golden hour, exactly as advertised." },
   { name: "brussels", x: 512, y: 113, img: "/travels/brussels.jpg", caption: "the waffle situation is serious here." },
   { name: "bruges", x: 509, y: 112, img: "/travels/bruges.jpg", caption: "gothic to an unreasonable degree." },
-  { name: "venice", x: 534, y: 129, img: "/travels/venice.jpg", caption: "a back canal at blue hour, lamps doing their best." },
+  { name: "venice", x: 534, y: 129, img: "/travels/venice.jpg", caption: "burano. the houses could not agree on a color." },
   { name: "beijing", x: 823, y: 145, img: "/travels/beijing.jpg", caption: "10,500 km from calgary. found tim hortons anyway." },
-  { name: "zhengzhou", x: 816, y: 160, img: "/travels/zhengzhou.jpg", caption: "family turf. dinner is serious business here." },
+  { name: "zhengzhou", x: 816, y: 160, img: "/travels/zhengzhou.jpg", caption: "family turf. lotus season on the canal." },
   { name: "shanghai", x: 838, y: 170, img: "/travels/shanghai.jpg", caption: "the pearl tower, dressed for the evening." },
 ];
 
@@ -90,6 +90,20 @@ export function Travels() {
   const [tearing, setTearing] = useState(null); // fling vector once ripped
   const pullRef = useRef(null);
   const tearStart = useRef(null);
+
+  /* fresh tape whenever the place changes */
+  useEffect(() => {
+    tearStart.current = null;
+    pullRef.current = null;
+    setPull(null);
+    setTearing(null);
+  }, [active]);
+
+  const step = (dir) => {
+    const i = places.findIndex((p) => p.name === active);
+    if (i === -1) return;
+    setActive(places[(i + dir + places.length) % places.length].name);
+  };
 
   const onTearDown = (e) => {
     e.stopPropagation();
@@ -223,9 +237,9 @@ export function Travels() {
 
   const onPointerUp = (e) => {
     /* pointer capture retargets click events to the svg, so pins are
-       hit-tested by hand on release instead; while a photo is taped
-       over the map, it has to be torn off before the next pin */
-    if (!didPan.current && ptrs.current.size === 1 && !active) {
+       hit-tested by hand on release instead; clicking a pin while a
+       photo is up simply swaps to that place */
+    if (!didPan.current && ptrs.current.size === 1) {
       const r = svgRef.current.getBoundingClientRect();
       const v = viewRef.current;
       const mx = v.x + ((e.clientX - r.left) / r.width) * v.w;
@@ -318,6 +332,24 @@ export function Travels() {
             onPointerUp={onTearUp}
             onPointerCancel={onTearUp}
           >
+            <button
+              type="button"
+              className="nb-travels__step nb-travels__step--prev hand script"
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={() => step(-1)}
+              aria-label="Previous place"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              className="nb-travels__step nb-travels__step--next hand2 script"
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={() => step(1)}
+              aria-label="Next place"
+            >
+              →
+            </button>
             {current.img ? (
               <figure className="nb-polaroid">
                 <span className="nb-tape nb-tape--left" aria-hidden="true"></span>
