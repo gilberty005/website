@@ -87,6 +87,29 @@ textarea:focus {
     border-bottom: 2px solid var(--nb-red);
 }
 
+/* post-send status scraps */
+.nb-sendnote {
+    margin-top: 20px;
+    max-width: 440px;
+    font-size: 21px;
+    line-height: 1.3;
+    text-align: center;
+    transform: rotate(-1.5deg);
+    animation: nb-pop-in-flat 0.3s ease;
+}
+
+.nb-sendnote a {
+    color: var(--nb-blue);
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.nb-sendnote a:hover {
+    color: var(--nb-red);
+}
+
 /* themed validation, since the browser's bubbles can't be styled */
 input.nb-invalid,
 textarea.nb-invalid {

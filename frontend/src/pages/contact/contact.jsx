@@ -15,6 +15,7 @@ export function Contact() {
  const [charCount, setCharCount] = useState(0);
  const [isSubmitting, setIsSubmitting] = useState(false);
  const [errors, setErrors] = useState({});
+ const [status, setStatus] = useState(null);   // 'sent' | 'fail'
 
  // native validation bubbles can't be themed, so the notebook does it itself
  const validate = () => {
@@ -34,21 +35,22 @@ export function Contact() {
    setErrors(errs);
    if (Object.keys(errs).length > 0) return;
 
+   setStatus(null);
    setIsSubmitting(true);
 
    try {
      await submitContactForm(formData);
-     alert("Your message has been delivered!");
-     // Clear form inputs
+     setStatus('sent');
      setFormData({
        name: "",
        email: "",
        subject: "",
        message: "",
      });
+     setCharCount(0);
    } catch (error) {
      console.error('Error sending message:', error);
-     alert(`Error: ${error.message || 'Your message was unsuccessful. Please try again later.'}`);
+     setStatus('fail');
    } finally {
      setIsSubmitting(false);
    }
@@ -58,8 +60,10 @@ export function Contact() {
    const { name, value } = e.target;
    if (name === 'message') {
     if (value.length > 3000) {
-      // Optionally, you can provide feedback to the user here
-      alert('Message cannot exceed 3000 characters.');
+      setErrors((prev) => ({
+        ...prev,
+        message: "I'm honoured you want to write this much — save the rest for a follow-up :)",
+      }));
       return;
     }
     setCharCount(value.length);
@@ -140,6 +144,17 @@ export function Contact() {
             value={isSubmitting ? "folding the paper plane..." : "mail it →"}
             disabled={isSubmitting}
           />
+          {status === 'sent' && (
+            <div className="nb-sendnote nb-scrapnote script" role="status">
+              delivered! I'll write back soon.
+            </div>
+          )}
+          {status === 'fail' && (
+            <div className="nb-sendnote nb-scrapnote script" role="alert">
+              uh oh — my magical postage seems to be broken. email me the
+              old-fashioned way: <a href="mailto:gy2322@columbia.edu">gy2322@columbia.edu</a>
+            </div>
+          )}
         </form>
       </div>
      </div>
