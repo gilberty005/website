@@ -5,7 +5,22 @@ import { chapters } from "./chapters";
 import "./novel.css";
 
 const NUM_WORDS = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
-const GAP = 56; // px between e-reader columns/pages
+const GAP = 64; // the spine: px between e-reader columns/pages
+
+/* the usual e-reader dials */
+const SIZES = [15, 16.5, 18, 19.5, 21];
+const LEADS = [
+  { label: "snug", v: 1.55 },
+  { label: "open", v: 1.75 },
+  { label: "airy", v: 2.0 },
+];
+const FONT_STACKS = {
+  book: "'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif",
+  plain: "'Work Sans', sans-serif",
+};
+
+/* the book needs room; below this the e-reader can't render honestly */
+const BOOK_MIN_VIEWPORT = "(min-width: 600px)";
 
 const getInitialMode = () => {
   try {
@@ -15,9 +30,27 @@ const getInitialMode = () => {
   }
 };
 
+const getInitialPrefs = () => {
+  const fallback = { size: 1, lead: 1, font: "book" };
+  try {
+    const saved = JSON.parse(localStorage.getItem("novel-prefs"));
+    return {
+      size: SIZES[saved.size] !== undefined ? saved.size : fallback.size,
+      lead: LEADS[saved.lead] !== undefined ? saved.lead : fallback.lead,
+      font: FONT_STACKS[saved.font] ? saved.font : fallback.font,
+    };
+  } catch (e) {
+    return fallback;
+  }
+};
+
 export function Novel() {
   const [current, setCurrent] = useState(0);
   const [mode, setMode] = useState(getInitialMode);
+  const [prefs, setPrefs] = useState(getInitialPrefs);
+  const [canBook, setCanBook] = useState(() =>
+    typeof window === "undefined" ? true : window.matchMedia(BOOK_MIN_VIEWPORT).matches
+  );
   const [spread, setSpread] = useState(0); // which open spread of the book
   const [colCount, setColCount] = useState(1); // total single pages in the chapter
   const [viewW, setViewW] = useState(0);
@@ -27,11 +60,21 @@ export function Novel() {
   const flowRef = useRef(null);
   const pendingEndRef = useRef(false); // flipping backwards lands on the chapter's last spread
 
-  /* two facing pages on a desk, one on a phone */
-  const perSpread = viewW >= 620 ? 2 : 1;
+  /* too small a screen, and the only honest rendering is the scroll */
+  const effMode = canBook && mode === "pages" ? "pages" : "scroll";
+
+  /* two facing pages on a desk, one on a narrower one */
+  const perSpread = viewW >= 680 ? 2 : 1;
   const pageW = viewW ? Math.floor((viewW - GAP * (perSpread - 1)) / perSpread) : 0;
   const flowW = perSpread * pageW + (perSpread - 1) * GAP;
   const spreadCount = Math.max(1, Math.ceil(colCount / perSpread));
+
+  useEffect(() => {
+    const mq = window.matchMedia(BOOK_MIN_VIEWPORT);
+    const onChange = (e) => setCanBook(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   const pickMode = (m) => {
     setMode(m);
@@ -43,10 +86,22 @@ export function Novel() {
     }
   };
 
+  const setPref = (key, value) => {
+    setPrefs((p) => {
+      const next = { ...p, [key]: value };
+      try {
+        localStorage.setItem("novel-prefs", JSON.stringify(next));
+      } catch (e) {
+        // non-fatal
+      }
+      return next;
+    });
+  };
+
   const goTo = (idx) => {
     setCurrent(idx);
     setSpread(0);
-    if (mode === "scroll" && readerRef.current) {
+    if (effMode === "scroll" && readerRef.current) {
       const top = readerRef.current.getBoundingClientRect().top + window.scrollY - 24;
       window.scrollTo({ top, behavior: "smooth" });
     }
@@ -54,7 +109,7 @@ export function Novel() {
 
   /* each page is one column; how wide depends on the open book */
   useLayoutEffect(() => {
-    if (mode !== "pages") return undefined;
+    if (effMode !== "pages") return undefined;
     const win = windowRef.current;
     if (!win) return undefined;
     const apply = () => {
@@ -65,14 +120,14 @@ export function Novel() {
     const ro = new ResizeObserver(apply);
     ro.observe(win);
     return () => ro.disconnect();
-  }, [mode]);
+  }, [effMode]);
 
   /* count the pages once the text has flowed into columns.
      measure the flow's own overflow: the turn wrapper is mid-flip
      (perspective transform) when this runs, which inflates the
      window's scrollWidth wildly. */
   useLayoutEffect(() => {
-    if (mode !== "pages" || !pageW) return;
+    if (effMode !== "pages" || !pageW) return;
     const flow = flowRef.current;
     if (!flow) return;
     const prev = flow.style.transform;
@@ -86,7 +141,7 @@ export function Novel() {
       pendingEndRef.current = false;
       return next;
     });
-  }, [mode, pageW, perSpread, viewH, current]);
+  }, [effMode, pageW, perSpread, viewH, current, prefs]);
 
   const stepPage = (dir) => {
     if (dir > 0) {
@@ -104,7 +159,7 @@ export function Novel() {
 
   /* arrow keys turn pages */
   useEffect(() => {
-    if (mode !== "pages") return undefined;
+    if (effMode !== "pages") return undefined;
     const onKey = (e) => {
       if (e.key === "ArrowRight") stepPage(1);
       if (e.key === "ArrowLeft") stepPage(-1);
@@ -122,6 +177,12 @@ export function Novel() {
     firstPage === lastPage
       ? `p. ${firstPage} of ${colCount}`
       : `pp. ${firstPage}–${lastPage} of ${colCount}`;
+
+  const textStyle = {
+    "--novel-fs": `${SIZES[prefs.size]}px`,
+    "--novel-lh": LEADS[prefs.lead].v,
+    "--novel-font": FONT_STACKS[prefs.font],
+  };
 
   const chapterBody = (
     <>
@@ -168,7 +229,11 @@ export function Novel() {
         </div>
       </div>
 
-      <div className="nb-novel__reader" ref={readerRef}>
+      <div
+        className={`nb-novel__reader${effMode === "pages" ? " nb-novel__reader--book" : ""}`}
+        ref={readerRef}
+        style={textStyle}
+      >
         <nav className="nb-novel__tabs script" aria-label="chapters">
           {chapters.map((ch, i) => (
             <button
@@ -182,26 +247,64 @@ export function Novel() {
           ))}
         </nav>
 
-        <div className="nb-novel__modes script">
-          read as:{" "}
-          <button
-            type="button"
-            className={mode === "pages" ? "nb-novel__mode--on" : ""}
-            onClick={() => pickMode("pages")}
-          >
-            pages
-          </button>
-          {" / "}
-          <button
-            type="button"
-            className={mode === "scroll" ? "nb-novel__mode--on" : ""}
-            onClick={() => pickMode("scroll")}
-          >
-            one long scroll
-          </button>
+        <div className="nb-novel__toolbar script">
+          <div className="nb-novel__dials">
+            <span className="nb-novel__dialname">Aa</span>
+            <button
+              type="button"
+              aria-label="smaller text"
+              onClick={() => setPref("size", prefs.size - 1)}
+              disabled={prefs.size === 0}
+            >
+              −
+            </button>
+            <button
+              type="button"
+              aria-label="bigger text"
+              onClick={() => setPref("size", prefs.size + 1)}
+              disabled={prefs.size === SIZES.length - 1}
+            >
+              +
+            </button>
+            <span className="nb-novel__dialsep">·</span>
+            <button
+              type="button"
+              onClick={() => setPref("lead", (prefs.lead + 1) % LEADS.length)}
+            >
+              lines: {LEADS[prefs.lead].label}
+            </button>
+            <span className="nb-novel__dialsep">·</span>
+            <button
+              type="button"
+              onClick={() => setPref("font", prefs.font === "book" ? "plain" : "book")}
+            >
+              type: {prefs.font === "book" ? "bookish" : "plain"}
+            </button>
+          </div>
+
+          {canBook && (
+            <div className="nb-novel__modes">
+              read as:{" "}
+              <button
+                type="button"
+                className={effMode === "pages" ? "nb-novel__mode--on" : ""}
+                onClick={() => pickMode("pages")}
+              >
+                pages
+              </button>
+              {" / "}
+              <button
+                type="button"
+                className={effMode === "scroll" ? "nb-novel__mode--on" : ""}
+                onClick={() => pickMode("scroll")}
+              >
+                one long scroll
+              </button>
+            </div>
+          )}
         </div>
 
-        {mode === "pages" ? (
+        {effMode === "pages" ? (
           <article className="nb-novel__pagebody nb-novel__pagebody--book">
             <div
               className={`nb-ereader${perSpread === 2 ? " nb-ereader--spread" : ""}`}

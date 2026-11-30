@@ -96,13 +96,54 @@
 
 .nb-novel__tab--on:hover { color: var(--nb-paper); border-color: var(--nb-ink); }
 
-/* the reading-mode picker, pencilled in the corner */
-.nb-novel__modes {
-    text-align: right;
+/* the toolbar: e-reader dials on the left, the mode picker on the right */
+.nb-novel__toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 22px;
+    flex-wrap: wrap;
     font-family: var(--font-script);
     font-size: 18px;
     color: var(--nb-muted);
-    margin: -14px 0 14px;
+    margin: -14px 0 16px;
+}
+
+.nb-novel__dials {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+}
+
+.nb-novel__dialname {
+    font-family: 'Iowan Old Style', Palatino, Georgia, serif;
+    font-size: 16px;
+    color: var(--nb-muted);
+}
+
+.nb-novel__dialsep { opacity: 0.6; }
+
+.nb-novel__dials button {
+    font-family: var(--font-script);
+    font-size: 18px;
+    background: none;
+    border: none;
+    padding: 0 3px;
+    color: var(--nb-blue);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.nb-novel__dials button:hover:not(:disabled) { color: var(--nb-red); }
+
+.nb-novel__dials button:disabled {
+    color: var(--nb-muted);
+    opacity: 0.45;
+    cursor: default;
+    text-decoration: none;
 }
 
 .nb-novel__modes button {
@@ -130,10 +171,20 @@
 /* ——— e-reader mode: an open book, two facing pages, text flowing into columns ——— */
 .nb-novel__pagebody.nb-novel__pagebody--book { max-width: none; }
 
+/* the open book deserves a wider desk than the article column */
+.nb-novel__reader--book {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 36px));
+    padding-left: clamp(26px, 4vw, 54px);
+    padding-right: clamp(26px, 4vw, 54px);
+}
+
 .nb-ereader {
     position: relative;
     overflow: hidden;
-    height: min(62vh, 540px);
+    height: min(66vh, 600px);
 }
 
 /* the crease where the two pages meet */
@@ -222,7 +273,7 @@
 .nb-novel__pagebody {
     max-width: 620px;
     margin: 0 auto;
-    font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+    font-family: var(--novel-font, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif);
     animation: nb-novel-pageturn 0.35s ease;
 }
 
@@ -251,10 +302,11 @@
     margin: 10px 0 30px;
 }
 
-.nb-novel__para {
-    margin: 0;
-    font-size: 17.5px;
-    line-height: 1.78;
+/* .nb-novel prefix outranks index.css's .nb-article p sizing */
+.nb-novel .nb-novel__para {
+    margin: 0 0 0.85em;
+    font-size: var(--novel-fs, 16.5px);
+    line-height: var(--novel-lh, 1.75);
     color: var(--nb-ink);
     text-indent: 1.7em;
     text-align: justify;
@@ -262,13 +314,13 @@
     -webkit-hyphens: auto;
 }
 
-.nb-novel__para--lead { text-indent: 0; }
+.nb-novel .nb-novel__para--lead { text-indent: 0; }
 
 .nb-novel__para--lead::first-letter {
     float: left;
-    font-size: 58px;
+    font-size: 3.4em;
     line-height: 0.82;
-    padding: 6px 8px 0 0;
+    padding: 5px 8px 0 0;
     color: var(--nb-red);
 }
 
@@ -339,5 +391,5 @@
 
     .nb-novel__tabs { margin-top: -34px; flex-wrap: wrap; }
 
-    .nb-novel__para { text-align: left; }
+    .nb-novel .nb-novel__para { text-align: left; }
 }
