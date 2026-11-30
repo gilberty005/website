@@ -852,7 +852,7 @@ export function Notfound() {
                 <h1 className="script">...okay. there WAS a game. shootout practice, pen edition.</h1>
                 <p className="nf-controls script">draw a hockey stick (handle → blade)</p>
                 <DrawShotGame onGameOver={setLastRun} onRestart={() => setLastRun(null)} />
-                <ScoreBoard lastRun={lastRun} />
+                {lastRun && <ScoreBoard lastRun={lastRun} />}
                 <Link to="/" className="nb-btn hand2 nf-home">tape the page back → home</Link>
             </div>
         );
