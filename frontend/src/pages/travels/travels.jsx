@@ -111,19 +111,40 @@ const SpaceStage = ({ stage }) => {
       )}
       {stage === 2 && (
         <>
-          <circle cx="240" cy="260" r="55" fill="none" stroke={red} strokeWidth="3" />
-          <path d="M240 180 V155 M240 340 V365 M160 260 H135 M320 260 H345 M185 205 L167 187 M295 205 L313 187 M185 315 L167 333 M295 315 L313 333"
+          {/* the sun, slightly too pleased with itself */}
+          <circle cx="140" cy="260" r="52" fill="none" stroke={red} strokeWidth="3" />
+          <path d="M140 188 V166 M140 332 V354 M64 260 H42 M216 260 H238 M88 208 L72 192 M192 208 L208 192 M88 312 L72 328 M192 312 L208 328"
             stroke={red} strokeWidth="2" fill="none" strokeLinecap="round" />
-          {[110, 190, 290, 400].map((r, i) => (
-            <ellipse key={r} cx="240" cy="260" rx={r} ry={r * 0.45} fill="none" stroke={ink} strokeWidth="1.5" strokeDasharray="6 7" opacity="0.5" />
+          {/* orbits */}
+          {[90, 150, 215, 285, 360, 450, 560, 660].map((r) => (
+            <ellipse key={r} cx="140" cy="260" rx={r} ry={r * 0.42} fill="none"
+              stroke={ink} strokeWidth="1.4" strokeDasharray="6 8" opacity="0.4" />
           ))}
-          <circle cx="352" cy="245" r="6" fill="none" stroke={ink} strokeWidth="2" />
-          <circle cx="430" cy="235" r="9" fill={blue} />
-          <circle cx="528" cy="300" r="8" fill="none" stroke={ink} strokeWidth="2" />
-          <circle cx="625" cy="195" r="16" fill="none" stroke={ink} strokeWidth="2" />
-          <ellipse cx="625" cy="195" rx="28" ry="7" fill="none" stroke={ink} strokeWidth="1.5" />
-          <text x="465" y="190" style={label}>there. that's the map.</text>
-          <path d="M 470 198 C 455 210, 445 222, 437 230" fill="none" stroke={muted} strokeWidth="1.5" strokeDasharray="3 4" />
+          {/* the lineup, each actually on its orbit */}
+          <circle cx="214" cy="238" r="4" fill={ink} />
+          <circle cx="270" cy="292" r="6.5" fill="none" stroke={ink} strokeWidth="2" />
+          <circle cx="348" cy="237" r="7.5" fill={blue} />
+          <circle cx="304" cy="358" r="5" fill="none" stroke={red} strokeWidth="2" />
+          <circle cx="458" cy="189" r="15" fill="none" stroke={ink} strokeWidth="2.2" />
+          <path d="M 444 185 C 452 189, 464 189, 472 185" stroke={ink} strokeWidth="1.5" fill="none" />
+          <circle cx="568" cy="318" r="12" fill="none" stroke={ink} strokeWidth="2.2" />
+          <ellipse cx="568" cy="318" rx="26" ry="6.5" fill="none" stroke={ink} strokeWidth="1.6"
+            transform="rotate(-14 568 318)" />
+          <circle cx="694" cy="227" r="8" fill="none" stroke={ink} strokeWidth="2" />
+          <circle cx="790" cy="308" r="7" fill="none" stroke={blue} strokeWidth="2" />
+          {/* a comet, late for something */}
+          <circle cx="742" cy="118" r="4.5" fill="none" stroke={ink} strokeWidth="2" />
+          <path d="M 749 113 L 802 84 M 748 121 L 798 102" stroke={muted} strokeWidth="1.5"
+            fill="none" strokeDasharray="4 5" strokeLinecap="round" />
+          {/* stray stars */}
+          {[[880, 180], [920, 350], [850, 450], [640, 460]].map(([x, y], i) => (
+            <path key={i} d={`M ${x - 6} ${y} H ${x + 6} M ${x} ${y - 6} V ${y + 6}`}
+              stroke={muted} strokeWidth="1.4" strokeLinecap="round" />
+          ))}
+          {/* the point of all this */}
+          <text x="390" y="155" style={label}>there. that's the map.</text>
+          <path d="M 400 163 C 380 185, 364 210, 353 228" fill="none" stroke={muted}
+            strokeWidth="1.5" strokeDasharray="3 4" />
         </>
       )}
       {stage === 3 && (
