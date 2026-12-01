@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { HashRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Contact } from './pages/contact/contact.jsx';
 import { Portfolio } from './pages/portfolio/portfolio.jsx';
@@ -16,6 +16,90 @@ import Navbar from './components/navbar/Navbar';
 import ScatterDoodles from './components/doodles/ScatterDoodles';
 import { routes, hideNavbarFooterRoutes } from './config/routes';
 
+/* what each page tells search engines; the homepage's copy also lives
+   statically in public/index.html for crawlers that skip javascript */
+const SITE_URL = 'https://gilbertworld.com';
+const DEFAULT_META = {
+  title: 'Gilbert Yang — research notebook',
+  desc: "Columbia senior researching whether LLM agents can learn from experience. Papers, benchmarks, travels, and a hand-drawn notebook of side quests.",
+};
+const PAGE_META = {
+  '/': DEFAULT_META,
+  '/research': {
+    title: 'Research — Gilbert Yang',
+    desc: 'Papers and preprints on agent learning: Seq@K sequential-feedback evaluation, the BELA experiential-learning benchmarks, and FantasyClash strategic reasoning.',
+  },
+  '/portfolio': {
+    title: 'Portfolio — Gilbert Yang',
+    desc: 'Selected engineering and research work by Gilbert Yang.',
+  },
+  '/scratchpad': {
+    title: 'Scratchpad — Gilbert Yang',
+    desc: 'Side quests and loose ink: the research notebook, the diary, a hand-drawn travel map, and a high-school novel being re-edited in public.',
+  },
+  '/travels': {
+    title: 'Travels — Gilbert Yang',
+    desc: 'A hand-drawn world map of everywhere the passport has dragged me. Click a pin, get a photo.',
+  },
+  '/notebook': {
+    title: 'The Research Notebook — Gilbert Yang',
+    desc: 'Three chapters of research in one spiral binding: agents that learn from experience, sparse autoencoders for genomic language models, and a UWB pedestrian-safety system.',
+  },
+  '/diary': {
+    title: 'The Diary — Gilbert Yang',
+    desc: 'The non-research notebook: a decade of Pokémon cards and the memories taped to each one, with more entries as life happens.',
+  },
+  '/novel': {
+    title: 'Black and White, a novel — Gilbert Yang',
+    desc: 'The novel I wrote in high school, typeset into a two-page e-reader and re-edited chapter by chapter.',
+  },
+  '/contact': {
+    title: 'Contact — Gilbert Yang',
+    desc: 'Say hi. The form reaches a real inbox.',
+  },
+};
+
+const setHeadTag = (selector, create, mutate) => {
+  let el = document.head.querySelector(selector);
+  if (!el) {
+    el = create();
+    document.head.appendChild(el);
+  }
+  mutate(el);
+};
+
+const applyMeta = (pathname) => {
+  const meta = PAGE_META[pathname];
+  const { title, desc } = meta || { title: 'page not found — Gilbert Yang', desc: DEFAULT_META.desc };
+  document.title = title;
+  setHeadTag('meta[name="description"]', () => {
+    const m = document.createElement('meta');
+    m.name = 'description';
+    return m;
+  }, (m) => { m.content = desc; });
+  setHeadTag('link[rel="canonical"]', () => {
+    const l = document.createElement('link');
+    l.rel = 'canonical';
+    return l;
+  }, (l) => { l.href = SITE_URL + (meta ? pathname : '/'); });
+  setHeadTag('meta[property="og:title"]', () => {
+    const m = document.createElement('meta');
+    m.setAttribute('property', 'og:title');
+    return m;
+  }, (m) => { m.content = title; });
+  setHeadTag('meta[property="og:url"]', () => {
+    const m = document.createElement('meta');
+    m.setAttribute('property', 'og:url');
+    return m;
+  }, (m) => { m.content = SITE_URL + (meta ? pathname : '/'); });
+  /* keep 404s (and anything unrecognized) out of the index */
+  setHeadTag('meta[name="robots"]', () => {
+    const m = document.createElement('meta');
+    m.name = 'robots';
+    return m;
+  }, (m) => { m.content = meta ? 'index,follow' : 'noindex'; });
+};
+
 /* each route is a sheet: the old one rips up and off the pad,
    the new one lays down in its place */
 const pageFlip = {
@@ -30,6 +114,7 @@ const RouteWrapper = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    applyMeta(location.pathname);
   }, [location.pathname]);
 
   return (

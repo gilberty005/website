@@ -92,7 +92,7 @@
         },
       ],
       image: uwb,
-      source_code_link: "https://gilbertworld.com/#/pedestrian",
+      source_code_link: "https://gilbertworld.com/notebook",
     },
   ];
 
@@ -110,7 +110,7 @@
         },
       ],
       image: pokemon1,
-      source_code_link: "https://gilbertworld.com/#/pokemon",
+      source_code_link: "https://gilbertworld.com/diary",
     },
   ];
   

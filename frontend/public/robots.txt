@@ -1,3 +1,5 @@
-# https://www.robotstxt.org/robotstxt.html
+# every page is welcome to visitors, crawlers included
 User-agent: *
 Disallow:
+
+Sitemap: https://gilbertworld.com/sitemap.xml
