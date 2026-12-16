@@ -39,16 +39,6 @@ const LoopFigure = () => (
       <text x="110" y="101" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="17" style={{ fill: MUTED }}>
         no notes
       </text>
-      {/* a different sin, every single lap */}
-      <text className="nb-loop__sin nb-loop__sin--1" x="166" y="124" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: RED }}>
-        retries the failed call
-      </text>
-      <text className="nb-loop__sin nb-loop__sin--2" x="166" y="124" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: RED }}>
-        re-adds the fixed bug
-      </text>
-      <text className="nb-loop__sin nb-loop__sin--3" x="166" y="124" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: RED }}>
-        re-asks the question
-      </text>
       <text x="110" y="186" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="19" style={{ fill: INK }}>
         remembers the past
       </text>
@@ -77,14 +67,10 @@ const LoopFigure = () => (
         learns from it
       </text>
 
-      {/* between the two */}
-      <text x="260" y="100" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="17" style={{ fill: MUTED }}>
-        vs.
-      </text>
     </svg>
     <figcaption>
-      same loop, same stumble — but only one of them writes it down. laps two and three go
-      differently.
+      two agents on the same repeated task. the one on the left makes its mistake every lap;
+      the one on the right writes the lesson down after lap one and stops making it.
     </figcaption>
   </figure>
 );
@@ -150,14 +136,10 @@ const SeqFigure = () => (
           &ldquo;too slow now&rdquo;
         </text>
       </g>
-      <text className="nb-reg__sum" x="260" y="206" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="18" style={{ fill: RED }}>
-        fix one thing, break another
-      </text>
     </svg>
     <figcaption>
-      the pattern I kept finding in the revision trajectories: feedback gets obeyed, but progress
-      isn't monotone — scores stall not because models won't listen, but because they can't hold
-      their ground while listening
+      three attempts from a typical revision trajectory. the feedback is followed each time,
+      and each fix breaks a requirement that was already passing.
     </figcaption>
   </figure>
 );
@@ -212,8 +194,8 @@ const CurveFigure = () => (
       </g>
     </svg>
     <figcaption>
-      the memory harness, which is what finally bent the learning curve: beliefs the agent can't
-      source get dropped, and the unresolved rows decide what it asks next episode
+      the memory harness. each belief is stored with the evidence that produced it, and the
+      unresolved rows decide what the agent asks about next episode.
     </figcaption>
   </figure>
 );
@@ -269,8 +251,8 @@ const CycleFigure = () => (
       </text>
     </svg>
     <figcaption>
-      the experiment that isolates the bottleneck: same rival, same game, and the only difference
-      is whether the agent gets the strategy or has to read it off the game tape
+      the same rival under two conditions. told the rival's strategy, the agent counters it and
+      wins; shown only the rival's moves, it fails to infer the strategy and loses.
     </figcaption>
   </figure>
 );
@@ -333,9 +315,8 @@ const LcmFigure = () => (
       </g>
     </svg>
     <figcaption>
-      the fidelity cliff, measured: abstraction holds at statement length and leaks at program
-      length, and decoder-only fine-tuning moved the cliff without flattening it — hence the
-      current experiment, tuning encoder and decoder together
+      the same encoder and decoder at three lengths. a statement survives the round trip; a
+      program comes back with errors that keep it from running.
     </figcaption>
   </figure>
 );
@@ -362,9 +343,6 @@ const SaeFigure = () => (
     >
       <text x="12" y="16" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: MUTED }}>
         the feature dictionary
-      </text>
-      <text x="428" y="16" textAnchor="end" fontFamily="Caveat, cursive" fontSize="13" style={{ fill: MUTED }}>
-        (thousands)
       </text>
       {DICT.map((f, i) => {
         const x = 30 + i * 32;
@@ -417,9 +395,9 @@ const SaeFigure = () => (
       </text>
     </svg>
     <figcaption>
-      the dream and the fight on one napkin: as the window crosses exon, splice junction, intron,
-      a different <em>nameable</em> feature should fire — and the circled twins are the failure
-      mode we fought, two dictionary entries that collapsed into the same concept
+      the idea: as the model reads across exon, splice site, and intron, a different nameable
+      feature should fire. the circled pair is feature collapse — two dictionary entries that
+      learned the same thing.
     </figcaption>
   </figure>
 );
@@ -455,7 +433,7 @@ const UwbFigure = () => (
       <path d="M118 134 V156 M118 156 L112 170 M118 156 L124 170 M118 140 L110 148 M118 140 L126 148" style={{ stroke: INK }} strokeWidth="2" fill="none" strokeLinecap="round" />
       <ellipse className="nb-uwb__blob" cx="130" cy="136" rx="88" ry="46" style={{ stroke: RED }} strokeWidth="2" fill="none" strokeDasharray="7 6" />
       <text x="130" y="56" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="14" style={{ fill: RED }}>
-        &ldquo;you're somewhere in here, probably&rdquo;
+        &ldquo;somewhere in here&rdquo;
       </text>
 
       {/* ——— uwb: four anchors, one answer ——— */}
@@ -485,14 +463,10 @@ const UwbFigure = () => (
         &ldquo;right there.&rdquo;
       </text>
 
-      <text x="260" y="218" textAnchor="middle" fontFamily="Caveat, cursive" fontSize="15" style={{ fill: MUTED }}>
-        a warning that can't tell curb from crosswalk isn't a warning
-      </text>
     </svg>
     <figcaption>
-      the whole case for UWB in one sketch: the danger zone is meters wide, so a &plusmn;5m fix
-      answers the only question that matters — which side of the curb? — with a shrug; four
-      anchors and least-squares answer it to a hand's width
+      GPS places a pedestrian within about five meters, a range that spans the sidewalk and the
+      road. four UWB anchors and least squares place them within about ten centimeters.
     </figcaption>
   </figure>
 );
@@ -564,9 +538,8 @@ export function Notebook() {
       </span>
 
       <p>
-        Three chapters, three labs, one habit: picking a system nobody fully understands and
-        poking it until it confesses something. The ribbons are bookmarks — pull one to flip to
-        that chapter. It opens where the ink is still wet.
+        Every research project I've worked on, bound together. The ribbons are bookmarks; the
+        book opens to the current chapter, and the earlier chapters are how I got here.
       </p>
 
       <div className="nb-book">
@@ -599,128 +572,116 @@ export function Notebook() {
               </div>
 
               <p>
-                Here's a thing that bothers me. Give an agent a context window with a million
-                tokens of its own history, and it will still happily retry the tool call that
-                failed thirty seconds ago, reintroduce the bug it patched this morning, and
-                re-ask a question whose answer is sitting a few thousand tokens up. The past is{' '}
-                <em>right there</em>. Having it in context and having learned from it turn out to
-                be very different things — and that gap is what my current research keeps
-                circling: how agents pull transferable knowledge out of experience, how they
-                should store it, and how it should steer the next decision.
+                An agent with a million tokens of context will still retry a tool call that
+                failed a minute ago, reintroduce a bug it fixed that morning, and ask a question
+                it already got answered. The history is all there in the context window. What's
+                missing is whatever turns history into a lesson. My current research is about
+                that gap: how agents extract knowledge from experience, how they should store
+                it, and how it should change the next decision.
               </p>
 
               <LoopFigure />
 
               <p>
-                Over the past two years this has turned into three threads — feedback,
-                experience, and rivals — each one a different place where an agent should be
-                learning and measurably isn't. Here's the tour, sketches included.
+                Over the past two years this has become three projects: learning from feedback,
+                learning from experience, and learning from rivals.
               </p>
 
               <h3>thread one · learning from feedback</h3>
               <p>
-                The standard way to measure a model is Pass@K: sample K independent attempts,
-                count it a win if any lands. But nobody gets good at anything by rerolling. You
-                attempt, someone tells you what's broken, and the next attempt is supposed to be
-                better. So we built Seq@K, which scores models over K <em>sequential</em>{' '}
-                attempts, each conditioned on feedback about the last failure — measuring exactly
-                the thing Pass@K averages away.
+                Pass@K measures success across K independent samples: generate K attempts, count
+                the problem solved if any of them works. The model never sees its own failures.
+                Seq@K, which we built as the complement, scores success within K{' '}
+                <em>sequential</em> attempts, with feedback after each failure. It isolates the
+                ability Pass@K averages away: refinement.
               </p>
               <p>
-                Making that measurement real meant building scalable evaluation infrastructure on
-                AWS and designing 12 flavors of feedback — from a bare &ldquo;wrong&rdquo; to a
-                detailed critique — then running them across 18 models and 9 benchmarks. The
-                aggregate numbers were interesting; the autopsies were better. I read several
-                hundred revision trajectories by hand and kept seeing the same two failures:
-                models that shrug off a correction entirely, and models that fix the flagged
-                problem while quietly breaking a requirement they had already satisfied.
-                Refinement isn't just taking feedback — it's holding onto your progress while you
-                do.
+                To run it I built evaluation infrastructure on AWS, designed 12 feedback modes
+                ranging from a bare verdict to a detailed critique, and evaluated 18 models on 9
+                benchmarks. The rankings come out differently than Pass@K's, and the revision
+                trajectories say why. I read several hundred of them, and two failures repeat:
+                the model ignores the correction, or it fixes the flagged problem and breaks a
+                requirement it had already satisfied. Improving on feedback requires holding
+                your earlier progress at the same time, and models are bad at the second half.
               </p>
 
               <SeqFigure />
 
               <h3>thread two · learning from experience</h3>
               <p>
-                A professional's tenth client benefits from the first nine. An agent's tenth
-                episode usually doesn't — because almost every benchmark, even the multi-turn
-                ones, grades each task in isolation and never asks whether the agent is improving{' '}
-                <em>across</em> them. BELA is my attempt to ask. I engineered interactive
-                shopping environments — 2B composable setups from 71K products and a million
-                simulated shoppers — where the recommendation task changes every episode but the
-                customer and their tastes persist. To learn, an agent has to infer preferences
-                from dialogue and browsing behavior, then actually carry them forward.
+                A professional's tenth client benefits from the first nine. Most agent
+                benchmarks can't measure anything like that, because they grade each task
+                independently, so I built BELA to measure it directly. It generates interactive
+                shopping environments — two billion possible configurations from 71K products
+                and a million simulated customers — where the recommendation task changes every
+                episode but the customer and their preferences persist. An agent that learns
+                should recommend better in episode ten than in episode one.
               </p>
               <p>
-                The models flatlined across episodes, which raised an uncomfortable question: is
-                that their failure, or my benchmark's? So I built positive controls — agents that
-                ask deliberate, information-seeking questions — and showed optimal
-                recommendations were reachable. The ceiling was fine; the learning wasn't.
-                Breaking learning into evidence synthesis, belief updating, and action selection
-                exposed leaks at every stage, and that diagnosis became a memory harness: track
-                each inferred preference, pin it to the evidence behind it, and steer exploration
-                toward preferences still unresolved. The learning curve finally bent upward. The
-                follow-up with Capital One Research pushes the same question onto a real web
-                store, where the agent has to look and click, not just read — and where I
-                borrowed blinded human comparisons from the behavioral sciences to check that our
-                simulated shoppers behave like people at all.
+                Frontier models mostly don't. Their performance across episodes came out flat,
+                which made me question whether the benchmark was even solvable, so I built
+                positive controls: an agent that asks deliberate, information-seeking questions
+                reaches near-optimal recommendations. The problem is in the learning. Breaking
+                it into evidence synthesis, belief updating, and action selection showed
+                failures at each stage, and that analysis became a memory harness that records
+                each inferred preference with the evidence behind it and directs questions at
+                the preferences still unresolved. With the harness, performance improves across
+                episodes. The follow-up with Capital One Research moves the same setup onto a
+                full web store, where the agent browses and clicks instead of reading text; for
+                that one I also ran blinded human comparisons to check that our simulated
+                customers behave enough like real ones.
               </p>
 
               <CurveFigure />
 
               <h3>thread three · learning from rivals</h3>
               <p>
-                Most strategic-reasoning benchmarks live in stylized games with tidy payoffs.
-                Real competition is noisier and meaner, which is roughly why I — armed with an
-                economics habit I can't shake — proposed FantasyClash: LLM agents playing fantasy
-                hockey against each other. Budget-constrained auctions for players, weekly lineup
-                decisions, parimutuel betting, with payoffs driven by 16 anonymized NHL seasons
-                of real performances. Partial observability and randomness included at no extra
-                charge.
+                Benchmarks for strategic reasoning mostly use small stylized games. Fantasy
+                sports have the properties those games leave out — partial observability, noisy
+                outcomes, budgets — and I had an economics background looking for a use, so I
+                proposed FantasyClash: LLM agents compete in fantasy hockey through player
+                auctions, lineup decisions, and parimutuel betting, with payoffs computed from
+                16 anonymized NHL seasons of real performances.
               </p>
               <p>
-                I wrote seven interpretable strategies and ran them against each other, and the
-                win rates came back non-transitive — strategy A beats B beats C beats A. No best
-                build, only best responses, which means reading your opponent is the whole game.
-                Then the clean experiment: when I handed an agent its rival's strategy outright,
-                it adapted and exploited it. When I asked it to infer the same strategy from
-                watching the rival play, it couldn't. The bottleneck isn't the game theory —
-                it's, once again, extracting knowledge from experience.
+                I wrote seven interpretable strategies and played them against each other. The
+                win rates are non-transitive: A beats B, B beats C, C beats A. There is no best
+                strategy, only best responses, so reading your opponent is the whole game. The
+                experiment that mattered was separating two abilities. Given a rival's strategy
+                in writing, agents adapt and win. Asked to infer the same strategy from the
+                rival's observed moves, they can't. The limit is not in exploiting information
+                about an opponent. It is in extracting that information from experience.
               </p>
 
               <CycleFigure />
 
               <h3>on the bench right now</h3>
               <p>
-                All three threads end at the same door: agents are bad at compressing what
-                happened into something reusable. So lately I've been training Large Concept
-                Models — autoregressive models that operate over sentence-level embeddings
-                instead of individual tokens. The bet is that thinking in bigger units is the
-                right granularity for lessons; the worry is that abstraction quietly throws away
-                detail. With code, the worry is winning: decoding those sentence vectors back to
-                text loses exactly the syntax that makes a program run. Fine-tuning the decoder
-                rescues short Python statements but not longer programs, so the current
-                experiment is tuning the encoder and decoder jointly — keep the abstraction, stop
-                the leaks.
+                All three projects point at the same bottleneck: compressing what happened into
+                something reusable. Lately I've been training Large Concept Models, which
+                predict sentence-level embeddings autoregressively instead of tokens, to see
+                whether bigger units are the right size for storing lessons. The cost shows up
+                first in code. Decoding a sentence embedding back to text loses details that
+                barely matter semantically and matter completely at runtime — a colon, a
+                variable name. Fine-tuning the decoder recovers short Python statements but not
+                longer programs, so I'm now fine-tuning the encoder and decoder together.
               </p>
 
               <LcmFigure />
 
               <h3>where this is pointed</h3>
               <p>
-                The question underneath all of it: what should an agent's memory even{' '}
-                <em>be</em>? Plain text it rereads, latent vectors it conditions on, weights it
-                updates — each remembers differently, and nobody has a good account of the
-                trade-offs. The nasty part is that a lesson learned now might only pay off five
-                tasks later, so an agent has to decide what's worth keeping long before it finds
-                out. That's the problem I want to spend a PhD on: teaching agents not just to
-                act, but to keep the right notes. The papers so far live on{' '}
-                <Link to="/research">the research page</Link>.
+                The open question is what an agent's memory should be. Text it rereads, latent
+                vectors it conditions on, and weights it updates all remember differently, and
+                the trade-offs between them aren't well understood. The hard part is that a
+                lesson learned now may only matter five tasks later, so an agent has to decide
+                what to keep before it knows what it's worth. That is what I want to spend a
+                PhD on. The papers so far are on <Link to="/research">the research page</Link>.
               </p>
 
               <p className="nb-now__closer script">
-                today's agents remember everything and learn almost nothing. I'd like to fix the
-                second part.
+                today's agents remember the past and repeat it. I want to build the ones that
+                learn from it.
               </p>
             </section>
           )}
@@ -728,7 +689,7 @@ export function Notebook() {
           {chapter === 'genomes' && (
             <section className="nb-chapter">
               <div className="nb-chapter__head">
-                <span className="nb-chapter__num">chapter two · the origin story</span>
+                <span className="nb-chapter__num">chapter two · first lab</span>
                 <h2 className="nb-chapter__title">teaching a genome model to explain itself</h2>
                 <span className="nb-chapter__meta">
                   AlQuraishi Lab @ Columbia · one of my first research experiences · sparse autoencoders
@@ -739,73 +700,70 @@ export function Notebook() {
 
               <h3>how I got here</h3>
               <p>
-                This was one of my first real research experiences — the kind where you show up
-                to the first meeting, nod a lot, and then go home and look up half the words. I
-                joined the{' '}
+                This was one of my first research experiences. I joined the{' '}
                 <a href="https://www.aqlab.io/" target="_blank" rel="noopener noreferrer">AlQuraishi Lab</a>,
-                which builds machine learning for biology, knowing the machine-learning half of
-                that sentence far better than the biology half. One of my first to-dos, verbatim
-                from my notes: &ldquo;review what splicing is.&rdquo; I did. It's a
-                well-characterized function in eukaryotes and still not completely understood —
-                which, I'd learn, describes most of biology.
+                which builds machine learning for biology, and I knew the machine learning half
+                of that sentence much better than the biology half. One of the first items in my
+                meeting notes is &ldquo;review what splicing is.&rdquo; I did. Splicing is well
+                characterized in eukaryotes and still not completely understood, which I came to
+                learn describes a lot of biology.
               </p>
 
               <h3>the problem we were chasing</h3>
               <p>
-                Genomic language models are trained to predict a nucleotide from its surrounding
-                sequence context, and along the way they implicitly pick up the genome's
-                functional elements. That makes them good at useful things — predicting an
-                allele's fitness, generating novel viable sequences, transfer learning to new
-                tasks. But like their text-trained cousins, they're black boxes: the knowledge is
-                in there, and nobody can point at it.
+                Genomic language models are trained to predict a nucleotide from its
+                surrounding sequence, and to do that well they have to absorb the genome's
+                functional structure. That makes them useful for predicting the fitness of
+                alleles, generating novel viable sequences, and transfer learning. It also
+                makes them hard to inspect: the knowledge is in the weights, and nobody can
+                point to it.
               </p>
               <p>
-                Our model of interest was Evo, a hybrid architecture — 29 data-controlled
-                convolutional layers and just 3 attention layers — trained on prokaryotic
-                genomes. The plan was to crack it open with sparse autoencoders: train a wide
-                dictionary (4× the embedding size, then push toward 16×) over the model's
-                internal activations, so that each learned direction fires rarely and, hopefully,
-                means something a biologist could name. An exon. An intron. A splice site.
+                We worked with Evo, a hybrid architecture with 29 data-controlled convolutional
+                layers and 3 attention layers, trained on prokaryotic genomes. The plan was
+                sparse autoencoders: train a wide dictionary over the model's activations, 4×
+                the embedding size at first and 16× later, so that each learned direction fires
+                rarely and, ideally, corresponds to something a biologist could name — an exon,
+                an intron, a splice site.
               </p>
 
               <h3>what I actually worked on</h3>
               <ul>
                 <li>
-                  Training SAEs on Evo's residual activations at layers 2 and 15 — early and
-                  late, to see where the biology lives. Start small (one modest FASTA file, one
-                  GPU), then scale.
+                  Training SAEs on Evo's activations at layers 2 and 15, early and late in the
+                  network, to see where the biology lives. The runs started small: one FASTA
+                  file, one GPU.
                 </li>
                 <li>
-                  Fighting feature collapse: vanilla SAEs kept folding many directions into few.
-                  The paper plan was to show the failure cleanly, then show Matryoshka-style SAEs
-                  easing it.
+                  Feature collapse. Vanilla SAEs kept folding many directions into a few, and
+                  the paper plan was to document the failure and test whether Matryoshka-style
+                  SAEs reduce it.
                 </li>
                 <li>
-                  Debugging from first principles. My favorite mystery: the reconstruction loss
-                  was already suspiciously low at initialization — before any training. We tested
-                  two init schemes (random linear combinations vs. an SVD basis of the embeddings
-                  themselves) and went hunting through the data encoding for the real culprit.
+                  Debugging. The reconstruction loss was low at initialization, before any
+                  training, which usually means the problem is upstream. We tried two
+                  initializations — random linear combinations, and an SVD basis of the
+                  embeddings — and went looking in the data encoding.
                 </li>
                 <li>
-                  The downstream dream: once features earn labels, use them to annotate unlabeled
-                  sequences — and, time permitting, steer along feature directions to generate
-                  new ones. We never got that far. At the time, we couldn't even cleanly separate
-                  introns from exons.
+                  The goal we never reached: label the features, use them to annotate unlabeled
+                  sequences, and eventually steer generation along feature directions. At the
+                  time we could not reliably separate introns from exons.
                 </li>
               </ul>
 
               <h3>what it gave me</h3>
               <p>
-                No paper came out of this, and that turned out to be the lesson. I watched a
-                clean three-section paper plan meet reality, and learned that most of research is
-                the unglamorous middle: checking the loss, questioning the data pipeline, writing
-                environment files so the cluster run is reproducible. It's also where I got
-                hooked on interpretability's central question — what did this model actually
-                learn? — which is more or less the question{' '}
+                No paper came out of it. I did get to watch a clean three-section paper plan
+                meet reality, and I learned that most of research is checking the loss,
+                questioning the data pipeline, and writing environment files so the run is
+                reproducible. It is also where I started caring about the question
+                interpretability keeps asking — what did this model actually learn? — which is
+                the question{' '}
                 <button type="button" className="nb-notebook__jump" onClick={() => setChapter('agents')}>
                   chapter three
                 </button>{' '}
-                is still asking, just about agents now instead of genomes.
+                is still asking about agents.
               </p>
             </section>
           )}
@@ -813,7 +771,7 @@ export function Notebook() {
           {chapter === 'crosswalks' && (
             <section className="nb-chapter">
               <div className="nb-chapter__head">
-                <span className="nb-chapter__num">chapter one · the first lab coat</span>
+                <span className="nb-chapter__num">chapter one · where it started</span>
                 <h2 className="nb-chapter__title">developing a pedestrian safety system</h2>
                 <span className="nb-chapter__meta">
                   DiTech Lab @ Columbia Engineering · mar – dec 2024 · swift, uwb, mqtt

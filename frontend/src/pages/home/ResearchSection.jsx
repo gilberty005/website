@@ -9,7 +9,7 @@ const entries = [
     tag: 'research',
     title: 'Seq@K: Evaluating Language Models Under Sequential Feedback',
     description:
-      'When a model fails and gets feedback, does attempt two actually get smarter? Seq@K scores success within K sequential tries — and watching the retries, models ignore corrections and un-fix things they had already gotten right.',
+      'Pass@K scores K independent tries; Seq@K scores K sequential tries with feedback in between. Across 18 models and 9 benchmarks it ranks models differently, and the revision traces show why the gains from feedback are small.',
     link: 'https://arxiv.org/abs/2610.37859',
     linkLabel: '→ paper on arXiv',
     doodle: <SeqDoodle />,
@@ -19,7 +19,7 @@ const entries = [
     tag: 'research',
     title: 'Benchmarking In-Context Experiential Learning Across Heterogeneous Action and Feedback Channels',
     description:
-      'Same question, harder habitat: BELA rebuilt as a real web store, so the agent has to look, click, and remember. A memory that pins every inferred preference to observed evidence finally makes episode five beat episode one.',
+      'BELA moved onto a real web store: the agent browses and clicks, and the customer stays the same across episodes. A memory that ties each inferred preference to its evidence finally produces improvement across episodes.',
     link: null,
     linkLabel: '→ preprint coming soon',
     doodle: <BrowserDoodle />,
@@ -29,7 +29,7 @@ const entries = [
     tag: 'tinkering',
     title: 'Large Concept Models: thinking in sentences, not tokens',
     description:
-      'Training autoregressive models over sentence embeddings to see what abstraction buys — and what it costs. So far: decoded code loses the syntax that makes it run, so I\'m fine-tuning the encoder and decoder together.',
+      'Training autoregressive models over sentence embeddings instead of tokens. The open problem is reconstruction: decoded code currently loses the syntax it needs to run, so I\'m fine-tuning the encoder and decoder together.',
     to: '/notebook',
     linkLabel: '→ the research notebook',
     doodle: <LcmDoodle />,
@@ -39,7 +39,7 @@ const entries = [
     tag: 'irl',
     title: 'Senior year at Columbia',
     description:
-      'The last lap of the degree — coursework, research, and PhD applications — chased with a healthy rotation of table tennis, pickleball, and hiking. The rallies and the ridgelines are load-bearing.',
+      'Chasing the degree with a healthy break of table tennis, pickleball, and hiking. Coursework, research, and PhD applications fill the hours in between.',
     to: '/travels',
     linkLabel: '→ where the wandering goes',
     doodle: <PaddlePeakDoodle />,

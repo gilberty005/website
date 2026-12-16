@@ -39,9 +39,8 @@ export function Diary() {
       </span>
 
       <p>
-        Not everything belongs in the research notebook. This one holds the rest — the hobbies,
-        the stories, the things collected along the way. One entry so far; the binding has room
-        for plenty more.
+        The notebook for everything that isn't research. One entry so far; more as they get
+        written.
       </p>
 
       <div className="nb-book">

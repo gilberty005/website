@@ -30,7 +30,7 @@ const scraps = [
   {
     name: "The Research Notebook",
     description:
-      "Every research project in one spiral binding, a bookmark per chapter: the agents I'm teaching to learn from experience, the genome model I tried to crack open, and the crosswalk that warns your phone before a car finds you.",
+      "Every research project in one binding, a bookmark per chapter: agents that should learn from experience, a genome model we tried to open up, and a crosswalk that warns your phone before a car gets there.",
     tags: ["research"],
     doodle: <MemoryDoodle />,
     to: "/notebook",
@@ -39,7 +39,7 @@ const scraps = [
   {
     name: "The Diary",
     description:
-      "The non-research notebook: hobbies, stories, and whatever else sticks. Right now it holds a decade of Pokémon cards and the memories taped to each one; more entries as life happens.",
+      "The other notebook. Right now it holds a decade of Pokémon cards and the memories taped to each one; more entries as they get written.",
     tags: ["lifestyle"],
     doodle: <PokeballDoodle />,
     to: "/diary",
