@@ -23,6 +23,7 @@
   --nb-photo: #D9D2C2;
   --nb-pframe: #FFFFFF;
   --nb-pedge: #E4DECD;
+  --nb-rule: rgba(107, 101, 87, 0.38);
   --nb-shadow: rgba(34, 32, 28, 0.14);
   --nb-ring: rgba(166, 124, 82, 0.25);
   --nb-tape: rgba(222, 210, 168, 0.55);
@@ -53,6 +54,7 @@
   --nb-photo: #23252C;
   --nb-pframe: #0E0F13;
   --nb-pedge: #2A2D36;
+  --nb-rule: rgba(150, 146, 132, 0.34);
   --nb-shadow: rgba(0, 0, 0, 0.5);
   --nb-ring: rgba(166, 124, 82, 0.35);
   --nb-tape: rgba(255, 255, 255, 0.14);

@@ -10,10 +10,11 @@ import { Research } from './pages/research/research.jsx';
 import { Notfound } from './pages/notfound/notfound.jsx';
 import Footer from './components/Footer/Footer';
 import { Notebook } from './pages/projects/project_details/notebook.jsx';
-import { Diary } from './pages/blog/blogs/diary.jsx';
+import { Diary, posts, postPath } from './pages/blog/blogs/diary.jsx';
 import { Novel } from './pages/novel/novel.jsx';
 import Navbar from './components/navbar/Navbar';
 import ScatterDoodles from './components/doodles/ScatterDoodles';
+import { notes, notePath } from './config/notebook';
 import { routes, hideNavbarFooterRoutes } from './config/routes';
 
 /* what each page tells search engines; the homepage's copy also lives
@@ -27,7 +28,7 @@ const PAGE_META = {
   '/': DEFAULT_META,
   '/research': {
     title: 'Research — Gilbert Yang',
-    desc: 'Papers and preprints on agent learning: Seq@K sequential-feedback evaluation, the BELA experiential-learning benchmarks, and FantasyClash strategic reasoning.',
+    desc: 'How do language models revise answers, learn about returning customers and respond to other players in a fantasy hockey draft?',
   },
   '/portfolio': {
     title: 'Portfolio — Gilbert Yang',
@@ -43,12 +44,18 @@ const PAGE_META = {
   },
   '/notebook': {
     title: 'The Research Notebook — Gilbert Yang',
-    desc: 'Three chapters of research in one spiral binding: agents that learn from experience, sparse autoencoders for genomic language models, and a UWB pedestrian-safety system.',
+    desc: 'Notes on my experiments at Columbia, from locating pedestrians at a crosswalk to studying how language models learn from feedback.',
   },
+  ...Object.fromEntries(notes.map(({ slug, title, description }) => [
+    notePath(slug), { title: `${title} | Gilbert Yang`, desc: description },
+  ])),
   '/diary': {
-    title: 'The Diary — Gilbert Yang',
-    desc: 'The non-research notebook: a decade of Pokémon cards and the memories taped to each one, with more entries as life happens.',
+    title: 'Blog posts — Gilbert Yang',
+    desc: 'Personal writing by Gilbert Yang, starting with a decade of collecting Pokémon cards.',
   },
+  ...Object.fromEntries(posts.map(({ slug, title, description }) => [
+    postPath(slug), { title: `${title} | Gilbert Yang`, desc: description },
+  ])),
   '/novel': {
     title: 'Black and White, a novel — Gilbert Yang',
     desc: 'The novel I wrote in high school, typeset into a two-page e-reader and re-edited chapter by chapter.',
@@ -113,9 +120,9 @@ const RouteWrapper = () => {
   const showHeaderFooter = !hideNavbarFooterRoutes.includes(location.pathname);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (location.pathname !== routes.research || !location.hash) window.scrollTo(0, 0);
     applyMeta(location.pathname);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   return (
     <>
@@ -140,11 +147,17 @@ const RouteWrapper = () => {
             <Route path={routes.blog} element={<Navigate to={routes.scratchpad} replace />} />
             <Route path={routes.contact} element={<Contact />} />
             <Route path={routes.notebook} element={<Notebook />} />
+            {notes.map((note, index) => (
+              <Route key={note.slug} path={notePath(note.slug)} element={<Notebook index={index} />} />
+            ))}
             <Route path={routes.diary} element={<Diary />} />
-            <Route path={routes.pedestrian} element={<Navigate to={routes.notebook} replace />} />
-            <Route path={routes.genomics} element={<Navigate to={routes.notebook} replace />} />
+            {posts.map((post, index) => (
+              <Route key={post.slug} path={postPath(post.slug)} element={<Diary index={index} />} />
+            ))}
+            <Route path={routes.pedestrian} element={<Navigate to={notePath('crosswalks')} replace />} />
+            <Route path={routes.genomics} element={<Navigate to={notePath('genomes')} replace />} />
             <Route path={routes.now} element={<Navigate to={routes.notebook} replace />} />
-            <Route path={routes.pokemon} element={<Navigate to={routes.diary} replace />} />
+            <Route path={routes.pokemon} element={<Navigate to={postPath('pokemon')} replace />} />
             <Route path={routes.novel} element={<Novel />} />
             <Route path={routes.notFound} element={<Notfound />} />
           </Routes>

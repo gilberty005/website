@@ -3,14 +3,14 @@
     margin: 0 auto;
     padding: 56px 32px 20px;
     width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 56px;
-    align-items: flex-start;
+    display: grid;
+    /* the photo takes a share of the row, so it grows and shrinks with the window */
+    grid-template-columns: minmax(0, 1fr) clamp(240px, 32%, 328px);
+    gap: clamp(28px, 5vw, 56px);
+    align-items: start;
 }
 
 .nb-hero__content {
-    flex: 999 1 460px;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -44,10 +44,41 @@
 .nb-hero__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px 26px;
     margin-top: 10px;
-    align-items: center;
+    align-items: baseline;
 }
+
+/* "say hi" is written on the page and run over with a highlighter */
+.nb-sayhi {
+    position: relative;
+    isolation: isolate;
+    padding: 0 4px;
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--nb-ink);
+    white-space: nowrap;
+}
+
+.nb-sayhi::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 42% -9px 3% -7px;
+    background: var(--nb-hl);
+    border-radius: 9px 3px 11px 4px / 5px 10px 4px 9px;
+    transform: rotate(-1.6deg) skewX(-14deg);
+    transition: inset 0.18s ease, background-color 0.4s ease;
+}
+
+.nb-sayhi span {
+    display: inline-block;
+    transition: transform 0.18s ease;
+}
+
+.nb-sayhi:is(:hover, :focus-visible)::before { inset: 8% -11px 0 -9px; }
+.nb-sayhi:is(:hover, :focus-visible) span { transform: translateX(5px); }
 
 .nb-btn {
     font-family: var(--font-family);
@@ -94,12 +125,11 @@
 }
 
 .nb-hero__photo {
-    flex: 1 1 280px;
-    max-width: 330px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    min-width: 0;
+    container-type: inline-size;
 }
+
+.nb-hero__frame { display: block; }
 
 .nb-polaroid {
     background: var(--nb-pframe);
@@ -111,18 +141,36 @@
 }
 
 .nb-polaroid img {
-    width: 260px;
-    height: 260px;
     object-fit: cover;
     display: block;
     background: var(--nb-photo);
 }
 
+.nb-hero__photo .nb-polaroid img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+}
+
 .nb-polaroid figcaption {
     margin-top: 10px;
     font-size: 22px;
+    line-height: 1.15;
     text-align: center;
     color: var(--nb-ink);
+}
+
+/* the caption keeps pace with the frame */
+.nb-hero__photo .nb-polaroid figcaption { font-size: clamp(19px, 6.6cqw, 26px); }
+
+/* too narrow for two columns: the photo drops under the text, centered */
+@media screen and (max-width: 720px) {
+    .nb-hero { grid-template-columns: minmax(0, 1fr); }
+
+    .nb-hero__photo {
+        width: min(100%, 320px);
+        justify-self: center;
+    }
 }
 
 @media screen and (max-width: 650px) {
@@ -135,14 +183,6 @@
         gap: 32px;
     }
 
-    .nb-hero__photo {
-        max-width: 100%;
-    }
-
-    .nb-polaroid img {
-        width: min(260px, 72vw);
-        height: min(260px, 72vw);
-    }
-
     .nb-hero__bio { font-size: 16px; }
+    .nb-sayhi { font-size: 28px; }
 }

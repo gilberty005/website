@@ -17,7 +17,7 @@ const Header = () => (
         on the other side of the world. Hard to say.
       </p>
       <div className="nb-hero__actions">
-        <Link to="/contact" className="nb-btn hand2">say hi →</Link>
+        <Link to="/contact" className="nb-sayhi script">say hi <span aria-hidden="true">→</span></Link>
         <span className="nb-hero__links script">
           <a href="https://www.linkedin.com/in/gilbert-y-b3b901114/" target="_blank" rel="noopener noreferrer">linkedin</a>
           {' · '}
@@ -29,7 +29,7 @@ const Header = () => (
     </div>
 
     <div className="nb-hero__photo">
-      <EasterEgg message="caught mid-thought. probably line changes.">
+      <EasterEgg className="nb-hero__frame" message="caught mid-thought. probably line changes.">
         <figure className="nb-polaroid tilt2">
           <img src={gilbert} alt="Gilbert" />
           <figcaption className="script">me, in the middle of the bahamas</figcaption>

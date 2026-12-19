@@ -26,6 +26,11 @@
     .nb-scatter--games { display: none; }
 }
 
+/* Keep the floating buttons off the links in the wide research and update cards. */
+@media (max-width: 1320px) {
+    #root:has(.nb-respage, .nb-updates) .nb-scatter--games { display: none; }
+}
+
 /* ——— the unfolded scrap ——— */
 .nb-margingame__backdrop {
     position: fixed;

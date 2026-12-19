@@ -1,29 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./scratchpad.css";
-import { PokeballDoodle, BookDoodle, MemoryDoodle } from "../../components/doodles/Doodles";
-import { CONTINENTS, places } from "../travels/travels";
+import { DiarySketch, NovelSketch, ResearchSketch, TravelSketch } from "./ScratchpadArt";
 
-/* a tiny live rendering of the actual travel map, pins and all */
-const MiniMap = () => (
-  <svg width="185" height="96" viewBox="0 0 1000 520" aria-hidden="true">
-    {CONTINENTS.map((d, i) => (
-      <path key={i} d={d} fill="none" stroke="var(--nb-ink)" strokeWidth="8" strokeLinejoin="round" />
-    ))}
-    {places.map((p) => (
-      <circle key={p.name} cx={p.x} cy={p.y} r="10" fill="var(--nb-red)" />
-    ))}
-  </svg>
-);
-
-/* everything is sketched here; the photos live inside each page */
 const scraps = [
   {
     name: "Where I've Wandered",
     description:
       "A hand-drawn map of everywhere the passport has dragged me. Click a pin, get a photo.",
     tags: ["travel"],
-    doodle: <MiniMap />,
+    doodle: <TravelSketch />,
     to: "/travels",
     linkLabel: "→ open the map",
   },
@@ -32,7 +18,7 @@ const scraps = [
     description:
       "Every research project in one binding, a bookmark per chapter: agents that should learn from experience, a genome model we tried to open up, and a crosswalk that warns your phone before a car gets there.",
     tags: ["research"],
-    doodle: <MemoryDoodle />,
+    doodle: <ResearchSketch />,
     to: "/notebook",
     linkLabel: "→ open the notebook",
   },
@@ -41,7 +27,7 @@ const scraps = [
     description:
       "The other notebook. Right now it holds a decade of Pokémon cards and the memories taped to each one; more entries as they get written.",
     tags: ["lifestyle"],
-    doodle: <PokeballDoodle />,
+    doodle: <DiarySketch />,
     to: "/diary",
     linkLabel: "→ open the diary",
   },
@@ -50,7 +36,7 @@ const scraps = [
     description:
       "The novel I wrote in high school — an underground town, a ban on innovation, and a brother who got Chosen. Never finished to my liking, so I'm re-editing it here, chapter by chapter. (I know it is really bad)",
     tags: ["writing"],
-    doodle: <BookDoodle />,
+    doodle: <NovelSketch />,
     to: "/novel",
     linkLabel: "→ start reading",
   },
@@ -62,7 +48,7 @@ const ScrapCard = ({ scrap, index }) => {
   return (
     <article className={`nb-scrap ${look}`}>
       <div className="nb-scrap__media">
-        <div className="nb-scrap__sketch">{scrap.doodle}</div>
+        {scrap.doodle}
       </div>
       <div className="nb-scrap__body">
         <h3>{scrap.name}</h3>
